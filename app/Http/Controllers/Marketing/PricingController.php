@@ -14,7 +14,7 @@ class PricingController extends Controller
         return PublicPage::render('Marketing/Pricing', [
             'catalog' => $catalog->present(),
             'seo' => [
-                'title' => 'Pricing for your locations and team | ClipperDesk',
+                'title' => 'Appointment Scheduling Software Pricing | ClipperDesk',
                 'description' => 'One complete ClipperDesk subscription, with transparent location pricing and progressive staff rates. Explore monthly or yearly billing and start a free trial.',
                 'canonical' => route('marketing.pricing'),
                 'image' => url('/images/marketing/editorial/pricing-decision.webp'),

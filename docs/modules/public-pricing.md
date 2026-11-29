@@ -1,5 +1,22 @@
 # Public pricing
 
+## Two-month standard account trial — 2026-11-29
+
+Owner-approved FR-01 change supersedes the three-month standard trial approved
+on 2026-11-07. New verified accounts receive **two calendar months**, with
+month-end clamping and no automatic charge or card requirement. Existing saved
+trial dates, separately agreed pilot dates and paid subscriptions remain intact.
+`billing.trial_months` controls onboarding; the public header/pricing badge reads
+the same shared configuration. `billing.trial_label` is `2-month`; retained
+`trial_days=60` is compatibility data, not the calendar expiry calculation.
+Legal templates and solution copy use the shared label. Stripe Checkout starts
+an explicitly confirmed paid subscription and must not append another provider
+trial. Retired Larafast/Cashier routes remain disabled. Product Hunt launch and
+product descriptions must match the two-month offer; its separate public-edit
+confirmation is required by the connector. Historic audits retain their original
+observations. Deployment and external saves require separate verified evidence.
+
+
 Updated: 2026-10-12. Requirements: [FR-01](../product-requirements.md#fr-01-saas-registration-and-subscription-management), FR-13, [PRD §9](../product-requirements.md#9-subscription-packaging-and-commercial-rules); ADR-054/056/057/061/063.
 
 The `/pricing` acquisition page offers the same single location/bookable-staff
@@ -18,7 +35,7 @@ change a trial, or grant an entitlement.
 ## Presentation
 
 - Shared public SEO hero/breadcrumbs/typography with starting USD 29/month and
-  a trial panel. Primary signup carries no quantities; trial is three calendar months, starts after verification, requires no card and never charges
+  a trial panel. Primary signup carries no quantities; trial is two calendar months, starts after verification, requires no card and never charges
   automatically. Publish prices only when current mappings are verified.
 - Six concise, implemented capability groups precede transparent base/location
   rates and a progressive staff-band disclosure. No artificial feature tiers,

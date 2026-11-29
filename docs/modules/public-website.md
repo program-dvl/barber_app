@@ -485,3 +485,15 @@ Existing client-management, calendar/walk-in and salon pages expose optional con
 ### Homepage editorial portrait — 26 November 2026
 
 FR-01: replaced the illustrative apron portrait in “Stay in the moment” with the user's approved refined likeness, without tattoos or a founder caption. Existing benefits and SEO copy remain HTML. Responsive assets and rendering evidence are recorded in `docs/audits/2026-11-26-homepage-portrait.md`.
+
+## Standard trial copy — 2026-11-29
+
+FR-01: new account offer is two calendar months. Header/mobile and pricing badges
+use shared `publicTrial.months`; pricing FAQs, industry copy and legal templates
+use `billing.trial_label`. Existing account notices show saved end dates. Historic
+three-month audit snapshots are not current offer copy. See the 2026-11-29 trial
+decision; production and Product Hunt rollout evidence is tracked separately.
+
+### Product Hunt launch refinement — 2026-11-29
+
+FR-01/06/08/09/11/19: walkthrough, pricing and contact add a shared generated editorial asset with distinct layouts. Walkthrough choices are an illustrative guide with no operational requests; all five real workflow sections remain HTML. Contact validation, encrypted storage and mail behavior are unchanged. Refund v1.0 public publication is owner-authorized, with separate subscription/service-business roles and no new guaranteed remedy or timeline. Terms receive plain-language provider/security wording only. Pricing and tour titles now explicitly describe appointment software; existing canonicals/schema stay intact.

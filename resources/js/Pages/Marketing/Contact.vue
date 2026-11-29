@@ -5,6 +5,7 @@ import HomeLayout from '@/Layouts/HomeLayout.vue';
 import PublicContainer from '@/Components/Marketing/PublicContainer.vue';
 import AppNotice from '@/Components/Product/AppNotice.vue';
 import '../../../css/contact.css';
+import '../../../css/launch-pages.css';
 const props = defineProps({ seo: Object, submissionId: String, selectedIndustry: String, industries: Array, receipt: Object });
 const form = useForm({ submission_id: props.submissionId, name: '', email: '', business: '', industry: props.selectedIndustry || '', message: '', website: '' });
 watch(() => props.submissionId, value => { form.submission_id = value; });
@@ -39,11 +40,11 @@ const submit = () => {
         <section class="contact-page">
             <PublicContainer class="contact-grid">
                 <div class="contact-intro">
-                    <p class="cd-eyebrow">Let’s talk about your business</p>
+                    <p class="cd-eyebrow">Contact ClipperDesk</p>
                     <h1>A good fit starts<br>with a conversation.</h1>
                     <p class="contact-lead">Your team, your clients, your way of working. Tell us what you need, and we’ll help you work out the next step.</p>
-                    <div class="contact-topics"><article><span>01</span><div><h2>Find your fit</h2><p>Explore the workflows that matter to your business.</p></div></article><article><span>02</span><div><h2>Make the move</h2><p>Discuss setup, existing records and a sensible changeover plan.</p></div></article><article><span>03</span><div><h2>Get clear on pricing</h2><p>Talk through your team, locations and plan questions.</p></div></article></div>
-                    <Link :href="route('marketing.pricing')" class="contact-quiet-link">Prefer to explore? See pricing →</Link>
+                    <a href="#contact-result" class="cd-button cd-button-primary launch-contact-jump">Send us an enquiry</a><figure class="launch-contact-image"><img src="/images/marketing/editorial/connected-day.webp" alt="A welcoming consultation space for a service business" width="1200" height="800" loading="lazy"><figcaption>Your next chapter starts here. <span>Illustrative scene</span></figcaption></figure><div class="contact-topics"><article><span>01</span><div><h2>Find your fit</h2><p>Explore the workflows that matter to your business.</p></div></article><article><span>02</span><div><h2>Make the move</h2><p>Discuss setup, existing records and a sensible changeover plan.</p></div></article><article><span>03</span><div><h2>Get clear on pricing</h2><p>Talk through your team, locations and plan questions.</p></div></article></div>
+                    <Link :href="route('marketing.pricing')" class="contact-quiet-link">Prefer to explore? See pricing</Link>
                 </div>
                 <div id="contact-result" class="contact-card" :tabindex="receipt ? -1 : undefined">
                     <template v-if="receipt">

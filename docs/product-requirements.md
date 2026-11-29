@@ -1,4 +1,21 @@
 ---
+
+## Two-month standard account trial — 2026-11-29
+
+Owner-approved FR-01 change supersedes the three-month standard trial approved
+on 2026-11-07. New verified accounts receive **two calendar months**, with
+month-end clamping and no automatic charge or card requirement. Existing saved
+trial dates, separately agreed pilot dates and paid subscriptions remain intact.
+`billing.trial_months` controls onboarding; the public header/pricing badge reads
+the same shared configuration. `billing.trial_label` is `2-month`; retained
+`trial_days=60` is compatibility data, not the calendar expiry calculation.
+Legal templates and solution copy use the shared label. Stripe Checkout starts
+an explicitly confirmed paid subscription and must not append another provider
+trial. Retired Larafast/Cashier routes remain disabled. Product Hunt launch and
+product descriptions must match the two-month offer; its separate public-edit
+confirmation is required by the connector. Historic audits retain their original
+observations. Deployment and external saves require separate verified evidence.
+
 title: Barber Shop and Salon Management SaaS - Phase 1 MVP
 status: launch-baseline
 version: 1.0

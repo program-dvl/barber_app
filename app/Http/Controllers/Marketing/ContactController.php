@@ -25,7 +25,7 @@ class ContactController extends Controller
             'selectedIndustry' => array_key_exists($industry, config('frontsite.solutions')) ? $industry : '',
             'industries' => collect(config('frontsite.solutions'))->map(fn ($item, $slug) => ['value' => $slug, 'label' => $item['label']])->values(),
             'receipt' => $request->session()->get('sales_contact_receipt'),
-            'seo' => ['title' => 'Contact ClipperDesk | Setup, Pricing & Business Fit', 'description' => 'Tell us about your business. Get help choosing ClipperDesk, planning setup or discussing migration before you make the move.', 'canonical' => route('marketing.contact')],
+            'seo' => ['title' => 'Contact ClipperDesk | Setup, Pricing & Business Fit', 'description' => 'Tell us about your business. Get help choosing ClipperDesk, planning setup or discussing migration before you make the move.', 'canonical' => route('marketing.contact'), 'image' => url('/images/marketing/editorial/connected-day.webp')],
         ])->toResponse($request)->header('Cache-Control', 'private, no-store');
     }
 

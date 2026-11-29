@@ -41,13 +41,17 @@ it('publishes a Stripe-aware refund policy with a clear request and timing frame
         ->assertHeader('X-Robots-Tag', 'noindex, follow, noarchive')
         ->assertInertia(fn (Assert $page) => $page
             ->component('RefundPolicy')
-            ->where('document.version', '0.3-review')
+            ->where('document.version', '1.0')
+            ->where('document.published', true)
+            ->where('document.effective_at', '29 November 2026')
             ->where('document.canonical', route('refund.show'))
             ->where('seo.canonical', route('refund.show'))
             ->where('refund', fn (string $refund) => str_contains($refund, 'Clipperdesk subscription cancellations and refunds')
                 && str_contains($refund, 'Salon appointments, deposits and sale cancellations')
                 && str_contains($refund, '5 to 10 business days')
                 && str_contains($refund, 'original payment method')
+                && ! str_contains($refund, 'under review')
+                && ! str_contains($refund, 'not yet effective')
                 && str_contains($refund, 'does not send money to a bank or card provider')));
 });
 

@@ -34,7 +34,7 @@ const label = computed(() => pricingWorkspace.value ? 'Manage subscription' : au
         :data-cta-context="context"
         :data-cta-action="authenticated ? 'dashboard' : 'trial'"
     >
-        <span v-if="!authenticated && ['header', 'mobile_navigation'].includes(context)" class="public-trial-badge"><BoltIcon aria-hidden="true" />3 months free</span>
+        <span v-if="!authenticated && ['header', 'mobile_navigation'].includes(context)" class="public-trial-badge"><BoltIcon aria-hidden="true" />{{ page.props.publicTrial.months }} months free</span>
         <slot>{{ label }}</slot>
     </Link>
 </template>

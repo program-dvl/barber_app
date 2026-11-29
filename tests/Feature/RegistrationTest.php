@@ -13,10 +13,12 @@ use App\Domain\PlatformAccess\Services\DefaultLocationProvisioner;
 use App\Models\User;
 use App\Providers\RouteServiceProvider;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\URL;
 use Laravel\Fortify\Features;
 use Laravel\Jetstream\Jetstream;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Tests\TestCase;
 
 class RegistrationTest extends TestCase
@@ -106,11 +108,23 @@ class RegistrationTest extends TestCase
         $response->assertHeader('X-Inertia-Location', route('verification.notice'));
     }
 
-    public function test_owner_can_register_verify_complete_tenant_onboarding_and_sign_back_in(): void
+    public static function trialCalendarDates(): array
+    {
+        return [
+            'February clamp' => ['2026-12-31 15:27:43', '2027-02-28 15:27:43'],
+            'leap February clamp' => ['2027-12-31 08:19:17', '2028-02-29 08:19:17'],
+            'ordinary precision' => ['2026-11-29 11:43:27', '2027-01-29 11:43:27'],
+        ];
+    }
+
+    #[DataProvider('trialCalendarDates')]
+    public function test_owner_can_register_verify_complete_tenant_onboarding_and_sign_back_in(string $start, string $end): void
     {
         if (! Features::enabled(Features::registration()) || ! Features::enabled(Features::emailVerification())) {
             $this->markTestSkipped('Registration and email verification support must be enabled.');
         }
+
+        $this->travelTo(Carbon::parse($start, 'UTC'));
 
         $registration = $this->post('/register', [
             'name' => 'Salon Owner',
@@ -141,7 +155,9 @@ class RegistrationTest extends TestCase
         $intent = OwnerRegistrationIntent::query()->whereBelongsTo($user)->firstOrFail();
         $business = Business::query()->findOrFail($intent->business_id);
         $verification->assertRedirect(route('business.configuration.show', $business).'?verified=1');
+        config(['billing.trial_months' => 3]);
         $this->get($verificationUrl);
+        config(['billing.trial_months' => 2]);
 
         $membership = Membership::query()->whereBelongsTo($business)->whereBelongsTo($user)->firstOrFail();
         $subscription = BusinessSubscription::query()->whereBelongsTo($business)->firstOrFail();
@@ -158,7 +174,8 @@ class RegistrationTest extends TestCase
         $this->assertSame(StarterRole::Owner->value, $roleName);
         $this->assertSame(SubscriptionStatus::Trialing, $subscription->status);
         $this->assertNotNull($subscription->trial_started_at);
-        $this->assertTrue($subscription->trial_ends_at->equalTo($subscription->trial_started_at->copy()->addMonthsNoOverflow(3)));
+        $this->assertTrue($subscription->trial_ends_at->equalTo($subscription->trial_started_at->copy()->addMonthsNoOverflow(2)));
+        $this->assertSame($end, $subscription->trial_ends_at->utc()->format('Y-m-d H:i:s'));
         $this->assertDatabaseCount('businesses', 1);
         $this->assertDatabaseCount('memberships', 1);
         $this->assertDatabaseCount('business_subscriptions', 1);

@@ -15,7 +15,7 @@ use Inertia\Testing\AssertableInertia as Assert;
 uses(RefreshDatabase::class);
 
 beforeEach(function () {
-    config(['billing.trial_days' => 14, 'capacity-billing.enabled' => true, 'capacity-billing.pricing_mode' => 'usd', 'capacity-billing.markets.US.approved' => true]);
+    config(['capacity-billing.enabled' => true, 'capacity-billing.pricing_mode' => 'usd', 'capacity-billing.markets.US.approved' => true]);
     foreach (['monthly', 'annual'] as $interval) {
         foreach (['base', 'location', 'staff'] as $role) {
             config(["capacity-billing.markets.US.{$interval}.{$role}_price_id" => "price_public_{$interval}_{$role}"]);
@@ -37,7 +37,7 @@ it('publishes the same verified capacity components without exposing provider id
         ->where('catalog.markets.0.intervals.monthly.location_minor', 1900)->where('catalog.markets.0.intervals.monthly.staff_minor', 900)
         ->where('catalog.markets.0.intervals.annual.base_minor', 29000)->where('catalog.markets.0.intervals.annual.staff_minor', 9000)
         ->where('catalog.markets.0.intervals.monthly.staff_tiers', [['up_to' => 4, 'unit_minor' => 900], ['up_to' => 9, 'unit_minor' => 600], ['up_to' => null, 'unit_minor' => 400]])
-        ->where('catalog.trial_days', 14)->missing('catalog.plans')->missing('capacityPricing')
+        ->where('publicTrial.months', 2)->where('publicTrial.label', '2-month')->where('catalog.trial_label', '2-month')->where('catalog.trial_days', 60)->missing('catalog.plans')->missing('capacityPricing')
         ->missing('catalog.markets.0.intervals.monthly.rate_card_id')->missing('catalog.markets.0.intervals.monthly.base_price_id')
         ->missing('catalog.markets.0.intervals.monthly.fingerprint')->where('seo.canonical', route('marketing.pricing')));
 });

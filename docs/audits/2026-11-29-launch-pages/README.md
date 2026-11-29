@@ -1,0 +1,30 @@
+# Product Hunt launch pages — 29 November 2026
+
+Owner requested production publication before the 30 November Product Hunt launch. No scheduled automation is requested.
+
+## Design and SEO
+
+Walkthrough adds five accessible editorial choices and preserves the real demo screenshots/help links. Pricing adds a navy editorial section, connected capability labels and direct calculator opening. Contact adds an illustrative architectural scene and a mobile form shortcut without changing delivery/storage behavior. Titles target appointment scheduling software; contact retains its specific sales/setup intent. Existing canonical, structured data and sitemap plumbing remains authoritative. Generated scenes are not endorsements.
+
+Google Search Central's title-link and SEO starter documentation informed descriptive, unique titles rather than keyword lists. Stripe's current refund support documentation confirms the stated approximate 5–10 business-day bank timeline after submission; no guaranteed bank credit date or internal response SLA is introduced.
+
+Sources: https://developers.google.com/search/docs/appearance/title-link and https://developers.google.com/search/docs/fundamentals/seo-starter-guide ; https://support.stripe.com/questions/how-long-refunds-take-to-process .
+
+## Policy
+
+Owner authorized publishing the refund policy, removing non-effective draft presentation. Version 1.0 is effective 29 November 2026. Earlier purchase commitments and mandatory rights remain intact. Requests are assessed individually, cancellation does not itself refund the paid period, and independent businesses retain responsibility for their client payments. Online deposits/provider refunds remain unavailable. Terms retain their existing effective date, with plain-language security/provider wording. Public publication is not a certification of legal review or refund execution.
+
+## Image
+
+Built-in imagegen generation mode. Saved as `public/images/marketing/editorial/connected-day.webp`, 1200 × 800, 104,342 bytes. Original retained in the generation directory. Prompt: premium photoreal editorial architectural reception for an appointment business, limestone desk, navy chairs, cobalt vase, olive tree, ivory plaster, natural light; two professionals talking candidly; no screens, text, logos or pink; broad service-business setting rather than barber-specific styling.
+
+## Local checks
+
+- First focused run: 33 tests, 666 assertions passed.
+- Broader Marketing, Registration and CapacityBilling run: 532 passed, three optional checks skipped; sole failure was the editorial image inventory increasing from six to seven. Updated inventory assertion and reran FrontsiteQualityTest; asset weight limits remain intact.
+- Client/SSR production build and all 27 route budgets passed.
+- Desktop walkthrough, pricing and contact inspected around 1440px. Mobile walkthrough interaction, contact validation, pricing calculator and both policy pages inspected around 390px. Mobile document widths matched viewport; no horizontal overflow. Contact validation focused the first invalid field. Pricing small-team preset selected five staff and updated the quote.
+- Corrected walkthrough secondary-action contrast and pricing caption contrast. Added direct mobile contact form shortcut and made the editorial pricing link open the estimator.
+- No actual production contact enquiry or payment was sent during QA.
+
+Deployment evidence is recorded separately after verification.

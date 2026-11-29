@@ -552,3 +552,20 @@ paid requests close automatically on the next authorized billing visit. Verify a
 fresh monthly and annual sandbox account and confirm Overview, Invoices and Plan
 agree without status clicks. Record actual deployed results separately from local
 regressions; see the [root-cause evidence](../audits/2026-10-28-billing-json-identity/README.md).
+
+## Two-month account trial rollout — 2026-11-29
+
+FR-01: account trials are local BusinessSubscription dates set after verified
+registration using `billing.trial_months=2`. They are not Stripe subscription
+trials. Current paid Checkout supplies metadata only in `subscription_data`,
+with no `trial_end` or `trial_period_days`. Do not add a second 60-day Stripe
+trial, edit recurring prices, or shorten existing Stripe subscriptions to
+implement this change. Legacy Cashier routes are disabled.
+
+Deploy PHP/config and rebuilt client/SSR assets together, refresh cached config
+and restart existing long-running app/queue/SSR processes through the normal
+deployment workflow. No database migration or existing-date rewrite is needed.
+Verify the public header, pricing FAQ, solution label and legal rendered copy
+on the deployed host. Product Hunt descriptions require a separate confirmed
+public edit. Any old promotional artwork/video text needs asset-specific review;
+source text replacement does not change text burned into media.

@@ -1,5 +1,35 @@
 # Project status
 
+## 2026-11-29 · Two-month standard trial (local; website deployment pending)
+
+Owner-approved FR-01 change sets new verified-account trials to two calendar
+months, with month-end clamping. Shared public props drive header/mobile/pricing
+badges; pricing FAQs, solution labels and legal templates use the two-month
+configuration. Existing saved account dates and paid subscriptions are untouched.
+The standard demo seeder follows calendar months. New sales/launch text is aligned;
+historic audit snapshots and already agreed pilot dates remain historical facts.
+
+Verified locally: focused registration/pricing/legal run 41 passed / 1 skipped
+(743 assertions), including non-midnight dates, February and leap-year clamping
+and verification replay. Full Marketing recheck: 318 passed / 2 skipped (5,539
+assertions); CapacityBilling recheck: 207 passed (1,460 assertions), including an
+SDK request assertion that paid Stripe Checkout adds no provider trial. An initial
+combined run had one billing price-projection failure; it passed with baseline
+config in isolation and all 207 billing tests passed on isolated recheck. Cause of
+the initial failure is not established. Client/SSR builds and all 27 public-route
+budgets pass. Local pricing rendered two-month badges/copy at desktop and 390px;
+390px DOM width equals scroll width. No full signup journey or deployed verification
+is claimed. No migration, Stripe price or existing-subscription mutation is needed.
+
+After explicit owner confirmation, Product Hunt applied the description and
+maker-comment replacement from three-month to two-month, including the matching
+public product description. A fresh launch read confirmed only description and
+commentBody changed; all other saved launch values and scheduling are unchanged. Stripe Dashboard
+redirected to sign-in; live dashboard settings were not inspected or changed.
+Website deployment remains pending. Asset text burned into existing videos has
+not been certified by this source-copy change.
+
+
 ## 2026-11-26 · Query-led search follow-through
 
 First SEO batch was verified on production, including salon/barber/scorecard mobile
@@ -4207,3 +4237,7 @@ Production acceptance: content commit `0064103`, Forge deployment `84118278` obs
 ### Homepage editorial portrait — 26 November 2026
 
 Added the approved refined owner portrait without tattoos or founder caption, neutral ivory styling and 600/900px responsive WebP assets. Client/SSR build, 27 route budgets and four Homepage tests (137 assertions) passed. Desktop composition inspected locally. Follow-up visual checks passed at 320/390/430px phone, 768px tablet and 1440px desktop widths. Phone/tablet checks showed no horizontal overflow. Refined tablet spacing and portrait alignment, then verified the updated composition; client/SSR build and 27 route budgets passed again. No deployment performed. See `docs/audits/2026-11-26-homepage-portrait.md`.
+
+### Product Hunt launch pages — 29 November 2026
+
+Implemented editorial/interactivity refinements for walkthrough, pricing and contact; refund v1.0 publication effective 29 November is owner-authorized. Preserved existing two-month trial updates. Local focused checks passed (33 tests / 666 assertions), broader run passed 532 with three optional skips and one image-count assertion corrected in a targeted rerun. Client/SSR build and 27 route budgets passed. Desktop/mobile composition, contact validation, calculator preset and policy draft-label absence checked locally. See `docs/audits/2026-11-29-launch-pages/README.md`; deployed acceptance remains to be verified.

@@ -336,3 +336,10 @@ inputs now flex into remaining space; affixes never shrink or wrap. Leading curr
 and calendar boxes align, refinement-toggle icons retain their width, and breakdown
 amounts stay together. Builds/math/server markup are checked; browser access remains
 unavailable, so full visual certification is explicitly pending.
+
+## Standard trial presentation — 2026-11-29
+
+FR-01: signed-out header/mobile and pricing badges use shared trial-month props
+(two months), with existing spacing, focus and action hierarchy. Existing account
+trial notices retain their saved end date; paid users retain dashboard/subscription
+actions. No new notification or recovery interaction is introduced.

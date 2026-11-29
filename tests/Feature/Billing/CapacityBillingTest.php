@@ -534,7 +534,8 @@ it('uses server priced graduated items for annual Stripe checkout and preserves 
         expect($result['provider_session_id'])->toBe('cs_graduated_sdk');
         $params = $client->requests[0]['params'];
         expect($params['line_items'])->toBe([['price' => $card->terms['base_price_id'], 'quantity' => 1], ['price' => $card->terms['location_price_id'], 'quantity' => 4], ['price' => $card->terms['staff_price_id'], 'quantity' => 49]])
-            ->and($params['mode'])->toBe('subscription')->and($params['allow_promotion_codes'])->toBe('false');
+            ->and($params['mode'])->toBe('subscription')->and($params['allow_promotion_codes'])->toBe('false')
+            ->and($params['subscription_data'])->not->toHaveKeys(['trial_end', 'trial_period_days']);
     });
     expect($quote['total_minor'])->toBe(331000)->and($subscription->fresh()->status->value)->toBe('trialing')->and($subscription->fresh()->capacity_snapshot)->toBeNull();
     $attempt->update(['provider_transaction_id' => 'cs_graduated_sdk']);

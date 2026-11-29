@@ -1,5 +1,22 @@
 # Decision log
 
+## Two-month standard account trial — 2026-11-29
+
+Owner-approved FR-01 change supersedes the three-month standard trial approved
+on 2026-11-07. New verified accounts receive **two calendar months**, with
+month-end clamping and no automatic charge or card requirement. Existing saved
+trial dates, separately agreed pilot dates and paid subscriptions remain intact.
+`billing.trial_months` controls onboarding; the public header/pricing badge reads
+the same shared configuration. `billing.trial_label` is `2-month`; retained
+`trial_days=60` is compatibility data, not the calendar expiry calculation.
+Legal templates and solution copy use the shared label. Stripe Checkout starts
+an explicitly confirmed paid subscription and must not append another provider
+trial. Retired Larafast/Cashier routes remain disabled. Product Hunt launch and
+product descriptions must match the two-month offer; its separate public-edit
+confirmation is required by the connector. Historic audits retain their original
+observations. Deployment and external saves require separate verified evidence.
+
+
 ### Product Hunt launch presentation — 2026-11-25 — Accepted
 
 Owner authorized a 30 November Product Hunt launch, a short real-product demo,
@@ -3791,3 +3808,7 @@ consent, tracking expansion or deployment authorization is inferred.
 
 Open decision: sales-enquiry retention duration and an eventual operator inbox UI.
 The current CLI lists unresolved references and supports explicitly checked recovery.
+
+### Owner-authorized launch pages and refund publication — 2026-11-29
+
+Owner explicitly requested the walkthrough, pricing, contact, terms and refund pages live as production pages before the 30 November Product Hunt launch, and clarified that no scheduled automation is requested. Publish refund version 1.0 effective 29 November 2026, superseding ADR-080's separate public refund-review presentation. Preserve prior purchase rights, cancellation-at-renewal behavior, case-by-case request assessment and mandatory remedies. Do not introduce a money-back guarantee, refund SLA, jurisdiction or liability cap. Appointment deposits/provider refunds remain unavailable; external service businesses own their payment decisions. This publication authority does not certify provider operations or waive remaining operational gates. Terms retain their existing effective date; plain-language edits do not introduce new contractual restrictions.

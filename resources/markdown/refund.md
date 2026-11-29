@@ -1,8 +1,7 @@
 <span id="status-and-scope"></span>
 ## 1. Status, scope and payment roles
 
-This proposed Refund, Return and Cancellation Policy is a review draft and is
-not yet effective. Refund eligibility and service timelines remain under review.
+This policy explains cancellation and refund requests for ClipperDesk software subscriptions and distinguishes them from payments to independent service businesses. It takes effect on 29 November 2026. Earlier purchases retain any rights and commitments that applied when they were made.
 Operator: **{{operator_name}}**. Postal contact: {{operator_address}}.
 Support and privacy contact: **{{privacy_email}}**.
 
@@ -10,14 +9,14 @@ Clipperdesk has two separate payment contexts. They must not be confused:
 
 | Payment | Seller or service provider | Current payment role | Policy that controls |
 | --- | --- | --- | --- |
-| Clipperdesk software subscription | {{operator_name}} supplies the software; contact details are listed above | Stripe processes the subscription payment and hosts secure billing controls | The final approved Clipperdesk terms and refund policy, mandatory law and applicable Stripe payment-service terms |
+| Clipperdesk software subscription | {{operator_name}} supplies the software; contact details are listed above | Stripe processes the subscription payment and hosts secure billing controls | The ClipperDesk terms and this refund policy, mandatory law and applicable Stripe payment-service terms |
 | Salon appointment, deposit or in-person sale | The service business shown on the booking or receipt provides the service or product | Checkout records payments received elsewhere. Online deposit collection and provider refunds are not currently available | The Business Customer's displayed booking/cancellation policy, mandatory law and the applicable payment-provider rules |
 
 Clipperdesk does not ship physical goods. Retail products recorded in Clipperdesk
 are presently sold and fulfilled by the Business Customer in person unless
 that Business Customer separately publishes an approved delivery policy.
 
-Nothing in this draft limits a refund, cancellation, withdrawal, chargeback or
+Nothing in this policy limits a refund, cancellation, withdrawal, chargeback or
 consumer right that applicable law does not permit the relevant seller or
 service provider to limit.
 
@@ -45,44 +44,26 @@ An approved refund may end access to the refunded product or period.
 
 ### 2.3 Subscription refund requests
 
-The approved Clipperdesk operator is responsible for the proposed subscription
-refund policy and decision; Stripe processes the payment and any provider-backed
+The ClipperDesk operator is responsible for subscription refund decisions; Stripe processes the payment and any provider-backed
 refund submitted by that operator. A Business Customer may review invoices and
-billing controls in the Stripe Customer Portal and may use an approved
-Clipperdesk billing-support path. Questions can be sent to **{{privacy_email}}**;
+billing controls in the Stripe Customer Portal and can contact our team through the [contact page](/contact). Questions can be sent to **{{privacy_email}}**;
 this contact does not create an automatic refund entitlement.
 
-Eligibility is determined by the Clipperdesk commitment shown at purchase,
-the final approved policy and mandatory law. This draft does not create an automatic refund entitlement or guarantee.
+Refund requests are assessed individually against the purchase terms, payment records, services supplied and applicable law. Contact us about duplicate or incorrect charges, an unauthorized payment, or paid access that could not be provided. Cancellation alone does not entitle you to a refund for an unused part of a billing period. Any written refund commitment made at purchase and mandatory legal remedies remain applicable.
 
 <span id="appointment-refunds"></span>
 ## 3. Salon appointments, deposits and sale cancellations
 
 The service business shown on the booking page is responsible for the
 appointment, professional service, in-person product, cancellation decision and
-client support. Before payment, its Clipperdesk booking journey is designed to
-show:
+client support. The business's booking confirmation, receipt and cancellation policy explain its applicable conditions. Contact that business directly about cancellation, service quality, retail returns or money it has collected. ClipperDesk does not set its refund policy or make decisions on its behalf.
 
-- the salon, selected service and location;
-- the amount and ISO currency;
-- whether a deposit is required and how it is calculated;
-- the free-cancellation cutoff, deposit refundability, cancellation fee and
-  no-show fee configured by that Business Customer; and
-- links to the Business Customer's own terms and privacy notice.
-
-The exact policy shown and accepted at booking is retained with the appointment
-and controls the normal refund decision. A later policy change must not
-retroactively reduce the rights shown for that transaction.
-
-A verified deposit can be applied to the final sale. Any cancellation, refund
-or forfeiture must follow the policy accepted at booking and applicable law.
-Recording an adjustment does not transfer money through a payment provider.
+Online deposit collection is not currently available in ClipperDesk. If a business collects money using another payment service, it must arrange any refund through that service. Recording a cancellation or adjustment in ClipperDesk does not move money.
 
 <span id="eligibility"></span>
-## 4. Proposed appointment-payment eligibility rules
+## 4. Appointment-payment eligibility
 
-Subject to the Business Customer's displayed policy and mandatory law, a full
-or partial refund should be approved when:
+Subject to the Business Customer's displayed policy and mandatory law, the business assesses whether a full or partial refund is due in situations such as:
 
 - the Business Customer cancels and cannot provide a reasonable replacement;
 - a cancellation is made before the displayed cutoff and the accepted deposit
@@ -130,12 +111,11 @@ not by itself evidence that money reached the client's account.
 Use the authenticated Clipperdesk billing page or Stripe Customer Portal. An
 authorized Business Customer owner may review subscription state, invoices and
 provider controls there. Send billing-support questions to **{{privacy_email}}**.
-Refund decision and submission responsibilities still require approval before
-this policy takes effect.
+Include your account email, invoice or payment reference, payment date, amount and reason. Do not send full card details, security codes or passwords. We will explain the decision and, if approved, the amount and submission status.
 
 ### 5.3 Information and decision timeline
 
-Contact the responsible seller for the status of your request. Acknowledgment, decision and submission timelines are under review; this draft provides no response-time guarantee.
+We review requests after receiving enough information to identify the account and payment. We may ask for further information to verify a request safely. Contact us with your original reference for an update; please do not submit the same request repeatedly. Decision time depends on the issue and any checks required. A request is not confirmation that a refund has been approved or sent.
 
 <span id="processing-times"></span>
 ## 6. Processing and bank timelines
@@ -153,9 +133,7 @@ of a separate credit appearing. Provider or bank failure can take longer to
 identify. Where available, the merchant should supply the refund reference so
 the customer can ask their bank to trace it.
 
-For a Clipperdesk subscription, the final approved policy must state the
-operator's submission target and the expected Stripe and bank processing
-timeline without promising a guaranteed credit date.
+For a ClipperDesk subscription, we confirm when an approved refund has been submitted. If the credit has not appeared after 10 business days from submission, contact us with the original reference so we can check its status. Your bank may need a refund reference to trace the credit.
 
 These timeframes begin after approval and provider submission; they do not mean
 the credit is guaranteed to appear on a specific day. Weekends, bank holidays,
@@ -194,4 +172,4 @@ Financial corrections remain linked to the original payment. Recording a refund 
 
 ## 9. Policy status and changes
 
-This policy remains under review and has no effective date. An approved version will state the operator’s refund terms and service timelines. Material changes must not retroactively reduce rights for a completed purchase. The policy shown when a purchase is confirmed should remain available with its transaction record.
+The current version and effective date appear at the top of this page. Material changes do not retrospectively reduce rights for a completed purchase. Any transaction-specific written commitment and rights that cannot lawfully be excluded continue to apply. Contact us if you need the terms applicable to an earlier purchase.

@@ -1,5 +1,22 @@
 # ClipperDesk UI/UX standards and product design system
 
+## Two-month standard account trial — 2026-11-29
+
+Owner-approved FR-01 change supersedes the three-month standard trial approved
+on 2026-11-07. New verified accounts receive **two calendar months**, with
+month-end clamping and no automatic charge or card requirement. Existing saved
+trial dates, separately agreed pilot dates and paid subscriptions remain intact.
+`billing.trial_months` controls onboarding; the public header/pricing badge reads
+the same shared configuration. `billing.trial_label` is `2-month`; retained
+`trial_days=60` is compatibility data, not the calendar expiry calculation.
+Legal templates and solution copy use the shared label. Stripe Checkout starts
+an explicitly confirmed paid subscription and must not append another provider
+trial. Retired Larafast/Cashier routes remain disabled. Product Hunt launch and
+product descriptions must match the two-month offer; its separate public-edit
+confirmation is required by the connector. Historic audits retain their original
+observations. Deployment and external saves require separate verified evidence.
+
+
 Status: Canonical standard; the ClipperDesk visual and component foundation is
 implemented, while individual product surfaces may still require review against
 this document.
@@ -1608,3 +1625,7 @@ Optional numbered product-evaluation steps reuse PublicContainer, solution-secti
 The approved owner portrait uses neutral ivory, natural colour and a black knit top without tattoos or a visible identity label. Preserve image colour (no multiply blending). Desktop uses a face-safe crop; at 700px and below retain the complete 4:5 image, capped at 440px wide. Supply 600/900px WebP sources with dimensions and lazy loading.
 
 At 701–1050px, the editorial portrait is vertically centered beside the benefits with a 32px column gap and fully rounded corners. Keep 32px bottom section padding so the portrait reads as a contained image on tablet widths.
+
+### Product Hunt acquisition pages — 2026-11-29
+
+Walkthrough uses an accessible five-choice editorial guide, with pressed button states, a polite result region and links into crawlable workflow evidence. Pricing retains its authoritative calculator and adds a navy editorial interlude. Contact uses an ivory architectural scene and a mobile form jump link. All share restrained indigo actions and optimized generated imagery; no autoplay or heavy animation library. Illustration labels do not imply customer endorsement.

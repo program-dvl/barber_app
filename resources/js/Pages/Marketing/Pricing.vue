@@ -12,6 +12,7 @@ import FaqList from '@/Components/Marketing/FaqList.vue';
 import { capacityEstimate, capacityAnnualSaving, capacityMonthlyEquivalent } from '@/Support/capacityPricing';
 import { emitMarketingEvent } from '@/Support/marketingTelemetry';
 import '../../../css/public-pricing.css';
+import '../../../css/launch-pages.css';
 import '../../../css/subscription-offers.css';
 
 const props = defineProps({ catalog: Object, seo: Object });
@@ -35,6 +36,7 @@ const authenticated = computed(() => Boolean(page.props.auth?.user));
 const signupHref = computed(() => authenticated.value ? subscriptionHref.value : route('register', estimate.value ? { plan: 'capacity', interval: interval.value, locations: estimate.value.locations, staff: estimate.value.staff } : {}));
 const money = amount => new Intl.NumberFormat('en-US', { style: 'currency', currency: market.value?.currency || 'USD', minimumFractionDigits: amount % 100 ? 2 : 0, maximumFractionDigits: 2 }).format(amount / 100);
 const choices = [{ label: 'Solo professional', locations: 1, staff: 1 }, { label: 'Small team', locations: 1, staff: 5 }, { label: 'Growing business', locations: 1, staff: 10 }, { label: 'Large team', locations: 1, staff: 20 }, { label: 'Multi-location business', locations: 4, staff: 20 }];
+function openEstimator() { const panel = document.querySelector('.pricing-estimator'); if (panel) panel.open = true; }
 function choose(example) { locations.value = example.locations; staff.value = example.staff; }
 function step(kind, delta) { const field = kind === 'locations' ? locations : staff; const max = kind === 'locations' ? props.catalog.max_locations : props.catalog.max_staff; field.value = Math.max(1, Math.min(max, (Number(field.value) || 1) + delta)); }
 const features = [
@@ -68,7 +70,7 @@ watch(interval, value => emitMarketingEvent('marketing_pricing_interval_changed'
                     <div class="cd-family-hero-copy">
                         <p class="cd-eyebrow">Pricing</p>
                         <h1 class="mt-5 max-w-4xl font-display cd-public-title font-semibold leading-[0.98] tracking-[-0.055em] text-balance">One platform.<br/>A price that grows with you.</h1>
-                        <p class="mt-7 max-w-2xl text-lg leading-8">Manage bookings, clients, team schedules and reporting in one place. One subscription for your whole business.</p>
+                        <p class="mt-7 max-w-2xl text-lg leading-8">Manage bookings, clients, team schedules and reporting in one place. One subscription for your whole business.</p><div class="launch-pricing-path" aria-label="One connected subscription"><span>Bookings</span><span>Clients</span><span>Your team</span></div><p class="launch-pricing-caption">Start with your day. Add people and places as you grow.</p>
 
                     </div>
                     <div class="pricing-start-card">
@@ -80,14 +82,14 @@ watch(interval, value => emitMarketingEvent('marketing_pricing_interval_changed'
                             <small>USD · 1 location + 1 bookable staff member</small>
                         </div>
                         <p v-else class="pricing-start-unavailable">Explore ClipperDesk with a free trial.</p>
-                        <Link :href="trialHref" class="cd-button cd-button-primary pricing-hero-cta" data-cta-context="pricing_hero" :data-cta-action="authenticated ? 'dashboard' : 'trial'"><span v-if="!authenticated" class="pricing-trial-badge"><BoltIcon aria-hidden="true"/>3 months free</span>{{ trialLabel }}<ArrowRightIcon aria-hidden="true"/></Link>
-                        <p class="pricing-trial-note">Three months to make it yours. Bring your team, settle into your routine and see what a smoother day feels like.</p>
+                        <Link :href="trialHref" class="cd-button cd-button-primary pricing-hero-cta" data-cta-context="pricing_hero" :data-cta-action="authenticated ? 'dashboard' : 'trial'"><span v-if="!authenticated" class="pricing-trial-badge"><BoltIcon aria-hidden="true"/>{{ page.props.publicTrial.months }} months free</span>{{ trialLabel }}<ArrowRightIcon aria-hidden="true"/></Link>
+                        <p class="pricing-trial-note">{{ page.props.publicTrial.months }} months to make it yours. Bring your team, settle into your routine and see what a smoother day feels like.</p>
                         <div class="pricing-trial-note"><CheckIcon aria-hidden="true"/><span>No credit card required</span></div>
                     </div>
                 </div>
             </PublicContainer></section>
 
-            <section class="pricing-features" aria-labelledby="pricing-included-title"><PublicContainer><div class="pricing-section-heading"><h2 id="pricing-included-title">All core features included.</h2><p>The same tools for a solo professional or a multi-location team.</p></div><div class="pricing-feature-grid"><article v-for="feature in features" :key="feature.title"><component :is="feature.icon" aria-hidden="true"/><h3>{{ feature.title }}</h3><p>{{ feature.body }}</p></article></div></PublicContainer></section>
+            <section class="launch-pricing-editorial"><PublicContainer><div><p class="cd-eyebrow">Room to grow</p><h2>Your ambition.<br>A little more breathing room.</h2><p>From your first client to your next location, keep the same connected tools. Your subscription reflects your locations and the people taking appointments.</p><a href="#pricing-builder-title" @click="openEstimator" class="cd-button cd-button-secondary">Explore your estimate</a></div><img src="/images/marketing/editorial/connected-day.webp" alt="A calm contemporary service business reception" width="1200" height="800" loading="lazy"></PublicContainer></section><section class="pricing-features" aria-labelledby="pricing-included-title"><PublicContainer><div class="pricing-section-heading"><h2 id="pricing-included-title">All core features included.</h2><p>The same tools for a solo professional or a multi-location team.</p></div><div class="pricing-feature-grid"><article v-for="feature in features" :key="feature.title"><component :is="feature.icon" aria-hidden="true"/><h3>{{ feature.title }}</h3><p>{{ feature.body }}</p></article></div></PublicContainer></section>
 
             <section v-if="monthlyRate" class="pricing-growth" aria-labelledby="pricing-growth-title"><PublicContainer>
                 <div class="pricing-section-heading"><h2 id="pricing-growth-title">Simple pricing as you grow.</h2></div>

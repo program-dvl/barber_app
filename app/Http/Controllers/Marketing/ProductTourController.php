@@ -16,10 +16,10 @@ class ProductTourController extends Controller
                 ...$step, 'screenshots' => $evidence->screenshots([$step['id']]),
             ])->values(),
             'seo' => [
-                'title' => 'Product walkthrough: booking to checkout | ClipperDesk',
-                'description' => 'See real ClipperDesk screens for online booking, calendars, walk-ins, client history and recorded checkout. Explore the workflow before starting a trial.',
+                'title' => 'Appointment Software Walkthrough | ClipperDesk',
+                'description' => 'Explore ClipperDesk appointment scheduling: online booking, team calendars, walk-ins, client history and recorded checkout. Follow a complete visit before your trial.',
                 'canonical' => route('marketing.product-tour'),
-                'image' => url('/images/help/calendar.webp'),
+                'image' => url('/images/marketing/editorial/connected-day.webp'),
             ],
         ]);
     }

@@ -218,15 +218,11 @@ and privacy practices may apply to the functions they perform. Clipperdesk must
 not materially expand a provider's use of Customer Data without the notice,
 contract and approval required by applicable law and the agreement.
 
-Third-party integrations may be unavailable, delayed or rejected. The Platform
-must communicate known material failures honestly and must not treat a provider
-redirect or browser message as final payment or delivery evidence.
+Third-party services may be unavailable or delayed. Payment and message-delivery status depends on confirmation from the relevant provider. A return to the website after payment does not by itself confirm that payment succeeded.
 
 ## 10. Security, availability and support
 
-Clipperdesk uses documented tenant boundaries, role-based access, secure action
-links, protected storage and append-only evidence for specified sensitive
-operations. These controls reduce risk but do not guarantee that the Platform
+Clipperdesk separates business accounts, limits access according to user permissions, protects stored information and retains records of sensitive actions. These controls reduce risk but do not guarantee that the Platform
 is error-free, uninterrupted or immune from attack. The [Security page](/security)
 describes the available safeguards; it does not claim a certification or guaranteed uptime.
 

@@ -51,6 +51,7 @@ class HandleInertiaRequests extends Middleware
         return [
             ...parent::share($request),
             'appName' => config('brand.product_name'),
+            'publicTrial' => ['months' => (int) config('billing.trial_months'), 'label' => config('billing.trial_label')],
             'marketplaceCustomer' => fn () => $request->is('marketplace', 'marketplace/*') ? (($customer = Auth::guard('marketplace')->user()) ? [...$customer->only(['name', 'email', 'public_id', 'phone']), 'photo_url' => $customer->photoUrl()] : null) : null,
             'marketplaceRetryAt' => fn () => $request->session()->get('marketplace_retry_after') ? now()->addSeconds((int) $request->session()->get('marketplace_retry_after'))->getTimestampMs() : null,
             'marketplaceRetryAfter' => fn () => $request->session()->get('marketplace_retry_after'),

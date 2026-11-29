@@ -1,4 +1,5 @@
 <script setup>
+import { computed, ref } from 'vue';
 import SetupSupport from '@/Components/Marketing/SetupSupport.vue';
 import Breadcrumbs from '@/Components/Marketing/Breadcrumbs.vue';
 import ConversionBand from '@/Components/Marketing/ConversionBand.vue';
@@ -8,26 +9,48 @@ import PublicCta from '@/Components/Marketing/PublicCta.vue';
 import HomeLayout from '@/Layouts/HomeLayout.vue';
 import { Head, Link } from '@inertiajs/vue3';
 import '../../../css/help-center.css';
+import '../../../css/launch-pages.css';
 
-defineProps({ steps: Array, seo: Object });
+const props = defineProps({ steps: Array, seo: Object });
+const selected = ref(0);
+const current = computed(() => props.steps[selected.value]);
+const scenes = [
+    { label: 'Book', time: 'Before the visit', title: 'A booking that fits their day.', detail: 'Choose a service. Find a time. Receive a confirmation.', tag: 'Online booking' },
+    { label: 'Plan', time: 'The working day', title: 'Everyone knows what comes next.', detail: 'Appointments, working hours and blocked time, together.', tag: 'Team calendar' },
+    { label: 'Welcome', time: 'An unexpected arrival', title: 'Make room for the next client.', detail: 'Review the wait and the full service window before assigning.', tag: 'Walk-in queue' },
+    { label: 'Remember', time: 'A familiar face', title: 'Start with the details that matter.', detail: 'Visit history and preferences, with access for the right people.', tag: 'Client context' },
+    { label: 'Finish', time: 'A clear close', title: 'The visit becomes a complete record.', detail: 'Review the sale, record payment received and issue a receipt.', tag: 'Recorded checkout' },
+];
 </script>
 
 <template>
     <HomeLayout>
         <Head :title="seo.title" />
-        <section class="cd-public-section cd-family-hero" data-tone="cyan">
+        <section class="cd-public-section launch-tour-hero">
             <PublicContainer>
                 <Breadcrumbs :items="[{ label: 'Home', href: route('marketing.home') }, { label: 'Product walkthrough' }]" />
                 <p class="cd-eyebrow mt-9">Product walkthrough</p>
-                <h1 class="mt-5 max-w-4xl font-display cd-public-title font-semibold leading-tight tracking-tight">Follow a visit from booking to checkout.</h1>
-                <p class="mt-7 max-w-3xl text-lg leading-8">Explore the real screens behind online booking, the working calendar, walk-ins, client history and recorded payments. Built for salons and barbershops, and shared appointment workflows across beauty, wellness, fitness, health and pet services.</p>
-                <div class="mt-8 flex flex-wrap gap-3"><PublicCta context="product_tour_hero" /><Link :href="route('marketing.pricing')" class="cd-button cd-button-hero-secondary">Check pricing</Link></div>
+                <h1 class="mt-5 max-w-4xl font-display cd-public-title font-semibold leading-tight tracking-tight">One visit.<br>Everything connected.</h1>
+                <p class="mt-7 max-w-3xl text-lg leading-8">Explore appointment scheduling software through a complete working day: online bookings, walk-ins, client details and recorded checkout. For teams across beauty, wellness, fitness, health and pet care.</p>
+                <div class="mt-8 flex flex-wrap gap-3"><PublicCta context="product_tour_hero" /><Link :href="route('marketing.pricing')" class="cd-button cd-button-secondary">Check pricing</Link></div>
+            </PublicContainer>
+        </section>
+        <section class="launch-story-section" aria-labelledby="tour-story-title">
+            <PublicContainer>
+                <div class="launch-story-head"><div><p class="cd-eyebrow">Explore the flow</p><h2 id="tour-story-title">A smoother day, one moment at a time.</h2></div><p>Choose a moment to see how the work connects. This is an illustrative guide, not a live booking.</p></div>
+                <div class="launch-story">
+                    <div class="launch-story-art"><img src="/images/marketing/editorial/connected-day.webp" alt="Professionals planning their day in a light-filled service business" width="1200" height="800" fetchpriority="high"><span class="launch-image-note">Illustrative scene</span></div>
+                    <div class="launch-story-content"><div class="launch-story-choices" aria-label="Choose a moment"><button v-for="(scene, index) in scenes" :key="scene.label" type="button" :aria-pressed="selected === index" @click="selected = index">{{ scene.label }}</button></div>
+                        <div class="launch-story-result" aria-live="polite" aria-atomic="true"><p class="cd-eyebrow">{{ scenes[selected].time }}</p><h3>{{ scenes[selected].title }}</h3><p>{{ scenes[selected].detail }}</p><span class="launch-story-tag">{{ scenes[selected].tag }}</span></div>
+                        <a :href="`#${current.id}`" class="cd-button cd-button-secondary">Explore this part of the visit</a>
+                    </div>
+                </div>
             </PublicContainer>
         </section>
         <nav aria-label="Walkthrough steps" class="border-b border-[var(--border-subtle)] bg-white py-5">
             <PublicContainer class="flex flex-wrap gap-x-6 gap-y-3"><a v-for="(step, index) in steps" :key="step.id" :href="`#${step.id}`" class="inline-flex min-h-11 items-center font-semibold text-[var(--brand-primary)] underline underline-offset-4">{{ index + 1 }}. {{ step.id === 'clients' ? 'Client history' : step.id.charAt(0).toUpperCase() + step.id.slice(1) }}</a></PublicContainer>
         </nav>
-        <section v-for="(step, index) in steps" :id="step.id" :key="step.id" class="cd-public-section scroll-mt-28 border-b border-[var(--border-subtle)]">
+        <section v-for="(step, index) in steps" :id="step.id" :key="step.id" class="cd-public-section launch-tour-step scroll-mt-28 border-b border-[var(--border-subtle)]">
             <PublicContainer class="grid items-start gap-10 lg:grid-cols-[0.8fr_1.2fr]">
                 <div>
                     <p class="cd-eyebrow">Step {{ index + 1 }}</p>
