@@ -56,7 +56,7 @@ class GoodHoursDemoSeeder extends Seeder
             'status' => SubscriptionStatus::Trialing,
             'restriction_level' => RestrictionLevel::None,
             'trial_started_at' => now(),
-            'trial_ends_at' => now()->addDays(config('billing.trial_days')),
+            'trial_ends_at' => now()->addMonthsNoOverflow(config('billing.trial_months')),
         ]);
 
         $location = Location::query()->firstOrCreate(['business_id' => $business->id, 'name' => 'Indiranagar Studio'], [

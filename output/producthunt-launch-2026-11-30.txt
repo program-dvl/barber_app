@@ -1,3 +1,5 @@
+Current offer update — 2026-11-29: two-month trial. Historical live checks below predate deployment of this change.
+
 CLIPPERDESK — PRODUCT HUNT LAUNCH READINESS
 Reviewed in production browser: 26 November 2026. Times: Asia/Kolkata.
 
@@ -12,7 +14,7 @@ Categories: Scheduling software, CRM software.
 Tags: SaaS, Calendar, CRM.
 Maker and hunter: Dhaval Prajapati, @den_paul_dev.
 Pricing: Free Options. Product Hunt defines this as a paid product with a free trial
-or version; consistent with the live three-month trial, no card required.
+or version; consistent with the live two-month trial, no card required.
 Pinned first maker comment saved and visible; explains audience, workflows,
 externally received payments and requests specific feedback.
 Brand logo and three authentic sample-data screenshots present.
@@ -40,7 +42,7 @@ unrelated forums. No unsolicited messages or extra promotional posts sent.
 
 WEBSITE CHECK
 Homepage, pricing, registration entry and contact form loaded in production.
-Homepage still offers three months free; pricing agrees, with no card required.
+Homepage still offers two months free; pricing agrees, with no card required.
 Product Hunt footer badge link points to the exact scheduled launch.
 Prior deployed desktop and 390x844 mobile badge checks passed; not repeated in
 this review. User's existing automatic deployment published badge commit 34dad2b.

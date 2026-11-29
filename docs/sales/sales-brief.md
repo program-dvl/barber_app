@@ -1,3 +1,5 @@
+> Updated 2026-11-29: new standard and prospective pilot offers use two calendar months. Already agreed/saved customer dates remain unchanged. Historical authorization below is superseded for new offers by the 2026-11-29 trial decision.
+
 # ClipperDesk — Hamilton sales partner briefing
 
 Prepared: 2026-11-07. Audience: the founder’s sales partner and anyone preparing client presentations or proposals. This is an internal sales reference; adapt the client-facing language below for each business.
@@ -10,7 +12,7 @@ Brand line: **Your whole day. Beautifully run.**
 
 We are selling a simpler working day: fewer places to check, clearer appointments, easier front-desk coordination and a useful record of each visit. The software is a web-based subscription service. Customers use it through a browser; do not promise a native phone app.
 
-Our initial approach is personal: meet local owners, understand their shop, show their actual workflow, offer a three-month pilot trial and help them set up their business in ClipperDesk. The goal is to earn continued paid use through practical value, rather than sell a long list of features.
+Our initial approach is personal: meet local owners, understand their shop, show their actual workflow, offer a two-month pilot trial and help them set up their business in ClipperDesk. The goal is to earn continued paid use through practical value, rather than sell a long list of features.
 
 Hamilton is the initial sales area named by the founder. Confirm the country/province before putting regional claims, local currency, tax language or contract terms into a proposal. This brief does not assume which Hamilton or claim market research about it.
 
@@ -69,19 +71,19 @@ The repository records implemented workflows and dated local verification. That 
 
 Deferred features include memberships, packages, gift cards, loyalty/referrals, bulk campaigns, native apps, marketplace discovery, e-commerce, advanced payroll, franchise controls, AI receptionist and forecasting. A request is feedback, not a delivery commitment.
 
-## 5. The Hamilton three-month pilot offer
+## 5. The Hamilton two-month pilot offer
 
-**Founder-authorized offer:** selected initial Hamilton customers receive a three-month software trial and assistance setting up their shop.
+**Founder-authorized offer:** selected initial Hamilton customers receive a two-month software trial and assistance setting up their shop.
 
 Suggested client wording:
 
-> We’re inviting a small group of Hamilton barbershops and salons to try ClipperDesk for three months. We’ll help you set up your shop, services, team and booking page, then work with you to see whether it fits your day-to-day business. Before you start, we’ll confirm your trial dates, what assistance is included and the price if you choose to continue.
+> We’re inviting a small group of Hamilton barbershops and salons to try ClipperDesk for two months. We’ll help you set up your shop, services, team and booking page, then work with you to see whether it fits your day-to-day business. Before you start, we’ll confirm your trial dates, what assistance is included and the price if you choose to continue.
 
-The standard public signup currently describes a **14-day trial**, starting after email verification, with no card and no automatic charge. The three-month pilot is a separate offer: it is **not automatically activated by this document or a normal signup**. The platform team must apply it through an authorized process and verify the account’s actual expiry before the partner confirms it to the customer.
+The standard public signup currently describes a **2-month trial**, starting after email verification, with no card and no automatic charge. The two-month software trial matches the new standard signup offer. Any separately agreed setup assistance or previously promised pilot dates must be recorded explicitly; this document does not change saved account expiry dates.
 
 Use these safeguards when recording each offer:
 
-- Write down the business, owner, eligible location/staff count, exact start date and expiry in the shop’s time zone. Agree whether “three months” means calendar months; do not silently substitute 90 days.
+- Write down the business, owner, eligible location/staff count, exact start date and expiry in the shop’s time zone. Agree whether “two months” means calendar months; do not silently substitute 60 days.
 - Identify which software access is included, text allowance/usage conditions and any separate costs. Do not describe texts, payment processing or migration as unlimited or free.
 - Agree the setup tasks, who performs them and any costs before work. The founder has authorized help; no fixed turnaround or unlimited ongoing service is established.
 - Explain the continuation price before the trial starts. Give the owner a clear choice about paid continuation; do not imply that signing up authorizes a paid subscription.
@@ -129,7 +131,7 @@ Start with the owner’s workflow, then show only what matters to it.
 3. What causes the most disruption on a busy day?
 4. How do you manage staff hours, changes and arrivals?
 5. What software and payment terminal do you already use?
-6. What would make a three-month trial worthwhile?
+6. What would make a two-month trial worthwhile?
 7. Which records would need to move, and who can authorize that?
 8. Who decides, who needs training and when would a safe start be?
 
@@ -137,7 +139,7 @@ Record the main problem, current tools, essential requirements, objections and a
 
 ### A short pitch
 
-> ClipperDesk brings bookings, walk-ins, staff schedules and client history into one workspace for your shop. You can give clients a booking link, organize the working day and keep a record of checkout without relying on several disconnected places. We’re offering selected Hamilton shops a three-month trial with setup help, so you can judge it using your own workflow before deciding whether to continue.
+> ClipperDesk brings bookings, walk-ins, staff schedules and client history into one workspace for your shop. You can give clients a booking link, organize the working day and keep a record of checkout without relying on several disconnected places. We’re offering selected Hamilton shops a two-month trial with setup help, so you can judge it using your own workflow before deciding whether to continue.
 
 ### A practical 15-minute demo
 
@@ -160,7 +162,7 @@ Use a tested fictional shop. Explain that sample appointments and amounts are il
 | “My team isn’t technical.” | “Let’s show the actual booking, arrival and checkout steps, then include your team in setup and training.” |
 | “Will you bring me customers?” | “You receive a booking link for your existing channels. Marketplace discovery and guaranteed leads are not part of the offer.” |
 | “Can it take card payments or deposits?” | “Checkout records payments received elsewhere. We aren’t offering online deposit collection in this pilot; we’ll check your existing payment workflow.” |
-| “Is everything free for three months?” | “The offer covers the agreed software trial and setup assistance. We’ll write down any messaging, migration or other separate costs before you start.” |
+| “Is everything free for two months?” | “The offer covers the agreed software trial and setup assistance. We’ll write down any messaging, migration or other separate costs before you start.” |
 | “What happens afterwards?” | “You can review the results and choose whether to subscribe. We’ll confirm the price and account options before your trial ends.” |
 | “Can you add this feature?” | “I’ll record the requirement and get a clear answer. It isn’t included unless we explicitly agree it.” |
 | “Is it compliant and secure?” | “The product includes access controls and separate business workspaces. We can share the current policies and review your requirements; I won’t claim a certification we don’t hold.” |
@@ -206,7 +208,7 @@ Recommended pitch deck:
 4. Real product screenshots with fictional data.
 5. The workflows relevant to this particular shop.
 6. Personal setup assistance and the rollout plan.
-7. Three-month Hamilton pilot, dates and included scope.
+7. Two-month Hamilton pilot, dates and included scope.
 8. Confirmed continuation price and separate costs.
 9. What the trial will measure.
 10. Next step: a discovery/demo or scheduled setup meeting.
@@ -237,7 +239,7 @@ Use product evidence rather than invented customer counts, revenue figures, test
 | Partner compensation, expenses and authority to negotiate | Founder and partner |
 | Verified demo account and deployed features | Platform team |
 
-These details do not negate the founder’s three-month offer. They make it specific enough to deliver consistently without changing global signup behavior or promising unapproved services.
+These details do not negate the founder’s two-month offer. They make it specific enough to deliver consistently without changing global signup behavior or promising unapproved services.
 
 ## 14. Internal source references
 
@@ -247,4 +249,4 @@ Use the latest module and decision records when refreshing this brief; older ori
 - [Product requirements](../product-requirements.md): FR-01–05 setup, FR-06–10 scheduling/booking, FR-11–13 client records/communications, FR-14–18 commerce/reporting, FR-19–21 settings/support/help.
 - [Business setup](../modules/business-setup.md), [public website claims](../modules/public-website.md), [subscription pricing](../modules/subscription-billing.md) and [public pricing](../modules/public-pricing.md).
 - [Accepted and open decisions](../decisions.md): ADR-056/063 pricing; setup/migration assistance dated 2026-11-06; OPEN-10/11/13/15 regional, legal and operational gates; OPEN-16/21 deposit limitations; OPEN-25 public reviews.
-- Three-month Hamilton pilot and setup assistance: founder’s direct instruction in this chat on 2026-11-07. This document records the sales offer; no account, global trial setting or deployment was changed.
+- Historical three-month Hamilton pilot and setup assistance: founder’s instruction on 2026-11-07. New-offer duration is superseded by the platform-wide two-month instruction on 2026-11-29; existing agreed dates remain intact.

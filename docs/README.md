@@ -41,7 +41,7 @@ exists.
 Marketplace acquisition planning: [multi-industry local growth strategy](strategy/marketplace-local-growth-plan.md) and [separate-thread Codex prompt](prompts/marketplace-local-growth.md). These are planning artifacts, not shipped SEO or publication approval.
 
 Sales partner reference: [Hamilton pilot sales brief](sales/hamilton-partner-sales-brief.md)
-covers positioning, discovery, pricing, the founder-authorized three-month pilot,
+covers positioning, discovery, pricing, the current two-month offer,
 assisted setup and presentation preparation. It does not change account trials.
 
 | Document | Purpose | Update trigger |

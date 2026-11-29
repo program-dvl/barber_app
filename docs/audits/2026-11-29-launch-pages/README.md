@@ -28,3 +28,7 @@ Built-in imagegen generation mode. Saved as `public/images/marketing/editorial/c
 - No actual production contact enquiry or payment was sent during QA.
 
 Deployment evidence is recorded separately after verification.
+
+## Release status
+
+Release commit `c22c81b` pushed to `origin/master`. It includes the separately owner-approved two-month trial configuration/shared prop changes required by the pricing and CTA views; unrelated local sales materials, posters and seed/environment changes were left unstaged. Targeted FrontsiteQualityTest rerun passed three tests / 62 assertions. Initial production checks still returned the old refund review status after the push; no successful deployment is claimed. Forge currently requires sign-in, so deployment inspection/recovery needs an authenticated session.
