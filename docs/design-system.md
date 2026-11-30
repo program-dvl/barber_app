@@ -1,5 +1,18 @@
 # ClipperDesk UI/UX standards and product design system
 
+### Barbershop video-first hero — 2026-11-30
+
+Pair the acquisition headline/actions and a single 16:9 video in the opening
+hero; on phones the video precedes the introduction. Replace the hero photograph
+and separate video promotion so the opening has one visual focus. Reuse the Book
+demo preview treatment: navy-dimmed local artwork, white play circle, gentle
+poster/icon hover, visible focus and reduced-motion support. Omit exact-runtime
+marketing labels, repeated day-specific headings and the written transcript
+disclosure at the owner's request. Native controls appear after play; native
+SSR controls remain usable without JavaScript. Persistent delivery failures use
+one AppNotice and a real sample-day anchor. Preserve 48px wrapping actions and
+reserved video dimensions; never load video bytes for a hover preview.
+
 ## Two-month standard account trial — 2026-11-29
 
 Owner-approved FR-01 change supersedes the three-month standard trial approved

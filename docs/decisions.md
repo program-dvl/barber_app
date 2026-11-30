@@ -1,5 +1,18 @@
 # Decision log
 
+### Barbershop explainer delivery — 2026-11-30 — Accepted
+
+Owner requested a first-party video on the barbershop solution, then refined it
+to the opening hero, video-first mobile order, Book demo style hover preview,
+no exact-runtime promotion and no written walkthrough disclosure. This is
+acquisition presentation under FR-01/19 and PRD sections 3/4, not expanded
+product scope. Reuse the supplied captioned asset, shared preview styling and
+AppNotice; retain readable existing workflow content and a sample-day recovery
+action. VideoObject uses the real playable file and existing entity graph.
+Record the actual first public publication time through deployment configuration;
+do not infer it from creation, builds or requests. No video-indexing/ranking
+claim or new watch route is approved by this change.
+
 ## Two-month standard account trial — 2026-11-29
 
 Owner-approved FR-01 change supersedes the three-month standard trial approved

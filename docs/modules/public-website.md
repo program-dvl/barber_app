@@ -12,6 +12,41 @@ This specification does not promote deferred product capabilities or waive launc
 
 ## Customer content boundary
 
+### Barbershop video-first opening — 2026-11-30
+
+FR-01/19 and PRD sections 3/4: the owner-approved barbershop explainer replaces
+the illustrative hero photograph. Desktop pairs the existing H1 and signup
+actions with the video; mobile places the video before the introduction. There
+is one player, no separate video card or written transcript disclosure. Visible
+marketing labels omit the exact runtime and repeated Saturday references. The
+original narration and captions remain in the video. Existing workflow sections
+continue to provide readable product detail.
+
+`BarbershopVideo` reuses the Book demo preview styles: dimmed local poster, white
+play circle, gentle image/icon hover, focus outline and reduced-motion support.
+The full preview is a labelled button; native controls take over after play. The
+overlay is progressively enhanced after mount, leaving native controls usable
+in actual SSR HTML without JavaScript. A source or player failure shows one
+AppNotice with a working “Try a sample day” anchor, rather than a repeated retry
+or a transcript. Playback pauses when leaving the component.
+
+The first-party H.264/AAC file is 4,394,284 bytes at 1280×720; its approximately
+52 KiB WebP poster reserves a 16:9 frame. `preload="none"`, no autoplay, no
+third-party player and no new animation dependency keep the MP4 out of initial
+page loading. The video/source exists in both real SSR and fallback HTML.
+`config/marketing-videos.php` owns the asset paths and accurate metadata.
+StructuredDataGraph attaches one VideoObject to the existing WebPage and
+Organization identities, with canonical media URLs, duration and the narration
+transcript. The transcript is metadata, not a visible reading control.
+
+Set `BARBERSHOP_VIDEO_PUBLISHED_AT` to the actual first public deployment time
+with an ISO 8601 time zone, then rebuild the configuration cache. Until then,
+uploadDate is omitted deliberately: the markup is not Google rich-result
+complete. This solution page remains supporting product content, not a claimed
+watch page. Deployment, public asset delivery/range requests, rich-result
+validation and Search Console video indexing remain separate checks. See
+[deployment notes](../deployment/barbershop-video.md).
+
 ### Product Hunt launch badge (2026-11-25)
 
 The public MarketingFooter and its Blade legal fallback link to the scheduled

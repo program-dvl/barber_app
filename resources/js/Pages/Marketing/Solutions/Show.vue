@@ -1,5 +1,6 @@
 <script setup>
 import SolutionTimingDemo from '@/Components/Marketing/SolutionTimingDemo.vue';
+import BarbershopVideo from '@/Components/Marketing/BarbershopVideo.vue';
 import SetupSupport from '@/Components/Marketing/SetupSupport.vue';
 import HelpScreenshot from '@/Components/Help/HelpScreenshot.vue';
 import Breadcrumbs from '@/Components/Marketing/Breadcrumbs.vue';
@@ -14,7 +15,7 @@ import { Head, Link, usePage } from '@inertiajs/vue3';
 import '../../../../css/help-center.css';
 import '../../../../css/solutions.css';
 
-defineProps({ experience: Object, solution: Object, features: Array, seo: Object, trialLabel: String, guides: { type: Array, default: () => [] } });
+defineProps({ experience: Object, solution: Object, features: Array, seo: Object, trialLabel: String, video: { type: Object, default: null }, guides: { type: Array, default: () => [] } });
 const page = usePage();
 </script>
 
@@ -25,7 +26,8 @@ const page = usePage();
         <section v-if="experience" class="experience-hero">
             <PublicContainer>
                 <Breadcrumbs :items="[{ label: 'Home', href: route('marketing.home') }, { label: 'Solutions', href: route('marketing.solutions') }, { label: solution.label }]" />
-                <div class="experience-hero-grid">
+                <div class="experience-hero-grid" :class="{ 'barber-hero-grid': video }">
+                    <BarbershopVideo v-if="video" :key="solution.slug" :video="video" />
                     <div class="experience-hero-copy">
                         <p class="cd-eyebrow">{{ experience.eyebrow }}</p>
                         <h1>{{ experience.headline.replaceAll('\\n', '\n') }}</h1>
@@ -34,10 +36,11 @@ const page = usePage();
                         <p class="solution-trial">{{ trialLabel }} free trial after email verification. No card required.</p>
                         <Link :href="route('marketing.pricing')" class="solution-text-link">See pricing <ArrowRightIcon aria-hidden="true" /></Link>
                     </div>
-                    <figure class="experience-hero-image"><img :src="solution.image" :alt="solution.image_alt" width="1400" height="933" fetchpriority="high"><figcaption>Illustrative {{ solution.label.toLowerCase() }} scene</figcaption></figure>
+                    <figure v-if="!video" class="experience-hero-image"><img :src="solution.image" :alt="solution.image_alt" width="1400" height="933" fetchpriority="high"><figcaption>Illustrative {{ solution.label.toLowerCase() }} scene</figcaption></figure>
                 </div>
                 <p class="experience-fit-summary">{{ solution.fit }}</p>
-                <div class="experience-hero-bottom"><span>01 / Your craft</span><span>02 / Your clients</span><a href="#sample-timing">03 / Your connected day ↓</a></div>
+                <div v-if="video" class="experience-hero-bottom"><span>Bookings &amp; walk-ins, together</span><span>One connected visit</span><a href="#sample-timing">Explore a sample day ↓</a></div>
+                <div v-else class="experience-hero-bottom"><span>01 / Your craft</span><span>02 / Your clients</span><a href="#sample-timing">03 / Your connected day ↓</a></div>
             </PublicContainer>
         </section>
         <section v-else class="solution-intro">

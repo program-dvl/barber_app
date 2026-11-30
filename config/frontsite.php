@@ -318,7 +318,7 @@ return [
             'seo_title' => 'Barbershop Software for Bookings & Walk-ins | ClipperDesk',
             'seo_description' => 'Manage barbershop bookings, walk-in queues and client history in one place. Explore the workflow, check pricing and start your ClipperDesk trial.',
             'title' => 'Fit walk-ins around the appointments you promised',
-            'description' => 'See the booked day, keep arrivals in order and choose an eligible barber when the full service fits. Keep the haircut and checkout on the same visit.',
+            'description' => 'Bring bookings and walk-ins together. Give each client your attention, with a clear view of barber time, visits and checkout.',
             'image' => '/images/marketing/industries/barbershop.webp',
             'image_alt' => 'A barber giving a precise haircut in a busy modern barbershop',
             'accent' => 'cobalt',
@@ -328,7 +328,7 @@ return [
                 'calendar',
             ],
             'scenario' => [
-                'title' => 'The Saturday queue meets a booked haircut',
+                'title' => 'A walk-in arrives. A booking is coming up.',
                 'body' => 'A walk-in asks for a haircut and beard service while a regular is due shortly. Add the requested service to the queue, review the estimated wait and check the full service window before starting. A preferred barber may mean a longer wait; explain the choice rather than promising an exact start.',
             ],
             'faqs' => [
@@ -394,7 +394,7 @@ return [
                 'Try starting a service that overlaps the barber’s next appointment.',
                 'Complete one visit and inspect its receipt and client history.',
             ],
-            'final_title' => 'Try your Saturday queue',
+            'final_title' => 'Make your next working day a calmer one',
         ],
         'salons' => [
             'label' => 'Salons',

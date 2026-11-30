@@ -47,6 +47,7 @@ class SolutionController extends Controller
             'experience' => config('solution-experiences.'.$solution),
             'solution' => [...collect($content)->except('requirements')->all(), 'slug' => $solution, 'screenshots' => app(ProductEvidence::class)->screenshots($content['screens'] ?? [])],
             'trialLabel' => config('billing.trial_label'),
+            'video' => $solution === 'barbershops' ? config('marketing-videos.barbershops') : null,
             'guides' => Article::query()->publishable()
                 ->whereIn('slug', match ($solution) {
                     'salons' => ['salon-consultation-notes-a-practical-template-and-example', 'how-to-increase-salon-rebooking-scripts-and-a-30-day-plan', 'how-to-reduce-salon-no-shows-10-practical-strategies-that-work'],

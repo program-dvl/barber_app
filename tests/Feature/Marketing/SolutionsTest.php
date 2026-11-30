@@ -99,7 +99,7 @@ it('renders every rebuilt solution through the actual built SSR renderer', funct
     foreach (array_keys(config('frontsite.solutions')) as $slug) {
         $html = $this->get('/solutions/'.$slug)->assertOk()->getContent();
         expect($html)->toContain(config('solution-experiences.'.$slug) ? 'class="experience-hero"' : 'class="solution-intro"')->toContain('id="fit-check"')
-            ->toContain('fetchpriority="high"')->toContain('Enlarge screenshot:');
+            ->toContain($slug === 'barbershops' ? 'preload="none"' : 'fetchpriority="high"')->toContain('Enlarge screenshot:');
         $visible = preg_replace('/<script\b[^>]*>.*?<\/script>/s', '', $html);
         expect(preg_match_all('/<h1\b/', $visible))->toBe(1);
     }

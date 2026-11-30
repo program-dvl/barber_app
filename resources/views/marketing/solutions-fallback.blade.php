@@ -4,6 +4,16 @@
     @if(!empty($page['props']['solution']))
         @php($solution = $page['props']['solution'])
         @php($experience = $page['props']['experience'] ?? null)
+        @if(!empty($page['props']['video']))
+            @php($video = $page['props']['video'])
+            <section id="barbershop-video" aria-label="See ClipperDesk in action">
+                <video controls playsinline preload="none" poster="{{ $video['poster'] }}" width="{{ $video['width'] }}" height="{{ $video['height'] }}" aria-label="ClipperDesk barbershop tour: Your craft. A calmer queue." style="display:block;width:100%;height:auto;aspect-ratio:16/9">
+                    <source src="{{ $video['src'] }}" type="video/mp4">
+                    Explore the sample day below if your browser cannot play this video.
+                </video>
+                <p>Captions included. An illustrated ClipperDesk day with AI narration. Sample visits, not live availability.</p>
+            </section>
+        @endif
         <h1>{{ $experience ? str_replace('\n', ' ', $experience['headline']) : $solution['title'] }}</h1>
         @if($experience)
             <p>{{ $experience['eyebrow'] }}</p>

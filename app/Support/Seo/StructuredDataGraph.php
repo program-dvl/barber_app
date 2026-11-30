@@ -74,6 +74,33 @@ class StructuredDataGraph
             ]))->values()->all();
         }
         $graph[] = $software;
+        if ($request->routeIs('marketing.solutions.show') && data_get($props, 'solution.slug') === 'barbershops' && is_array($video = data_get($props, 'video'))) {
+            // Supporting video, not a claim that this solution is a watch page.
+            $graph[2]['video'] = ['@id' => $canonical.'#barbershop-video'];
+            $videoNode = [
+                '@type' => 'VideoObject',
+                '@id' => $canonical.'#barbershop-video',
+                'name' => $video['title'],
+                'description' => $video['description'],
+                'thumbnailUrl' => [PublicUrl::canonical(url($video['poster']))],
+                'contentUrl' => PublicUrl::canonical(url($video['src'])),
+                'duration' => $video['duration'],
+                'width' => $video['width'],
+                'height' => $video['height'],
+                'inLanguage' => 'en-GB',
+                'publisher' => ['@id' => $organizationId],
+                'isPartOf' => ['@id' => $canonical.'#webpage'],
+                'transcript' => implode("\n\n", $video['transcript']),
+            ];
+            // Never invent a public upload date from the build/request clock.
+            if (is_string($publishedAt = $video['published_at'] ?? null)
+                && preg_match('/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:Z|[+-]\d{2}:\d{2})$/', $publishedAt)
+                && ($timestamp = strtotime($publishedAt)) !== false
+                && $timestamp <= now()->getTimestamp()) {
+                $videoNode['uploadDate'] = $publishedAt;
+            }
+            $graph[] = $videoNode;
+        }
         if ($request->routeIs('marketing.tools.no-show')) {
             $graph[] = ['@type' => 'BreadcrumbList', 'itemListElement' => [
                 ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => PublicUrl::canonical(route('marketing.home'))],

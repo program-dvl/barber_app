@@ -1,5 +1,27 @@
 # Project status
 
+## 2026-11-30 · Barbershop video-first hero (local)
+
+Replaced the barbershop hero photograph with the captioned explainer; mobile
+places the player before the introduction. Reused Book demo's dimmed poster,
+white play circle and reduced-motion-aware hover. Removed exact-runtime
+marketing labels, repeated Saturday headings and the written walkthrough
+disclosure as requested. A failed video source shows one AppNotice linking to
+the working timing exercise. The native player remains in SSR/fallback HTML.
+
+Verified locally: real playback at 390px and 320px, no horizontal overflow,
+one H1/player/VideoObject, and video-before-heading mobile order. Network
+inspection found only the approximately 52 KiB poster before play and no MP4
+request during hover; hover scales/opacity were observed. Blocking the source
+showed the notice, and its sample-day link reached the visible timing exercise.
+The web video is 4.2 MiB, with no autoplay or added player dependency. Full
+Marketing run: 339 passed, three optional SSR checks skipped (5,774 assertions);
+the focused real built-SSR solution/video run passed all 30 (871 assertions).
+Client/SSR builds and all 28 route budgets passed. No deployment was performed.
+The actual first public publication timestamp, public media/range delivery and
+Google validation remain rollout checks; uploadDate is omitted until that real
+timestamp is configured. See [deployment notes](deployment/barbershop-video.md).
+
 ## 2026-11-30 · Balanced demo request section (local)
 
 Filled the sparse left column with an existing consultation image and a compact session guide; removed the duplicated bottom agenda and tightened form spacing. Desktop screenshot shows comparable column heights; mobile inspection confirms the form precedes the guide and no horizontal overflow at 320px. Client/SSR build passed. No deployment performed.
