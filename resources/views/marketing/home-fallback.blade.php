@@ -31,6 +31,7 @@
         @endforeach
         <h2>Start with your working day.</h2><p>Add services, your team and working hours. Preview your booking page before sharing it. CSV imports help bring existing client, staff, service and product records into your business.</p>
         <p>The interactive sample day needs JavaScript. You can still explore features, pricing and setup help.</p>
+        <section id="quick-demo" aria-labelledby="home-video-title"><h2 id="home-video-title">See a smoother day in action.</h2><p>Watch a 60-second ClipperDesk demo of bookings, walk-ins and client records.</p><a href="{{ route('marketing.live-demo') }}">Book a free live demo</a><p><a href="{{ route('marketing.product-tour') }}">Explore the product walkthrough</a></p></section>
         <a href="{{ route('help.index') }}">Help Center</a>
     </div></section>
 </main>

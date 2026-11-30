@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\DemoVerification;
 use Illuminate\Foundation\Inspiring;
 use Illuminate\Support\Facades\Artisan;
 
@@ -17,3 +18,8 @@ use Illuminate\Support\Facades\Artisan;
 Artisan::command('inspire', function () {
     $this->comment(Inspiring::quote());
 })->purpose('Display an inspiring quote');
+
+Artisan::command('sales:prune-demo-codes', function () {
+    $count = DemoVerification::whereNull('verified_at')->where('updated_at', '<', now()->subDay())->delete();
+    $this->info("Removed {$count} abandoned demo verification records.");
+})->purpose('Remove abandoned demo verification details after 24 hours');

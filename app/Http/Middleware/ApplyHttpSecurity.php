@@ -42,7 +42,7 @@ class ApplyHttpSecurity
             $response->headers->set('Strict-Transport-Security', 'max-age=31536000; includeSubDomains');
         }
 
-        if ($request->is('marketplace', 'marketplace/*') || $request->user() || $this->isTokenProtectedPath($request) || $request->is('book', 'book/*') || $request->routeIs('booking.business')) {
+        if ($request->is('book-demo', 'book-demo/*', 'marketplace', 'marketplace/*') || $request->user() || $this->isTokenProtectedPath($request) || $request->is('book', 'book/*') || $request->routeIs('booking.business')) {
             $response->headers->set('Cache-Control', 'private, no-store');
             $response->headers->set('Pragma', 'no-cache');
         }

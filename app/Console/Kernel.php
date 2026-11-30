@@ -12,6 +12,7 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule): void
     {
+        $schedule->command('sales:prune-demo-codes')->daily()->withoutOverlapping();
         $schedule->command('billing:advance-lifecycle')->everyFiveMinutes()->withoutOverlapping();
         $schedule->command('billing:reconcile-provider-events')->everyFiveMinutes()->withoutOverlapping();
         $schedule->command('billing:reconcile-stripe-checkouts')->everyFiveMinutes()->withoutOverlapping();

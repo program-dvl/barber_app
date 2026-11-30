@@ -183,3 +183,7 @@ to{transform:translateY(0);opacity:1}
 @media(max-width:700px){.salon-editorial{padding-top:42px}.salon-editorial-grid{grid-template-columns:1fr;gap:0;margin-top:26px}.salon-editorial figure{max-width:440px;width:100%;justify-self:center}.salon-editorial img{max-height:none;object-position:center}.salon-editorial-benefits{padding:10px 0 24px}.salon-editorial-benefits article{padding:22px 0}.salon-editorial-benefits p{font-size:15px}}
 
 @media(min-width:701px) and (max-width:1050px){.salon-editorial{padding-bottom:32px}.salon-editorial-grid{gap:32px}.salon-editorial figure{align-self:center}.salon-editorial img{border-radius:20px}.salon-editorial-benefits{padding-bottom:0}}
+
+/* Click-to-load video: no third-party connection until the visitor presses play. */
+.salon-final-demo{display:inline-flex;align-items:center;min-height:44px;margin-left:22px}
+@media(max-width:600px){.salon-final-demo{margin-left:0;margin-top:10px;display:flex}}

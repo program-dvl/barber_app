@@ -497,3 +497,52 @@ decision; production and Product Hunt rollout evidence is tracked separately.
 ### Product Hunt launch refinement — 2026-11-29
 
 FR-01/06/08/09/11/19: walkthrough, pricing and contact add a shared generated editorial asset with distinct layouts. Walkthrough choices are an illustrative guide with no operational requests; all five real workflow sections remain HTML. Contact validation, encrypted storage and mail behavior are unchanged. Refund v1.0 public publication is owner-authorized, with separate subscription/service-business roles and no new guaranteed remedy or timeline. Terms receive plain-language provider/security wording only. Pricing and tour titles now explicitly describe appointment software; existing canonicals/schema stay intact.
+
+### Homepage demo — 2026-11-30
+
+FR-01: the owner-supplied 60-second demo (YouTube `yMZHGiVnx48`) sits between setup support and the final signup CTA. HomeDemoVideo loads a local poster first and creates the privacy-enhanced iframe only on play. Close removes the player and restores focus. HTML copy, a written walkthrough link and the no-JavaScript fallback remain available. The final CTA includes a demo anchor, and the privacy notice describes optional playback. No video metadata or search-result eligibility is invented.
+
+### Free-demo preview and verification spacing — 2026-11-30
+
+FR-01: `/book-demo` reuses HomeDemoVideo below the request form, with its
+self-link to Book a free live demo suppressed. Video styles are owned by the
+shared component stylesheet so the page does not import the full homepage CSS.
+The existing click-to-load privacy-enhanced player, sample-data label, close/focus
+behavior and written walkthrough remain. Non-JavaScript HTML links to the video.
+The verification form adds 16px top padding, giving 44px separation below the
+progress divider. Local desktop and 390px screenshots show readable alignment;
+390px page/scroll widths match. The local verification preview used synthetic
+example.test details and array mail; no real email or completed lead was sent.
+Iframe insertion/removal and focus restoration were verified; full playback was
+not certified in this pass. Client/SSR build, 28 route budgets and 12 focused
+LiveDemo/Homepage tests (181 assertions) pass. Deployment remains separate.
+
+### Verified live-demo requests — 2026-11-30
+
+FR-01: `/book-demo` is indexable with canonical/social metadata, sitemap inclusion and a dedicated server fallback. Free demo follows Resources in shared desktop/mobile navigation; the footer and homepage video card also link to it. Use the existing ivory imagery, navy typography, indigo actions and AppNotice outcomes. Homepage video disclosure/external-link copy is removed at owner request; the written walkthrough uses a short arrow link without an underline.
+
+`DemoVerification` holds an encrypted pending payload and hashed ten-minute code, bound to a server-side session UUID. Row locks serialize verification and resends; five attempts, sixty-second resend cooldown, email/IP limits and endpoint throttles guard abuse. Successful verification creates an encrypted SalesEnquiry and clears pending content/code. The existing atomic delivery service sends to sales plus the private owner copy; failures retain the lead for `sales:enquiries` operator recovery. Page refresh restores pending details or a receipt, and expired codes offer resend without dropping details. All demo routes use private no-store responses. `sales:prune-demo-codes` runs daily to remove unverified records older than 24 hours. Deploy the new migration before serving the page and keep the scheduler active. SMTP inbox receipt remains a deployed-system check.
+
+### Video-first free demo and safe reset — 2026-11-30
+
+FR-01: `/book-demo` now presents its title and shared 60-second video before the
+personal-request form. The preview has a Request your personal demo anchor. The
+old decorative scene is omitted; no duplicate video or illustration is added.
+Clear form is available while entering details and verifying email. The CSRF-
+protected, rate-limited reset clears only the session's pending payload/code,
+retains sent_at and hourly throttles, and focuses the empty name field. Existing
+verified enquiries are preserved. Request another demo rotates the session
+reference after success; it does not cancel the earlier request. Reset failures
+retain entered work and show the existing shared inline notice.
+
+Verified locally: pending-code reset survives reload, clears fields and restores
+name focus; desktop/mobile video precedes the form; 390px layout has no horizontal
+overflow and wrapping actions retain 12px gaps. 17 LiveDemo/Homepage tests pass
+(257 assertions), including invalidated old codes, resend cooldown, preserved
+verified enquiries and another-session isolation. Client/SSR build and 28 route
+budgets pass. No real email, completed new lead or production deployment occurred.
+This supersedes the earlier placement of the video below the form.
+
+FR-01, 2026-11-30: the live-demo page now opens with a compact combined headline/video hero instead of a separate tall introduction. The H1 and no-JavaScript fallback use “Less juggling. More flow.”; SEO metadata retains the explicit free live-demo intent. Shared HomeDemoVideo exposes an opt-in hero variant with eager loading for its small above-fold local poster. The player still loads only on click.
+
+FR-01, 2026-11-30: the free-demo request section reuses the existing connected-day editorial asset and moves the session agenda alongside the form on desktop, after the form on mobile. Form fields and email-verification behavior are unchanged. The illustration is labelled and does not imply a customer testimonial.

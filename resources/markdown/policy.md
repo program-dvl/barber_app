@@ -18,6 +18,10 @@ When you register or use an account, we collect your name, email address, busine
 
 Owners and administrators provide business contact details, addresses, locations, opening hours, services, prices, staff assignments, booking policies and other settings. Subscription records include plan and capacity choices, billing name and email, invoices, payment status and limited payment-method details supplied by the payment provider.
 
+### Free live-demo requests
+
+When you request a live demo, we collect your name, email, business name and any preferred times or questions you provide. We send a six-digit email code to confirm access to that address before forwarding the request to our sales team. This does not create an account or subscribe you to marketing. Codes expire after 10 minutes; abandoned verification details are removed by a daily cleanup after 24 hours. Verified enquiries are retained to arrange and follow up on your request under the retention criteria below.
+
 ### Staff and team members
 
 Businesses provide staff names, contact details, profiles, service qualifications, roles, permissions, working hours, breaks, leave and appointment assignments. Where used, operational records also include commissions, tips and related adjustments. These records support scheduling, access control and business reporting; availability records are not necessarily attendance records.
@@ -121,6 +125,8 @@ On selected public website pages, we offer **Google Analytics 4** to understand 
 When enabled and accepted, Google receives a random browser identifier, basic browser/device information and the public page or bounded interaction being measured. Network requests also disclose your IP address to Google. We send only approved public page addresses, without query strings, fragments or referrers. We do not send names, email addresses, account or business identifiers, form contents, appointment records, private links or payment information. Signed-in pages, sign-in and registration, booking, private appointment links and Help searches are excluded. This measurement does not use Google advertising signals, advertising personalization, User-ID, user-provided data, session replay or fingerprinting. Google describes its processing in [How Google uses information from sites or apps that use its services](https://policies.google.com/technologies/partner-sites) and [Google's Privacy Policy](https://policies.google.com/privacy).
 
 Choose **Cookie settings** in the public website footer to change your choice or withdraw consent. Withdrawal stops future measurement and removes this integration's accessible analytics cookies; it does not automatically erase information already processed by Google. We remember your choice on this browser for up to six months. Analytics cookies are limited to 60 days. The Analytics property uses a two-month retention setting for user-level and event-level information; aggregated standard reports may remain longer. For a request about previously collected information, contact **{{privacy_email}}**. We do not attach your account identity to analytics records; please do not send passwords or private appointment links.
+
+Our homepage offers an optional YouTube demo. The preview image is hosted by Clipperdesk; the YouTube player loads only when you press play. Playing the video connects your browser to YouTube, which may process information such as your IP address and playback activity under [Google's Privacy Policy](https://policies.google.com/privacy). You can use the written product walkthrough without loading the video.
 
 You can also control cookies and storage in your browser. Blocking session or security cookies may prevent sign-in or other functions from working. There is currently no sale or advertising-sharing activity for an opt-out signal to stop.
 

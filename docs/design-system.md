@@ -1629,3 +1629,37 @@ At 701–1050px, the editorial portrait is vertically centered beside the benefi
 ### Product Hunt acquisition pages — 2026-11-29
 
 Walkthrough uses an accessible five-choice editorial guide, with pressed button states, a polite result region and links into crawlable workflow evidence. Pricing retains its authoritative calculator and adds a navy editorial interlude. Contact uses an ivory architectural scene and a mobile form jump link. All share restrained indigo actions and optimized generated imagery; no autoplay or heavy animation library. Illustration labels do not imply customer endorsement.
+
+### Homepage demo — 2026-11-30
+
+Use a restrained white editorial card on the existing cool neutral surface immediately before the final navy CTA. The two-column desktop composition stacks on mobile. A locally hosted WebP poster opens the 16:9 YouTube privacy-enhanced player only after an explicit play action. Keep the written walkthrough and external YouTube fallback available. Closing removes the iframe and returns keyboard focus to play; controls retain 44px targets, wrapping gaps and reduced-motion hover treatment.
+
+### Free-demo verification and preview — 2026-11-30
+
+Use 16px internal top spacing on the verification form, separate from progress
+divider margins. Reuse the shared optional video card, hide its demo-booking
+self-link on `/book-demo`, retain the written walkthrough and click-to-load
+privacy boundary. Preserve form values, code focus, cooldown and recovery copy.
+
+### Live-demo request page — 2026-11-30
+
+Keep a two-column editorial/form layout that stacks on small screens, an explicit mobile jump link, wrapping action rows and shared AppNotice feedback. Use six individually labelled numeric inputs with one-time-code autofill on the first box; full-code paste fills all six, partial paste starts at the selected box, digits advance focus and completion verifies automatically. Focus the first box after sending or a recoverable error, and focus the receipt after success. Resend displays a live cooldown; expired/locked codes disable verification and offer a new code. Success says the team will agree a time, never that a calendar slot is already booked. Free demo follows Resources in both navigation variants.
+
+### Video-first demo actions — 2026-11-30
+
+Place the shared preview before the personal-demo form, with a clear form anchor.
+Group Continue with email and Clear form in the existing wrapping 12px action row.
+Verification keeps Change details (retains work) separate from Clear form (clears
+pending work/code). Reset preserves resend cooldown; completed requests remain
+saved when Request another demo opens a blank form. Inline reset errors must
+remain visible in every stage, including the sent state.
+
+The live-demo availability example uses “Weekday afternoons, Eastern Time (ET)” for Canadian positioning; visitors still enter their own time zone.
+
+### Compact free-demo hero — 2026-11-30
+
+Replace the stacked introduction and white video card on `/book-demo` with one navy/indigo panel: a single HTML H1, lavender emphasis, copy and booking action beside the 16:9 video. Subtle static rings add depth; the existing reduced-motion-aware play hover remains. Stack at 767px with a 38–48px headline and no horizontal overflow. The hero variant is opt-in; the homepage retains its existing card.
+
+### Balanced live-demo request section — 2026-11-30
+
+Pair the request form with the existing labelled consultation image and a compact three-step session guide. This replaces the separate bottom agenda so content is not duplicated. Reduce field/section spacing while retaining 48px inputs and wrapping actions. On mobile, the intro comes first, the form second and the supporting image/guide last; do not put decorative content between the intro and form.

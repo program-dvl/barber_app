@@ -34,6 +34,8 @@
             @endif
                 @if($page['component'] === 'Home')
                     @include('marketing.home-fallback')
+                @elseif($page['component'] === 'Marketing/LiveDemo')
+                    @include('marketing.live-demo-fallback')
                 @elseif($page['component'] === 'Marketing/Contact')
                     @include('marketing.contact-fallback')
                 @elseif(in_array($page['component'], ['Marketing/Solutions/Index', 'Marketing/Solutions/Show']))

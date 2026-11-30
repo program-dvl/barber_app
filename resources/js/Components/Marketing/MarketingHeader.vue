@@ -18,6 +18,7 @@ const navigation = computed(() => {
         { label: 'Use cases', route: 'marketing.use-cases', prefix: '/use-cases' },
         { label: 'Pricing', route: 'marketing.pricing', prefix: '/pricing' },
         { label: 'Resources', route: 'marketing.resources', prefix: '/resources' },
+        { label: 'Free demo', route: 'marketing.live-demo', prefix: '/book-demo' },
         { label: 'Find a salon', route: 'marketplace.discover', prefix: '/marketplace' },
     ];
 

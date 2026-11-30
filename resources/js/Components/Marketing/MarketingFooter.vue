@@ -33,6 +33,7 @@ const groups = computed(() => [
         links: [
             [`About ${page.props.brand?.product_name || 'ClipperDesk'}`, 'marketing.company'],
             ['Contact us', 'marketing.contact'],
+            ['Book a free demo', 'marketing.live-demo'],
             ['Privacy policy', 'policy.show'],
             ['Terms of service', 'terms.show'],
             ['Refund policy', 'refund.show'],

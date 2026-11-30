@@ -32,3 +32,9 @@ Deployment evidence is recorded separately after verification.
 ## Release status
 
 Release commit `c22c81b` pushed to `origin/master`. It includes the separately owner-approved two-month trial configuration/shared prop changes required by the pricing and CTA views; unrelated local sales materials, posters and seed/environment changes were left unstaged. Targeted FrontsiteQualityTest rerun passed three tests / 62 assertions. Initial production checks still returned the old refund review status after the push; no successful deployment is claimed. Forge currently requires sign-in, so deployment inspection/recovery needs an authenticated session.
+
+## Production acceptance — 29 November 2026
+
+Following the owner's deployment confirmation, all five production URLs returned HTTP 200 and the updated content. Initial HTML contains exactly one H1 and a self-canonical on each page. Walkthrough/pricing/contact have unique descriptions, index/follow directives, structured-data blocks and the new editorial image. Legal pages retain their existing intentional noindex/follow/noarchive policy. Both policies contain no review/non-effective labels; refund v1.0 displays 29 November 2026.
+
+Live Chrome checks verified the walkthrough Finish choice updates its selected state and content, the pricing editorial shortcut opens the estimator, and the small-team preset selects five staff with a $52 first-month estimate under the currently displayed offer. The mobile contact shortcut reaches the form. All five mobile page widths matched 390/391px without horizontal overflow; walkthrough desktop composition was also reviewed. Temporary viewport overrides were reset. No live contact enquiry, payment or refund was submitted. These observations supersede the earlier pending-deployment note.

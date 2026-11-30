@@ -6,6 +6,7 @@ import PublicContainer from '@/Components/Marketing/PublicContainer.vue';
 import PublicCta from '@/Components/Marketing/PublicCta.vue';
 import FaqList from '@/Components/Marketing/FaqList.vue';
 import SetupSupport from '@/Components/Marketing/SetupSupport.vue';
+import HomeDemoVideo from '@/Components/Marketing/HomeDemoVideo.vue';
 import SalonDayDemo from '@/Components/Marketing/SalonDayDemo.vue';
 import { ArrowRightIcon, CalendarDaysIcon, UserIcon } from '@heroicons/vue/24/outline';
 import '../../css/homepage.css';
@@ -114,8 +115,9 @@ const moments = [
                 <PublicContainer class="salon-faq-layout"><div><p class="salon-eyebrow">Before you make the move</p><h2>Straight answers.</h2><p>Start with your services, team and working hours. Preview your booking page before sharing it.</p><div class="salon-actions"><PublicCta context="homepage_plan_teaser" /><Link :href="route('marketing.pricing')" class="cd-button cd-button-secondary">See pricing</Link></div></div><FaqList :items="homepage.faqs" /></PublicContainer>
             </section>
             <SetupSupport />
+            <HomeDemoVideo />
             <section class="salon-final">
-                <PublicContainer><h2>Make room for<br>your best work.</h2><div><div class="salon-actions"><PublicCta context="homepage_final" /><Link :href="route('marketing.pricing')" class="cd-button cd-button-secondary">See pricing</Link></div><Link :href="route('marketing.contact')">Need help switching? Talk to us.</Link></div></PublicContainer>
+                <PublicContainer><h2>Make room for<br>your best work.</h2><div><div class="salon-actions"><PublicCta context="homepage_final" /><Link :href="route('marketing.pricing')" class="cd-button cd-button-secondary">See pricing</Link></div><Link :href="route('marketing.contact')">Need help switching? Talk to us.</Link><a href="#quick-demo" class="salon-final-demo">Watch the quick demo</a></div></PublicContainer>
             </section>
         </div>
     </HomeLayout>

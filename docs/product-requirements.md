@@ -1326,3 +1326,7 @@ specified secondary mailbox. Preserve an encrypted enquiry before email delivery
 prevent duplicate sends, show an honest outcome/reference, and provide operator
 recovery for delivery failures. No newsletter subscription or tenant access is
 implied by contacting sales; this is separate from tenant client communications.
+
+### Free live-demo requests — owner approved 2026-11-30
+
+FR-01 public acquisition includes a dedicated live-demo request page matching the homepage design. Visitors provide their name, email and business, with optional questions and preferred times/time zone, then verify a six-digit email code. Only verified requests reach both configured sales recipients. Support six separate inputs, full/partial paste, automatic completion, resend cooldown, change-details recovery and an honest saved/sent receipt. The team arranges the session by email; this does not reserve a calendar slot, create an account or subscribe a lead to marketing.

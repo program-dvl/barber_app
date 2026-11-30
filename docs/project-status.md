@@ -1,5 +1,58 @@
 # Project status
 
+## 2026-11-30 · Balanced demo request section (local)
+
+Filled the sparse left column with an existing consultation image and a compact session guide; removed the duplicated bottom agenda and tightened form spacing. Desktop screenshot shows comparable column heights; mobile inspection confirms the form precedes the guide and no horizontal overflow at 320px. Client/SSR build passed. No deployment performed.
+
+## 2026-11-30 · Compact free-demo hero (local)
+
+Combined the opening headline and video into a navy/indigo panel with an explicit booking CTA, replacing two tall stacked sections. Verified desktop and narrow mobile screenshots, exactly one H1 and no horizontal overflow at 320px. Homepage presentation remains the default shared-component variant. Client/SSR build, 17 LiveDemo/Homepage tests (257 assertions), and all 28 frontsite budget entries pass. Not deployed in this task.
+
+## 2026-11-30 · Verified live-demo requests and navigation (local)
+
+Implemented `/book-demo`, six-box email verification, encrypted pending details,
+hashed expiring codes, resend/attempt limits, session-bound receipts and verified
+SalesEnquiry delivery through both configured destinations. Free demo follows
+Resources in desktop/mobile navigation. Homepage removes the YouTube disclosure
+and external watch link, and uses a short non-underlined walkthrough action.
+
+Verified locally: full-code paste and six separately entered digits each completed
+verification and saved a synthetic lead using log mail (no real mail sent).
+Incorrect-code feedback, first-box focus, receipt focus, refresh recovery, narrow
+code layout and 320/390px no-overflow checks passed. The build and all 28 route
+budgets pass. Thirteen focused LiveDemo tests passed (120 assertions). Full
+Marketing run: 330 passed, two skipped, one unrelated article-review test failed
+at a wall-clock second boundary; its complete test file passed on recheck (29
+tests, 274 assertions). Sitemap/canonical crawl expectations include the new page.
+The local migration is applied. Production still needs the migration/build rollout
+and real verification-mail plus both sales-inbox receipt checks. No deployment
+was performed in this task.
+
+## 2026-11-30 · Video-first demo and safe form reset (local)
+
+Preview now precedes the request form. Added Clear form for details/verification
+and Request another demo after success; backend reset invalidates only the current
+pending challenge, preserves cooldown and completed enquiries. Local desktop/390px
+review verified order, reset, reload, focus and no horizontal overflow. 17 focused
+tests / 257 assertions, client/SSR builds and 28 route budgets pass. No real mail,
+new completed lead or deployment performed. See the public-website module.
+
+
+## 2026-11-30 · Free-demo spacing and shared video (local)
+
+Added 16px above the verification eyebrow (44px from the progress divider) and
+reused the homepage video below the form with its self-link hidden. Shared video
+CSS is independently loaded. Desktop/390px local verification screenshots and
+mobile video poster reviewed; no mobile overflow. Player iframe/close/focus
+lifecycle checked; full playback not certified. Synthetic array-mail code request
+only; no real email/lead sent. 12 focused tests / 181 assertions, client/SSR build
+and all 28 route budgets pass. No deployment performed.
+
+
+## 2026-11-30 · Homepage demo video (local; deployment pending)
+
+Added the owner-supplied 60-second YouTube demo before the final homepage CTA, with a local WebP poster, click-to-load privacy-enhanced player, written walkthrough and external YouTube fallback. Closing removes the player and restores play-button focus. Verified locally in Chrome: desktop rendering, 391px and 320px mobile layouts without horizontal overflow, actual mobile playback, and iframe/focus lifecycle. Client/SSR build, all 27 frontsite budget entries and HomepageTest (4 tests, 137 assertions) passed. This addition has not been verified on production.
+
 ## 2026-11-29 · Two-month standard trial (local; website deployment pending)
 
 Owner-approved FR-01 change sets new verified-account trials to two calendar
@@ -4241,3 +4294,7 @@ Added the approved refined owner portrait without tattoos or founder caption, ne
 ### Product Hunt launch pages — 29 November 2026
 
 Implemented editorial/interactivity refinements for walkthrough, pricing and contact; refund v1.0 publication effective 29 November is owner-authorized. Preserved existing two-month trial updates. Local focused checks passed (33 tests / 666 assertions), broader run passed 532 with three optional skips and one image-count assertion corrected in a targeted rerun. Client/SSR build and 27 route budgets passed. Desktop/mobile composition, contact validation, calculator preset and policy draft-label absence checked locally. See `docs/audits/2026-11-29-launch-pages/README.md`; deployed acceptance remains to be verified.
+
+### Launch-page production acceptance — 29 November 2026
+
+Owner-confirmed deployment independently verified on all five public URLs: HTTP 200, one H1, self-canonical and updated content. Acquisition pages indexable with descriptions/schema; legal pages retain existing noindex policy. Refund v1.0 effective 29 November is live without draft labels. Live walkthrough selection, pricing shortcut/preset and mobile contact shortcut verified; all five mobile widths show no horizontal overflow. No live enquiry/payment submitted. See the launch-pages audit for evidence.
