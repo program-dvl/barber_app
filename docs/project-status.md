@@ -1,5 +1,19 @@
 # Project status
 
+## 2026-11-30 · Barbershop release verified on production
+
+Owner confirmed deployment of `76d7d5b`. Public initial HTML contains one native
+player and VideoObject on the canonical barbershop URL. Chrome verified real
+97.2-second video playback (progressing time and readyState 4), captions and
+video-first layout at 390px; 320px had document width equal to viewport width.
+The MP4 returned HTTP 206, `video/mp4`, exactly 1,024 requested bytes and
+`Content-Range: bytes 0-1023/4394284`. First verified public page response was
+`2026-11-30T17:48:03Z`. Live uploadDate was absent; a tracked publication default
+now records that observed release fact and needs deployment. Google rich-result
+validation/indexation is not yet established. Forge requires sign-in and the
+stored SSH host identity does not match the server, so neither access path was
+used to modify infrastructure or bypass trust checks.
+
 ## 2026-11-30 · Barbershop video-first hero (local)
 
 Replaced the barbershop hero photograph with the captioned explainer; mobile

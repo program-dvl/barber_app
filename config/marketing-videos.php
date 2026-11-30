@@ -9,8 +9,8 @@ return [
         'duration' => 'PT1M37.2S',
         'width' => 1280,
         'height' => 720,
-        // Set once, at the first public deployment; creation is not publication.
-        'published_at' => env('BARBERSHOP_VIDEO_PUBLISHED_AT'),
+        // First verified public availability on the live page; retained across releases.
+        'published_at' => env('BARBERSHOP_VIDEO_PUBLISHED_AT', '2026-11-30T17:48:03Z'),
         'transcript' => [
             'Your craft deserves your full attention. Even on a busy Saturday. Meet ClipperDesk: barbershop software for a calmer, more connected day.',
             'See booked appointments and barber hours. Let clients book online with an available, qualified barber, or choose any available team member.',

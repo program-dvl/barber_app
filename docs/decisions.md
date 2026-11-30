@@ -1,5 +1,16 @@
 # Decision log
 
+### Verified video publication record — 2026-11-30 — Accepted
+
+The owner confirmed deployment of `76d7d5b`. Public HTTP and browser checks
+observed the barbershop player, matching canonical asset, real playback and
+range delivery. Record first verified public availability at
+`2026-11-30T17:48:03Z` as the tracked default uploadDate; the existing environment
+setting remains an optional override. This supersedes the earlier requirement
+to supply that known fact only through Forge environment configuration. Never
+refresh it from subsequent build/request clocks. New videos have no publication
+date until their own public availability is verified.
+
 ### Barbershop explainer delivery — 2026-11-30 — Accepted
 
 Owner requested a first-party video on the barbershop solution, then refined it
