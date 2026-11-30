@@ -1663,3 +1663,5 @@ Replace the stacked introduction and white video card on `/book-demo` with one n
 ### Balanced live-demo request section — 2026-11-30
 
 Pair the request form with the existing labelled consultation image and a compact three-step session guide. This replaces the separate bottom agenda so content is not duplicated. Reduce field/section spacing while retaining 48px inputs and wrapping actions. On mobile, the intro comes first, the form second and the supporting image/guide last; do not put decorative content between the intro and form.
+
+The shared desktop/mobile navigation label is “Book demo”, placed immediately after Resources (owner refinement, 2026-11-30).
