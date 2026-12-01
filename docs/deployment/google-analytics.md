@@ -169,3 +169,14 @@ Rollback: clearing only the existing measurement ID and rebuilding configuration
 stops new guest measurement as before. Reverting the code should preserve cookie
 rejections and stored account/article history. Do not delete data, change historical
 publication timestamps, remove the Google property or weaken private gates.
+
+
+### Source reporting configuration — 1 December 2026
+
+Live ClipperDesk — Website Custom definitions had no rows. Created and verified
+one Event-scoped Public entry source dimension for `entry_source`. This enables
+future processed finite-family reporting only; standard channel groups still
+reflect intentionally suppressed referrers and historic Direct is not proof of
+no search traffic. Existing trial-click key event shows no recent stream data.
+Product-tour hero/final contexts are added to the existing consented CTA allowlist;
+private routes, raw referrers, event meaning and 200ms navigation deadline remain.

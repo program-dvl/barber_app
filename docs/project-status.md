@@ -4352,3 +4352,16 @@ Implemented editorial/interactivity refinements for walkthrough, pricing and con
 ### Launch-page production acceptance — 29 November 2026
 
 Owner-confirmed deployment independently verified on all five public URLs: HTTP 200, one H1, self-canonical and updated content. Acquisition pages indexable with descriptions/schema; legal pages retain existing noindex policy. Refund v1.0 effective 29 November is live without draft labels. Live walkthrough selection, pricing shortcut/preset and mobile contact shortcut verified; all five mobile widths show no horizontal overflow. No live enquiry/payment submitted. See the launch-pages audit for evidence.
+
+
+### Search recovery implementation — 1 December 2026
+
+Added focused fictional client-record and 35-minute walk-in evaluation evidence to
+two existing feature pages, with phone cards and desktop tables, contextual
+Help/resource links, targeted metadata and four-feature SSR-outage fallbacks.
+Fixed product-tour CTA event contexts without expanding collection. Focused PHP
+37 tests/234 assertions, 32 frontend analytics tests, and full Marketing 369 tests/
+6075 assertions pass (three optional skips); initial client/SSR build and 28 route
+budgets pass. Live GA4 Public entry source event dimension created and verified.
+Final responsive/release evidence is in the dated search-recovery audit. No new
+top-five rank, customer acquisition or production content deployment established.

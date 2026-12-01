@@ -48,6 +48,7 @@ class FeatureController extends Controller
 
         return PublicPage::render('Marketing/Features/Show', [
             'feature' => [...collect($content)->except('requirements')->all(), 'slug' => $feature, 'screenshots' => app(ProductEvidence::class)->screenshots($content['screens'] ?? [])],
+            'evaluation' => config('feature-evaluations.'.$feature),
             'related' => $related,
             'reading' => app(RelatedReading::class)->forFeature($feature),
             'seo' => [

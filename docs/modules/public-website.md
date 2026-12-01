@@ -587,3 +587,13 @@ Tattoo video layout correction (2026-12-01): exclude video heroes from the portr
 ### Complete solution video library — 2026-12-01
 
 Owner authorized tailored narrated explainers on all remaining solution detail pages. The explicit marketing-video config now covers all 13 industries using the existing SolutionVideo hero and metadata contract. No video is added to the directory hub. Each keeps its established page copy and suitability limits. Healthcare-related scripts and end cards direct fictional-data evaluation and independent fit review; grooming explains human-owner records; tanning excludes bed/exposure controls. Do not imply specialist support merely from a video. The build project remains outside Laravel.
+
+
+### Focused acquisition evidence — 1 December 2026
+
+FR-08/11/19: existing client-management and calendar/walk-in canonical pages now
+contain fictional field/scheduling checks with maintained Help/resource links.
+Shared FeatureEvaluation uses tables on desktop and stacked definitions on phones.
+Feature detail Blade fallback retains readable content when SSR is unavailable.
+Homepage industry coverage and operational feature boundaries remain intact.
+See [research and release evidence](../audits/2026-12-01-search-recovery/README.md).

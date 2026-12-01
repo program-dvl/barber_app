@@ -383,3 +383,17 @@ test('new rejection remains compatible with the prior release during rollback', 
     assert.equal(saved.choice, 'rejected');
     assert.equal(f.scripts.length, 0);
 });
+
+test('product walkthrough trial clicks are counted once with a bounded private-page exit', () => {
+    for (const context of ['product_tour_hero', 'product_tour_final']) {
+        const f = fixture({ stored: accepted });
+        const path = '/features/product-walkthrough';
+        f.analytics.updatePage(page(path, { paths: [...paths, path] })); f.ready();
+        trialClick(f, { context }); trialClick(f, { context });
+        assert.equal(f.commands.filter(row => row[1] === 'marketing_cta_clicked').length, 1);
+        f.advance(201); f.runDue();
+        assert.equal(f.assignments.length, 1);
+        assert.equal(f.browser[`ga-disable-${id}`], true);
+        assert.equal(f.commands.find(row => row[1] === 'marketing_cta_clicked')[2].page_referrer, '');
+    }
+});

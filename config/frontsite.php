@@ -77,7 +77,7 @@ return [
         ],
         'calendar-and-walk-ins' => [
             'label' => 'Calendar and walk-ins',
-            'seo_title' => 'Calendar and walk-in software for service businesses | ClipperDesk',
+            'seo_title' => 'Appointment and walk-in scheduling software | ClipperDesk',
             'image' => '/images/marketing/industries/barbershop.webp',
             'title' => 'Manage appointments and walk-ins together',
             'description' => 'Coordinate staff schedules, appointment changes and waiting clients. Understand how walk-ins differ from requests for future openings.',
@@ -166,10 +166,10 @@ return [
         ],
         'client-management' => [
             'label' => 'Client management',
-            'seo_title' => 'Client management software for service businesses | ClipperDesk',
+            'seo_title' => 'Salon client management software: notes & history | ClipperDesk',
             'image' => '/images/marketing/industries/nail-salon.webp',
-            'title' => 'Keep client records, notes and visit history together',
-            'description' => 'Find past visits, preferences, notes, forms and files in one client profile, with access controlled by role.',
+            'title' => 'Salon client management, from first visit to rebooking',
+            'description' => 'Keep salon client records, consultation notes, forms and visit history in one profile. Review duplicate records and control access by team role.',
             'definition' => 'Client management software gives your team one place to find a returning client’s visits, consultation notes, preferences and recorded purchases. Salons and barbershops can keep useful handoff details together while restricting sensitive notes to authorised people.',
             'screens' => [
                 'clients',

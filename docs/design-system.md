@@ -1686,3 +1686,12 @@ Extend the barbershop video-first contract to spas, nails, massage and tattoo/pi
 Tattoo hero correction (2026-12-01): portrait-photo column proportions apply only to heroes without a video. Video heroes use the shared .85fr/1.15fr columns and 48px desktop gap across all industries; preserve video-first stacking on phones.
 
 All solution detail heroes use the same video proportions (2026-12-01): the video contract applies to every industry, including wide/editorial/portrait variants. Retain industry tints and relevant copy, keep existing fit guidance adjacent, and avoid a second video card. The directory hub remains a browsable industry list.
+
+
+### Product evaluation evidence — 1 December 2026
+
+FeatureEvaluation uses shared public containers, tokens and spacing. Multi-column
+workflow checks use a captioned table with row/column headers on desktop; phones
+show stacked labelled definitions so the decision never requires horizontal
+scrolling. Source/resource actions wrap with 44px touch targets and existing focus
+styles. Examples must be identified as fictional and retain product limitations.

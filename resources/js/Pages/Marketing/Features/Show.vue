@@ -1,4 +1,5 @@
 <script setup>
+import FeatureEvaluation from '@/Components/Marketing/FeatureEvaluation.vue';
 import RelatedReading from '@/Components/Marketing/RelatedReading.vue';
 import SetupSupport from '@/Components/Marketing/SetupSupport.vue';
 import ProductEvidence from '@/Components/Marketing/ProductEvidence.vue';
@@ -12,7 +13,7 @@ import { featureVisuals, marketingFamilyVisuals, visualFor } from '@/Support/mar
 import { CheckCircleIcon, ExclamationTriangleIcon } from '@heroicons/vue/24/outline';
 import { Head, Link } from '@inertiajs/vue3';
 
-defineProps({ feature: Object, related: Array, reading: Array, seo: Object });
+defineProps({ feature: Object, evaluation: Object, related: Array, reading: Array, seo: Object });
 </script>
 
 <template>
@@ -59,6 +60,8 @@ defineProps({ feature: Object, related: Array, reading: Array, seo: Object });
                 </ol>
             </PublicContainer>
         </section>
+
+        <FeatureEvaluation :evaluation="evaluation" />
 
         <section class="cd-public-section cd-dark-proof">
             <PublicContainer class="grid gap-12 lg:grid-cols-2">

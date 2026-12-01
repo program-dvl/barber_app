@@ -242,7 +242,7 @@ export function createMarketingAnalytics({ window: browser, document: doc, now =
             pendingTrial.cancel();
         }
         const context = link.dataset?.ctaContext;
-        const contexts = new Set(['header', 'mobile_navigation', 'homepage_hero', 'homepage_plan_teaser', 'homepage_final', 'pricing_hero', 'pricing_capacity', 'company_final', 'security_final', 'features_hub_final', 'solutions_hub_final', 'use_cases_hub_final']);
+        const contexts = new Set(['header', 'mobile_navigation', 'homepage_hero', 'homepage_plan_teaser', 'homepage_final', 'pricing_hero', 'pricing_capacity', 'company_final', 'security_final', 'features_hub_final', 'solutions_hub_final', 'use_cases_hub_final', 'product_tour_hero', 'product_tour_final']);
         for (const path of config.paths) {
             const [, group, slug] = path.split('/');
             if (slug && ['features', 'solutions', 'use-cases'].includes(group)) {
