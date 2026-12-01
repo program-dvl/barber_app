@@ -11,7 +11,7 @@ project remains outside the app, in the owner's Movies delivery package.
    public at `/videos/marketing/barbershop-day-v1.mp4` and poster delivery public
    at `/images/marketing/barbershops/video-poster-v1.webp`. These are stable,
    versioned URLs without expiring signatures or account checks.
-2. Record the actual first public availability timestamp in
+2. The tracked first verified public timestamp is `2026-11-30T17:48:03Z`. Override only if a more accurate release record is established in
    `BARBERSHOP_VIDEO_PUBLISHED_AT`, using ISO 8601 with seconds and a time zone.
    Rebuild the Laravel configuration cache. Keep that first-publication value
    on later deployments of the same video. Do not substitute the creation date,

@@ -1678,3 +1678,7 @@ Replace the stacked introduction and white video card on `/book-demo` with one n
 Pair the request form with the existing labelled consultation image and a compact three-step session guide. This replaces the separate bottom agenda so content is not duplicated. Reduce field/section spacing while retaining 48px inputs and wrapping actions. On mobile, the intro comes first, the form second and the supporting image/guide last; do not put decorative content between the intro and form.
 
 The shared desktop/mobile navigation label is “Book demo”, placed immediately after Resources (owner refinement, 2026-11-30).
+
+### Shared solution video opening — 2026-12-01
+
+Extend the barbershop video-first contract to spas, nails, massage and tattoo/piercing through SolutionVideo. Keep each industry’s colors, content and captioned film. Use Book demo’s restrained poster/play hover; never fetch video for hover. Keep one native player, a reserved 16:9 frame and video above copy on phones. Reuse AppNotice and the real sample-day anchor on media failure. No transcript disclosure or exact-runtime sales label.

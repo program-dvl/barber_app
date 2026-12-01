@@ -3840,3 +3840,7 @@ Owner explicitly requested the walkthrough, pricing, contact, terms and refund p
 ### Verified free live-demo requests — 2026-11-30
 
 Owner approved a dedicated `/book-demo` page, a Free demo navigation item after Resources, and six-box email-code verification before delivering requests to sales@clipperdesk.com with the existing private owner copy. This is public acquisition under FR-01, not tenant appointment booking or account registration. Collect preferred times/time zone as optional text; the team agrees the actual session by email. Do not claim an allocated slot, fixed duration or automatic calendar confirmation. Reuse encrypted SalesEnquiry storage and its atomic delivery/recovery path. Codes are hashed, browser-session-bound, expire after ten minutes and permit five checks; resends wait sixty seconds and are throttled by IP and email. Remove abandoned verification details after 24 hours via the daily scheduler. No marketing subscription is implied.
+
+## 2026-12-01 — Shared industry explainer presentation (accepted)
+
+Owner requested the barbershop treatment for spas, nail salons, massage and tattoo/piercing. Reuse one progressively enhanced native player and metadata path with an explicit video allowlist. Author six separate scenes per industry outside the Laravel app; ship only optimized MP4/WebP assets. Narration illustrates existing scope and repeats material fit limits without promoting deferred features (FR-01/19, PRD sections 3/4). Record each first verified public availability once; do not manufacture uploadDate before deployment.

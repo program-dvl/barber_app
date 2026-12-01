@@ -22,7 +22,7 @@ marketing labels omit the exact runtime and repeated Saturday references. The
 original narration and captions remain in the video. Existing workflow sections
 continue to provide readable product detail.
 
-`BarbershopVideo` reuses the Book demo preview styles: dimmed local poster, white
+`SolutionVideo` reuses the Book demo preview styles: dimmed local poster, white
 play circle, gentle image/icon hover, focus outline and reduced-motion support.
 The full preview is a labelled button; native controls take over after play. The
 overlay is progressively enhanced after mount, leaving native controls usable
@@ -39,13 +39,13 @@ StructuredDataGraph attaches one VideoObject to the existing WebPage and
 Organization identities, with canonical media URLs, duration and the narration
 transcript. The transcript is metadata, not a visible reading control.
 
-Set `BARBERSHOP_VIDEO_PUBLISHED_AT` to the actual first public deployment time
-with an ISO 8601 time zone, then rebuild the configuration cache. Until then,
-uploadDate is omitted deliberately: the markup is not Google rich-result
-complete. This solution page remains supporting product content, not a claimed
-watch page. Deployment, public asset delivery/range requests, rich-result
-validation and Search Console video indexing remain separate checks. See
-[deployment notes](../deployment/barbershop-video.md).
+The barbershop publication time is recorded as `2026-11-30T17:48:03Z`, the first verified public response; the environment setting is an optional override. The live schema was subsequently verified to contain it. This is supporting product content, not a dedicated watch page or a ranking guarantee. See [deployment notes](../deployment/barbershop-video.md).
+
+### Four industry explainers — 2026-12-01
+
+The same shared player and hero apply only to spas, nail salons, massage and tattoo/piercing. Each has its own six-scene narrated, captioned film, poster, title, highlights and transcript metadata. Files are 720p H.264/AAC with faststart, 3.4–3.9 MB, and 42–56 KB WebP posters. No Remotion runtime enters the app. Mobile keeps video first; no written walkthrough or exact-runtime sales label appears.
+
+Films preserve the existing suitability limits: individual non-medical treatments/sessions; shared rooms/stations require review; no packages, memberships or online deposits; studio age checks and lawful consent remain the business's responsibility. This presentation change does not implement those features. New uploadDate values remain absent until first public availability is verified and recorded. See [industry release checks](../deployment/industry-videos.md).
 
 ### Product Hunt launch badge (2026-11-25)
 

@@ -1,6 +1,6 @@
 <script setup>
 import SolutionTimingDemo from '@/Components/Marketing/SolutionTimingDemo.vue';
-import BarbershopVideo from '@/Components/Marketing/BarbershopVideo.vue';
+import SolutionVideo from '@/Components/Marketing/SolutionVideo.vue';
 import SetupSupport from '@/Components/Marketing/SetupSupport.vue';
 import HelpScreenshot from '@/Components/Help/HelpScreenshot.vue';
 import Breadcrumbs from '@/Components/Marketing/Breadcrumbs.vue';
@@ -26,8 +26,8 @@ const page = usePage();
         <section v-if="experience" class="experience-hero">
             <PublicContainer>
                 <Breadcrumbs :items="[{ label: 'Home', href: route('marketing.home') }, { label: 'Solutions', href: route('marketing.solutions') }, { label: solution.label }]" />
-                <div class="experience-hero-grid" :class="{ 'barber-hero-grid': video }">
-                    <BarbershopVideo v-if="video" :key="solution.slug" :video="video" />
+                <div class="experience-hero-grid" :class="{ 'solution-video-hero': video }">
+                    <SolutionVideo v-if="video" :key="solution.slug" :video="video" />
                     <div class="experience-hero-copy">
                         <p class="cd-eyebrow">{{ experience.eyebrow }}</p>
                         <h1>{{ experience.headline.replaceAll('\\n', '\n') }}</h1>
@@ -39,7 +39,7 @@ const page = usePage();
                     <figure v-if="!video" class="experience-hero-image"><img :src="solution.image" :alt="solution.image_alt" width="1400" height="933" fetchpriority="high"><figcaption>Illustrative {{ solution.label.toLowerCase() }} scene</figcaption></figure>
                 </div>
                 <p class="experience-fit-summary">{{ solution.fit }}</p>
-                <div v-if="video" class="experience-hero-bottom"><span>Bookings &amp; walk-ins, together</span><span>One connected visit</span><a href="#sample-timing">Explore a sample day ↓</a></div>
+                <div v-if="video" class="experience-hero-bottom"><span>{{ video.highlights[0] }}</span><span>{{ video.highlights[1] }}</span><a href="#sample-timing">Explore a sample day ↓</a></div>
                 <div v-else class="experience-hero-bottom"><span>01 / Your craft</span><span>02 / Your clients</span><a href="#sample-timing">03 / Your connected day ↓</a></div>
             </PublicContainer>
         </section>

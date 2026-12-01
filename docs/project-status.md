@@ -1,5 +1,11 @@
 # Project status
 
+## 2026-12-01 · Four industry films integrated locally
+
+Created separate six-scene Remotion explainers for spas, nails, massage and tattoo/piercing outside the app, with AI narration, music and burned captions. Shared SolutionVideo preserves the barbershop preview and error recovery; each page gets matching metadata, poster and highlights. Web exports are H.264/AAC 1280×720 faststart: 75.0, 75.9, 78.8 and 79.9 seconds; 3,391,791 / 3,704,557 / 3,628,810 / 3,912,120 bytes. Posters are below 56 KB. Existing suitability boundaries remain visible and reflected in narration.
+
+Verified locally: actual progressing playback and readyState 4 for all four at 390px; 320px has no overflow and video before H1; desktop hero columns fit at 1440px. Reviewed representative frames from every scene and mobile/desktop page screenshots. Full Marketing suite: 347 passed, three optional SSR checks skipped (5,854 assertions). Focused built SSR suite: 30 passed (871 assertions). Client/SSR production build and all 28 frontsite budgets passed. Editable source and masters are packaged separately. New films are not yet verified on production; uploadDate remains absent pending public availability evidence. See [release checks](deployment/industry-videos.md).
+
 ## 2026-11-30 · Barbershop release verified on production
 
 Owner confirmed deployment of `76d7d5b`. Public initial HTML contains one native
@@ -9,7 +15,7 @@ video-first layout at 390px; 320px had document width equal to viewport width.
 The MP4 returned HTTP 206, `video/mp4`, exactly 1,024 requested bytes and
 `Content-Range: bytes 0-1023/4394284`. First verified public page response was
 `2026-11-30T17:48:03Z`. Live uploadDate was absent; a tracked publication default
-now records that observed release fact and needs deployment. Google rich-result
+now records that observed release fact. A later live HTML check verified the matching uploadDate. Google rich-result
 validation/indexation is not yet established. Forge requires sign-in and the
 stored SSH host identity does not match the server, so neither access path was
 used to modify infrastructure or bypass trust checks.

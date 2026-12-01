@@ -79,7 +79,7 @@ it('renders the native player and single schema node through the built SSR rende
     }
     config(['inertia.ssr.enabled' => true, 'inertia.ssr.url' => 'http://127.0.0.1:13714']);
     $html = $this->get('/solutions/barbershops')->assertOk()->getContent();
-    expect($html)->toContain('barber-hero-grid')->toContain('preload="none"');
+    expect($html)->toContain('solution-video-hero')->toContain('preload="none"');
     $dom = new DOMDocument;
     @$dom->loadHTML($html);
     $xpath = new DOMXPath($dom);

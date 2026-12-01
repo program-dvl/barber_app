@@ -74,12 +74,12 @@ class StructuredDataGraph
             ]))->values()->all();
         }
         $graph[] = $software;
-        if ($request->routeIs('marketing.solutions.show') && data_get($props, 'solution.slug') === 'barbershops' && is_array($video = data_get($props, 'video'))) {
+        if ($request->routeIs('marketing.solutions.show') && is_array($video = data_get($props, 'video'))) {
             // Supporting video, not a claim that this solution is a watch page.
-            $graph[2]['video'] = ['@id' => $canonical.'#barbershop-video'];
+            $graph[2]['video'] = ['@id' => $canonical.'#'.$video['id']];
             $videoNode = [
                 '@type' => 'VideoObject',
-                '@id' => $canonical.'#barbershop-video',
+                '@id' => $canonical.'#'.$video['id'],
                 'name' => $video['title'],
                 'description' => $video['description'],
                 'thumbnailUrl' => [PublicUrl::canonical(url($video['poster']))],

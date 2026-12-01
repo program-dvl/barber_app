@@ -6,8 +6,8 @@
         @php($experience = $page['props']['experience'] ?? null)
         @if(!empty($page['props']['video']))
             @php($video = $page['props']['video'])
-            <section id="barbershop-video" aria-label="See ClipperDesk in action">
-                <video controls playsinline preload="none" poster="{{ $video['poster'] }}" width="{{ $video['width'] }}" height="{{ $video['height'] }}" aria-label="ClipperDesk barbershop tour: Your craft. A calmer queue." style="display:block;width:100%;height:auto;aspect-ratio:16/9">
+            <section id="{{ $video['id'] }}" aria-label="See ClipperDesk in action">
+                <video controls playsinline preload="none" poster="{{ $video['poster'] }}" width="{{ $video['width'] }}" height="{{ $video['height'] }}" aria-label="ClipperDesk {{ $video['audience'] }} tour: {{ $video['title'] }}" style="display:block;width:100%;height:auto;aspect-ratio:16/9">
                     <source src="{{ $video['src'] }}" type="video/mp4">
                     Explore the sample day below if your browser cannot play this video.
                 </video>

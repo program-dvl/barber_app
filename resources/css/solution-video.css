@@ -1,0 +1,17 @@
+/* A video-led opening, with the same quiet play treatment as Book demo. */
+.experience-hero-grid.solution-video-hero{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);grid-template-areas:"copy video";gap:48px;padding-bottom:20px}
+.solution-video-hero>.experience-hero-copy{grid-area:copy}
+.solution-video-hero>.solution-video{grid-area:video}
+.experience-hero-grid.solution-video-hero h1{font-size:clamp(44px,4.6vw,64px)}
+.solution-video{min-width:0;scroll-margin-top:110px}
+.solution-video-frame{position:relative;aspect-ratio:16/9;background:#141b3d;border-radius:20px;overflow:hidden}
+.solution-video-frame video,.solution-video-frame>img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:contain}
+.solution-video .salon-video-play{border:0}
+.solution-video .salon-video-play:disabled{cursor:wait}
+.solution-video .salon-video-play>img{opacity:.3}
+.solution-video .salon-video-play:hover>img{opacity:.42}
+.solution-video-caption{font-size:12px;line-height:1.7;color:var(--text-muted);margin-top:14px}
+.solution-video-notice{margin-top:18px}
+.solution-video-frame video:focus-visible{outline:3px solid #0891b2;outline-offset:-4px}
+@media(max-width:1023px){.experience-hero-grid.solution-video-hero{gap:28px}.experience-hero-grid.solution-video-hero h1{font-size:48px}}
+@media(max-width:767px){.experience-hero-grid.solution-video-hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"video" "copy";gap:22px;padding-top:24px}.solution-video-hero>.experience-hero-copy{padding-top:0}.experience-hero-grid.solution-video-hero h1{font-size:clamp(36px,9vw,52px)}.solution-video-caption{font-size:11px;margin-top:10px}.solution-video-frame{border-radius:16px}}
