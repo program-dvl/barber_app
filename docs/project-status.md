@@ -1,5 +1,9 @@
 # Project status
 
+## 2026-12-01 · Tattoo video proportions corrected locally
+
+Excluded video heroes from the old portrait-photo grid override. At 1440px the tattoo video now matches the other industry pages exactly: 671.6×377.8px, x=656.4px, with the shared 48px column gap. Reviewed the corrected desktop screenshot and 320px phone screenshot; phone document width remains 320px and the video precedes H1. Production build passed. This correction has not been deployed.
+
 ## 2026-12-01 · Four industry films integrated locally
 
 Created separate six-scene Remotion explainers for spas, nails, massage and tattoo/piercing outside the app, with AI narration, music and burned captions. Shared SolutionVideo preserves the barbershop preview and error recovery; each page gets matching metadata, poster and highlights. Web exports are H.264/AAC 1280×720 faststart: 75.0, 75.9, 78.8 and 79.9 seconds; 3,391,791 / 3,704,557 / 3,628,810 / 3,912,120 bytes. Posters are below 56 KB. Existing suitability boundaries remain visible and reflected in narration.

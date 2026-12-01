@@ -98,7 +98,7 @@
 /* Industry compositions keep a family resemblance without repeating one frame. */
 .experience-ink{--experience-tint:#e8e7ed;--experience-accent:#514467}
 .experience-terracotta{--experience-tint:#f2efe9;--experience-accent:#645447}
-.experience-layout-portrait .experience-hero-grid{grid-template-columns:1.12fr .88fr}
+.experience-layout-portrait .experience-hero-grid:not(.solution-video-hero){grid-template-columns:1.12fr .88fr}
 .experience-layout-portrait .experience-hero-image{border-radius:220px 220px 100px 12px}
 .experience-layout-portrait .experience-hero-image img{object-position:60% center}
 .experience-layout-wide .experience-hero-image{border-radius:24px 120px 24px 24px}
@@ -121,7 +121,7 @@
 .experience-clock{position:relative;display:block;height:38px;font-size:12px}
 .experience-clock>span:nth-child(2){position:absolute;left:66.6667%;transform:translateX(-50%);top:0;max-width:90px;text-align:center}
 .experience-clock>span:last-child{position:absolute;right:0;top:22px;font-size:10px}
-@media(max-width:767px){.experience-layout-portrait .experience-hero-grid{grid-template-columns:1fr}.experience-visit-card{padding:24px}.experience-visit-card h3{font-size:32px}.experience-hero-bottom{align-items:center}.experience-hero-bottom a{margin-block:0}.experience-hero-copy .cd-eyebrow{overflow-wrap:anywhere}.experience-editorial h2{overflow-wrap:anywhere}}
+@media(max-width:767px){.experience-layout-portrait .experience-hero-grid:not(.solution-video-hero){grid-template-columns:1fr}.experience-visit-card{padding:24px}.experience-visit-card h3{font-size:32px}.experience-hero-bottom{align-items:center}.experience-hero-bottom a{margin-block:0}.experience-hero-copy .cd-eyebrow{overflow-wrap:anywhere}.experience-editorial h2{overflow-wrap:anywhere}}
 
 .experience-hero-image img{object-position:75% center}
 .solution-experience[data-industry="salons"] .experience-hero-image img{object-position:85% center}

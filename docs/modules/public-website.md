@@ -581,3 +581,5 @@ This supersedes the earlier placement of the video below the form.
 FR-01, 2026-11-30: the live-demo page now opens with a compact combined headline/video hero instead of a separate tall introduction. The H1 and no-JavaScript fallback use “Less juggling. More flow.”; SEO metadata retains the explicit free live-demo intent. Shared HomeDemoVideo exposes an opt-in hero variant with eager loading for its small above-fold local poster. The player still loads only on click.
 
 FR-01, 2026-11-30: the free-demo request section reuses the existing connected-day editorial asset and moves the session agenda alongside the form on desktop, after the form on mobile. Form fields and email-verification behavior are unchanged. The illustration is labelled and does not imply a customer testimonial.
+
+Tattoo video layout correction (2026-12-01): exclude video heroes from the portrait-photo grid override, so their video dimensions and spacing match other industry pages. This changes presentation only.
