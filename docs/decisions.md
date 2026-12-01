@@ -3844,3 +3844,9 @@ Owner approved a dedicated `/book-demo` page, a Free demo navigation item after 
 ## 2026-12-01 — Shared industry explainer presentation (accepted)
 
 Owner requested the barbershop treatment for spas, nail salons, massage and tattoo/piercing. Reuse one progressively enhanced native player and metadata path with an explicit video allowlist. Author six separate scenes per industry outside the Laravel app; ship only optimized MP4/WebP assets. Narration illustrates existing scope and repeats material fit limits without promoting deferred features (FR-01/19, PRD sections 3/4). Record each first verified public availability once; do not manufacture uploadDate before deployment.
+
+## 2026-12-01 — Explainers for all remaining solutions (accepted)
+
+The owner requested the same authored video experience for every remaining solution page: salons, independent stylists, medspas, fitness/recovery, physical therapy, health practices, pet grooming and tanning studios. Keep one shared native player, mobile-first placement, Book demo hover, captions and narration metadata. Author and retain source outside the app. These are acquisition explainers of existing scope, not new specialist capabilities. Healthcare pages explicitly evaluate fictional administrative workflows without certifying suitability; pet grooming remains owner-linked and tanning excludes device/safety control. Existing FR-01/19 and public-acquisition scope applies.
+
+The previously released spa, nail, massage and studio films were verified in public page HTML and by 1,024-byte HTTP 206 MP4 requests. Record first observed public availability at 2026-12-01T02:40:57Z (first three) and 02:40:58Z (tattoo/piercing); preserve these facts across releases. New films retain no uploadDate until verified public.

@@ -583,3 +583,7 @@ FR-01, 2026-11-30: the live-demo page now opens with a compact combined headline
 FR-01, 2026-11-30: the free-demo request section reuses the existing connected-day editorial asset and moves the session agenda alongside the form on desktop, after the form on mobile. Form fields and email-verification behavior are unchanged. The illustration is labelled and does not imply a customer testimonial.
 
 Tattoo video layout correction (2026-12-01): exclude video heroes from the portrait-photo grid override, so their video dimensions and spacing match other industry pages. This changes presentation only.
+
+### Complete solution video library — 2026-12-01
+
+Owner authorized tailored narrated explainers on all remaining solution detail pages. The explicit marketing-video config now covers all 13 industries using the existing SolutionVideo hero and metadata contract. No video is added to the directory hub. Each keeps its established page copy and suitability limits. Healthcare-related scripts and end cards direct fictional-data evaluation and independent fit review; grooming explains human-owner records; tanning excludes bed/exposure controls. Do not imply specialist support merely from a video. The build project remains outside Laravel.

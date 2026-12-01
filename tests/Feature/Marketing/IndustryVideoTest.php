@@ -29,9 +29,9 @@ it('publishes only the matching industry video with a lightweight usable HTML pl
         ->and($schema['contentUrl'])->toBe(url($video['src']))
         ->and($schema['thumbnailUrl'])->toBe([url($video['poster'])])
         ->and($schema['transcript'])->toBe(implode("\n\n", $video['transcript']))
-        ->and(array_key_exists('uploadDate', $schema))->toBeFalse()
+        ->and($schema['uploadDate'] ?? null)->toBe($video['published_at'])
         ->and($xpath->query('//main')->item(0)->textContent)->not->toContain('Read the video walkthrough');
-})->with(['spas', 'nail-salons', 'massage', 'tattoo-piercing']);
+})->with(['spas', 'nail-salons', 'massage', 'tattoo-piercing', 'salons', 'independent-stylists', 'medspas', 'fitness-recovery', 'physical-therapy', 'health-practices', 'pet-grooming', 'tanning-studios']);
 
 it('preserves each industry suitability boundary alongside its video', function (string $slug, string $limit) {
     config(['inertia.ssr.enabled' => false]);
@@ -41,4 +41,16 @@ it('preserves each industry suitability boundary alongside its video', function 
     ['nail-salons', 'complete station allocation'],
     ['massage', 'There are no clinical notes'],
     ['tattoo-piercing', 'There is no automated age verification'],
+    ['salons', 'Prepaid packages, memberships and automated marketing campaigns are unavailable.'],
+    ['independent-stylists', 'There is no native mobile app.'],
+    ['medspas', 'Medspa suitability is unverified'],
+    ['fitness-recovery', 'Group classes, bootcamp places, recurring session series'],
+    ['physical-therapy', 'suitability for a physical therapy practice is unverified'],
+    ['health-practices', 'No healthcare profession or regulated workflow is certified'],
+    ['pet-grooming', 'There are no dedicated pet profiles'],
+    ['tanning-studios', 'No bed timers, device controls'],
 ]);
+
+it('provides a matching explainer for every published solution', function () {
+    expect(array_keys(config('marketing-videos')))->toEqualCanonicalizing(array_keys(config('frontsite.solutions')));
+});

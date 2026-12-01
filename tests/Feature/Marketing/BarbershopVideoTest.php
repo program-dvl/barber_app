@@ -51,14 +51,15 @@ it('does not invent an upload date before first publication or from invalid sett
     $this->get('/solutions/barbershops')->assertOk()->assertInertia(fn (Assert $page) => $page
         ->where('structuredData.@graph', function ($nodes) {
             $video = collect($nodes)->firstWhere('@type', 'VideoObject');
+
             return $video !== null && ! array_key_exists('uploadDate', $video);
         }));
 })->with([null, '', 'not-a-date', '2099-01-01T00:00:00Z']);
 
 it('keeps barbershop video content out of other industries and private routes', function () {
     $this->get('/solutions/salons')->assertOk()->assertInertia(fn (Assert $page) => $page
-        ->where('video', null)
-        ->where('structuredData.@graph', fn ($nodes) => ! collect($nodes)->contains('@type', 'VideoObject')));
+        ->where('video.src', config('marketing-videos.salons.src'))
+        ->where('structuredData.@graph', fn ($nodes) => collect($nodes)->firstWhere('@type', 'VideoObject')['contentUrl'] === url(config('marketing-videos.salons.src'))));
     $this->get('/register')->assertOk()->assertDontSee('barbershop-day-v1.mp4');
 });
 
@@ -68,6 +69,7 @@ it('uses the primary production host for video identity even on an alias', funct
     $this->get('/solutions/barbershops')->assertOk()->assertInertia(fn (Assert $page) => $page
         ->where('structuredData.@graph', function ($nodes) {
             $video = collect($nodes)->firstWhere('@type', 'VideoObject');
+
             return $video['contentUrl'] === 'https://clipperdesk.com'.config('marketing-videos.barbershops.src')
                 && $video['@id'] === 'https://clipperdesk.com/solutions/barbershops#barbershop-video';
         }));

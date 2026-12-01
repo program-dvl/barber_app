@@ -1,0 +1,58 @@
+[
+  {
+    "slug": "salons",
+    "duration": 85.3,
+    "bytes": 4123212,
+    "poster_bytes": 56540,
+    "faststart": true
+  },
+  {
+    "slug": "independent-stylists",
+    "duration": 80.4,
+    "bytes": 3736450,
+    "poster_bytes": 51996,
+    "faststart": true
+  },
+  {
+    "slug": "medspas",
+    "duration": 84.6,
+    "bytes": 3764890,
+    "poster_bytes": 48370,
+    "faststart": true
+  },
+  {
+    "slug": "fitness-recovery",
+    "duration": 82.9,
+    "bytes": 4120983,
+    "poster_bytes": 54580,
+    "faststart": true
+  },
+  {
+    "slug": "physical-therapy",
+    "duration": 83.4,
+    "bytes": 3908403,
+    "poster_bytes": 51790,
+    "faststart": true
+  },
+  {
+    "slug": "health-practices",
+    "duration": 90.6,
+    "bytes": 4223358,
+    "poster_bytes": 55578,
+    "faststart": true
+  },
+  {
+    "slug": "pet-grooming",
+    "duration": 80.0,
+    "bytes": 3954287,
+    "poster_bytes": 64334,
+    "faststart": true
+  },
+  {
+    "slug": "tanning-studios",
+    "duration": 85.7,
+    "bytes": 4071836,
+    "poster_bytes": 55150,
+    "faststart": true
+  }
+]

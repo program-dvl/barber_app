@@ -1,5 +1,13 @@
 # Project status
 
+## 2026-12-01 · Complete solution video library verified locally
+
+Added eight tailored six-scene narrated, captioned films for all remaining solution pages. All 13 detail pages now use matching native video hero proportions, industry-specific artwork and metadata. The directory hub remains unchanged. Existing specialist limits remain visible and are reflected in narration; no new product capabilities are implied.
+
+Verified locally: actual progressing final playback with captions on all eight new pages at 390px; all 13 pages fit 320px with video before H1; all 13 share the same 671.6px desktop video width and 48px gap at 1440px. A cache-disabled trace fetched only the poster before play, including hover. Blocking a new source showed one AppNotice at 320px and its recovery link reached the visible sample exercise. Client/SSR builds and 28 frontsite budgets pass. Full Marketing suite: 364 passed, three optional SSR checks skipped (6,015 assertions); focused built SSR suite: 30 passed (871 assertions). PHP style checks pass.
+
+All eight web MP4s are 3.74–4.23 MB H.264/AAC 720p faststart, with 48–65 KB clean posters. Saved 1080p masters, scripts, VTT captions and editable source outside the app in Movies/ClipperDesk-Remaining-Solution-Videos. The four earlier industry films were verified in live HTML and by HTTP 206 range requests; their first recorded verification times are now tracked as publication metadata. The eight new films and metadata updates have not yet been verified deployed. [Detailed evidence](audits/2026-12-01-solution-videos/README.md).
+
 ## 2026-12-01 · Tattoo video proportions corrected locally
 
 Excluded video heroes from the old portrait-photo grid override. At 1440px the tattoo video now matches the other industry pages exactly: 671.6×377.8px, x=656.4px, with the shared 48px column gap. Reviewed the corrected desktop screenshot and 320px phone screenshot; phone document width remains 320px and the video precedes H1. Production build passed. This correction has not been deployed.

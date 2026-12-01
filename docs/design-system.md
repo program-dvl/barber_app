@@ -1684,3 +1684,5 @@ The shared desktop/mobile navigation label is “Book demo”, placed immediatel
 Extend the barbershop video-first contract to spas, nails, massage and tattoo/piercing through SolutionVideo. Keep each industry’s colors, content and captioned film. Use Book demo’s restrained poster/play hover; never fetch video for hover. Keep one native player, a reserved 16:9 frame and video above copy on phones. Reuse AppNotice and the real sample-day anchor on media failure. No transcript disclosure or exact-runtime sales label.
 
 Tattoo hero correction (2026-12-01): portrait-photo column proportions apply only to heroes without a video. Video heroes use the shared .85fr/1.15fr columns and 48px desktop gap across all industries; preserve video-first stacking on phones.
+
+All solution detail heroes use the same video proportions (2026-12-01): the video contract applies to every industry, including wide/editorial/portrait variants. Retain industry tints and relevant copy, keep existing fit guidance adjacent, and avoid a second video card. The directory hub remains a browsable industry list.
