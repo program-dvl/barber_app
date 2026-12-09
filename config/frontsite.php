@@ -316,16 +316,25 @@ return [
         'barbershops' => [
             'label' => 'Barbershops',
             'seo_title' => 'Barbershop Software for Bookings & Walk-ins | ClipperDesk',
-            'seo_description' => 'Manage barbershop bookings, walk-in queues and client history in one place. Explore the workflow, check pricing and start your ClipperDesk trial.',
+            'seo_description' => 'Keep barbershop appointments, walk-ins and barber schedules connected. See the actual calendar, compare USD pricing and try ClipperDesk without a card.',
             'title' => 'Fit walk-ins around the appointments you promised',
-            'description' => 'Bring bookings and walk-ins together. Give each client your attention, with a clear view of barber time, visits and checkout.',
+            'description' => 'See booked clients, barber schedules and waiting walk-ins in one working day. Check the time a service needs before starting it, and keep each visit in the client’s history.',
             'image' => '/images/marketing/industries/barbershop.webp',
             'image_alt' => 'A barber giving a precise haircut in a busy modern barbershop',
             'accent' => 'cobalt',
             'fit' => 'For barbershops combining booked clients and walk-ins, with staff making the final service decision.',
             'screens' => [
-                'walk-ins',
                 'calendar',
+                'walk-ins',
+            ],
+            'getting_started' => [
+                'title' => 'See the calendar before you change your diary',
+                'body' => 'This is the ClipperDesk calendar with fictional appointments. Explore your own service lengths and barber hours in a trial, or ask us to walk through your shop’s routine.',
+                'steps' => [
+                    ['title' => 'Prepare one service', 'body' => 'Create your account, verify your email and review a haircut’s price, duration and barber hours.'],
+                    ['title' => 'Try a booking and a walk-in', 'body' => 'Use fictional clients. Check a walk-in against the next booked appointment before starting service.'],
+                    ['title' => 'Choose when to go live', 'body' => 'Review your booking page on a phone before publishing. Keep your current diary while you evaluate the fit.'],
+                ],
             ],
             'scenario' => [
                 'title' => 'A walk-in arrives. A booking is coming up.',
@@ -335,6 +344,14 @@ return [
                 [
                     'question' => 'How can I compare barbershop booking and walk-in software?',
                     'answer' => 'Test a fictional walk-in shortly before a booked client arrives. Check the full service duration, barber availability and estimated wait, then try a staff absence or appointment change. ClipperDesk connects its calendar and walk-in queue, but wait times remain estimates and no system can guarantee every arrival a slot.',
+                ],
+                [
+                    'question' => 'What will a Canadian barbershop pay after the trial?',
+                    'answer' => 'Subscription prices are quoted in US dollars, before tax. Your locations and bookable staff determine the price; non-bookable reception and admin users are included. Use Pricing to calculate your team’s total. The trial requires no card and does not start an automatic charge. Messaging has separate allowance and credit terms.',
+                ],
+                [
+                    'question' => 'Can I try it without replacing my current booking system?',
+                    'answer' => 'Yes. Start with fictional clients and one service while keeping your current diary. Creating a trial does not publish your booking page or move your records. If you want help switching, ask us to review the source, scope, timing and any migration cost before work starts.',
                 ],
                 [
                     'question' => 'Can clients choose their barber online?',
@@ -399,16 +416,25 @@ return [
         'salons' => [
             'label' => 'Salons',
             'seo_title' => 'Salon Booking & Business Management Software | ClipperDesk',
-            'seo_description' => 'Manage salon appointments, stylist schedules and client preferences. Explore multi-service visits, setup help and your ClipperDesk trial.',
+            'seo_description' => 'Salon booking software for stylist schedules, client notes and visit history. Inspect the actual product, compare USD pricing and start a no-card trial.',
             'title' => 'Keep salon appointments connected from colour to checkout',
-            'description' => 'Plan different service lengths, assign each service to the right stylist and find returning-client preferences before the consultation starts.',
+            'description' => 'Keep salon appointments, stylist schedules and client notes together. Plan each service’s time and find returning-client preferences before the consultation starts.',
             'image' => '/images/marketing/industries/home-salon-hero.webp',
             'image_alt' => 'A stylist consulting with a client in a polished modern salon',
             'accent' => 'coral',
             'fit' => 'For hair and beauty salons managing individual visits, several services and returning clients. Test complex colour sequences at the front desk before publishing them online.',
             'screens' => [
-                'services',
                 'clients',
+                'services',
+            ],
+            'getting_started' => [
+                'title' => 'Inspect a client record before moving your own',
+                'body' => 'This is a ClipperDesk client profile with fictional details. Inspect visit history and preferences, then try the record and booking workflow your team needs.',
+                'steps' => [
+                    ['title' => 'Prepare one service', 'body' => 'Create your account, verify your email and review your service price, duration, stylist and working hours.'],
+                    ['title' => 'Rehearse a returning visit', 'body' => 'Use a fictional client. Find the previous visit and a permitted preference, then build the next appointment.'],
+                    ['title' => 'Review before switching', 'body' => 'Check your booking page on a phone. Agree any record-transfer scope and cost before moving real client information.'],
+                ],
             ],
             'walkthrough' => [
                 [
@@ -432,6 +458,14 @@ return [
                 [
                     'question' => 'What does salon client management include between appointments?',
                     'answer' => 'A returning client profile keeps past visits, preferences and permitted consultation notes together. Use the previous visit to prepare the next consultation, then record any useful changes for the next stylist. Review role permissions and test a fictional profile before importing records; client history does not provide memberships, automated marketing or clinical records.',
+                ],
+                [
+                    'question' => 'What will a Canadian salon pay after the trial?',
+                    'answer' => 'Subscription prices are quoted in US dollars, before tax. Your locations and bookable staff determine the price; non-bookable reception and admin users are included. Use Pricing to calculate your team’s total. The trial requires no card and does not start an automatic charge. Messaging has separate allowance and credit terms.',
+                ],
+                [
+                    'question' => 'Can I test it before moving client records or changing my booking link?',
+                    'answer' => 'Yes. Keep your current setup and begin with fictional records and one service. Creating a trial does not import records or publish a booking page. Review access permissions and your phone booking preview first. We can discuss setup help and agree migration scope, timing and any cost before work starts.',
                 ],
                 [
                     'question' => 'How should I test salon scheduling software before switching?',

@@ -1,5 +1,25 @@
 # Public website content and SEO
 
+### Canadian buyer comparison and focused existing pages · 2026-12-09
+
+FR-01/19 and PRD sections 4/12/15: the owner authorized comparison of leading
+Canadian search pages and improvements to existing salon/barbershop acquisition
+and signup paths. Homepage metadata/opening copy prioritizes those audiences
+without withdrawing other supported industries. Their `getting_started` content
+uses shared SolutionTrial after the video-first hero and before the illustrative
+timing exercise, with actual reviewed fictional screenshots and first setup
+steps. Hero/evidence demo links target the existing `#demo-result` request form.
+
+The controller projects only currency, monthly base and included location/staff
+counts from PublicPricingCatalog's verified current default-market monthly rate.
+No amount is shown when the verified price is unavailable; trial/demo links
+remain. Other industry pages receive no new panel or price. The fallback exposes
+the same important content without repeating its first screenshot. Canadian
+FAQs clarify USD billing and review before switching; they do not certify a
+regional launch or add CAD billing, hosted location or specialist capabilities.
+Registration copy explains existing email verification and trial terms; Google
+errors reuse AppNotice. See [source evidence and verified limits](../audits/2026-12-09-canada-search-comparison/README.md).
+
 ### Focused acquisition recovery · 2026-12-09
 
 FR-01/19 and PRD sections 4/12/15: the owner requested renewed acquisition work

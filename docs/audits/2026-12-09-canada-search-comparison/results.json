@@ -1,0 +1,63 @@
+{
+  "observed_on": "2026-12-09",
+  "engine": "Google Web, Chrome",
+  "country_setting": "Canada (gl=ca)",
+  "language": "English (hl=en)",
+  "personalization": "pws=0; footer displayed Results are not personalized",
+  "device_location_country": "India",
+  "limitations": [
+    "Canada-targeted sample, not a physically Canadian IP or Hamilton-local rank test.",
+    "A signed-in browser was used; Google's displayed non-personalized status is recorded without claiming an anonymous session.",
+    "Order counts ordinary organic web results only; excludes ads, AI Overview citations, People also ask and related searches.",
+    "These are observed result positions, not GSC average positions, search volumes, market shares, product recommendations or permanent nationwide rankings."
+  ],
+  "queries": [
+    {
+      "query": "barbershop software Canada",
+      "url": "https://www.google.com/search?q=barbershop+software+Canada&gl=ca&hl=en&pws=0&num=10",
+      "organic_in_observed_order": [
+        {"rank":1,"name":"WeiBook","url":"https://weibook.co/en-ca/barbershop","type":"vendor landing page"},
+        {"rank":2,"name":"Capterra Canada","url":"https://www.capterra.ca/directory/31458/barbershop/software","type":"directory"},
+        {"rank":3,"name":"Square","url":"https://squareup.com/ca/en/solutions/barbershop","type":"vendor landing page"},
+        {"rank":4,"name":"SQUIRE","url":"https://getsquire.com/","type":"vendor landing page"},
+        {"rank":5,"name":"Zivly","url":"https://zivly.ca/blog-best-barbershop-software-canada-2027.html","type":"vendor comparison article"},
+        {"rank":6,"name":"NeonO","url":"https://neono.io/solutions/barbershops","type":"vendor landing page"},
+        {"rank":7,"name":"BarberFlow","url":"https://barberflow.com/features","type":"vendor landing page"},
+        {"rank":8,"name":"Zolmi","url":"https://zolmi.ca/barber-shop-software-management-app-scheduling-appointment-booking","type":"vendor landing page"},
+        {"rank":9,"name":"BookAFade","url":"https://bookafade.com/best-barbershop-software-canada","type":"vendor comparison article"}
+      ]
+    },
+    {
+      "query": "salon booking software Canada",
+      "url": "https://www.google.com/search?q=salon+booking+software+Canada&gl=ca&hl=en&pws=0&num=10",
+      "organic_in_observed_order": [
+        {"rank":1,"name":"Square","url":"https://squareup.com/ca/en/solutions/beauty","type":"vendor landing page"},
+        {"rank":2,"name":"Capterra Canada","url":"https://www.capterra.ca/directory/30028/salon/software","type":"directory"},
+        {"rank":3,"name":"salonMonster","url":"https://salonmonster.com/canadian-salon-software/","type":"vendor landing page"},
+        {"rank":4,"name":"Phorest","url":"https://www.phorest.com/ca/","type":"vendor landing page"},
+        {"rank":5,"name":"Zolmi","url":"https://zolmi.ca/best-salon-software-canada","type":"vendor comparison article"},
+        {"rank":6,"name":"Appointy","url":"https://www.appointy.com/en-ca/salon-scheduling-software/","type":"vendor landing page"},
+        {"rank":7,"name":"Mangomint","url":"https://www.mangomint.com/","type":"vendor landing page"},
+        {"rank":8,"name":"GetApp Canada","url":"https://www.getapp.ca/directory/212/salon/software","type":"directory"},
+        {"rank":9,"name":"TimeTailor","url":"https://www.timetailor.com/country-availability/salon-software-canada","type":"vendor landing page"}
+      ]
+    },
+    {
+      "query": "salon client management software Canada",
+      "url": "https://www.google.com/search?q=salon+client+management+software+Canada&gl=ca&hl=en&pws=0&num=10",
+      "organic_in_observed_order": [
+        {"rank":1,"name":"Capterra Canada","url":"https://www.capterra.ca/directory/30028/salon/software","type":"directory"},
+        {"rank":2,"name":"Square","url":"https://squareup.com/ca/en/solutions/beauty","type":"vendor landing page"},
+        {"rank":3,"name":"Phorest","url":"https://www.phorest.com/ca/","type":"vendor landing page"},
+        {"rank":4,"name":"salonMonster","url":"https://salonmonster.com/canadian-salon-software/","type":"vendor landing page"},
+        {"rank":5,"name":"Zolmi","url":"https://zolmi.ca/best-salon-software-canada","type":"vendor comparison article"},
+        {"rank":6,"name":"NeonO","url":"https://neono.io/blog/best-salon-software-canada","type":"vendor comparison article"},
+        {"rank":7,"name":"Appointy","url":"https://www.appointy.com/en-ca/salon-scheduling-software/","type":"vendor landing page"},
+        {"rank":8,"name":"Booky","url":"https://www.booky.ca/blog/best-salon-scheduling-software-canada.html","type":"vendor comparison article"},
+        {"rank":9,"name":"Insight","url":"https://salon-software.com/canadian-lp/","type":"vendor landing page"}
+      ]
+    }
+  ],
+  "core_benchmarks": ["Square","WeiBook","SQUIRE","salonMonster","Phorest"],
+  "selection_rule": "All five distinct vendors with their own product/company landing page in the first five organic results of at least one sampled query. Directories and vendor comparison articles remain in the recorded order but are a different page type."
+}

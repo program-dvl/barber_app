@@ -1,5 +1,31 @@
 # Project status
 
+## 2026-12-09 · Canadian search comparison and focused signup pages (local)
+
+Captured three Canada-targeted Google queries, ordinary organic order and five
+leading vendor landing pages: Square, WeiBook, SQUIRE, salonMonster and Phorest.
+Google displayed Canada/non-personalized while retaining an India device
+location; these are not Canadian-IP/Hamilton-local or permanent national ranks.
+Directories and vendor comparison articles remain separately identified.
+
+Homepage acquisition copy now prioritizes barbershops/salons. Their existing
+pages show the real calendar/client profile directly after the video-first hero,
+with a three-step trial setup, guarded verified USD base price/inclusions and
+trial/demo paths. Price removal was tested with inactive mappings and an isolated
+pricing-disabled preview. Canadian buying questions explain currency and safe
+switching. Registration explains verification/two-month/no-card/no-automatic-
+charge terms and uses AppNotice for an expired Google-session error. Existing
+fields, authorization, provisioning, payment and analytics boundaries remain.
+
+Verified locally: 387 Marketing/Registration/GoogleAuthentication tests passed,
+four skipped (6,340 assertions); built-SSR focused run passed 35 tests/947
+assertions after enabling access to its local service; frontend/script checks
+51 passed. Client/SSR build, PHP style and 28 budgets passed. Browser reviewed
+desktop and 360px/433px layouts, approximately 48px actions, native trial/demo
+navigation, hidden unavailable price and the real expired-state recovery notice.
+No account, credentials or live demo request created. **Not deployed; no ranking
+or signup gain claimed.** [Comparison, source URLs and release checks](audits/2026-12-09-canada-search-comparison/README.md).
+
 ## 2026-12-09 · Acquisition rechecked; focused guide change verified locally
 
 Authenticated GSC: 1–7 December had 578 impressions/one click versus 194/one

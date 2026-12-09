@@ -1304,6 +1304,21 @@ backed Marketplace gates. Privacy disclosure becomes1.3 with 15 November 2026 as
 owner-authorized public update/date; this is not counsel/operational certification.
 See the [accepted refinement](decisions.md#public-seo-measurement-and-content-refinement--2026-11-15).
 
+### Owner-approved Canadian acquisition focus — 2026-12-09
+
+FR-01/19 and sections 4/12/15: compare actual leading Canada-targeted buyer
+search results, then refine existing pages to prioritize barbershops, salons
+and real trial activation. Homepage acquisition copy may foreground those
+audiences while keeping the broader supported product scope. Show actual
+reviewed fictional product screens, clear first setup steps, current verified
+USD price/inclusions and trial/live-demo paths on the two existing industry
+pages. Explain email verification and the shared trial terms on registration;
+reuse shared notice and action patterns. No new city pages, rate changes,
+specialist capabilities, customer-proof inventions, expanded tracking or
+regional compliance/hosting certification are authorized by this refinement.
+Public prices fail closed through the existing verified catalogue; missing
+prices never remove trial access. [Accepted decision](decisions.md#canadian-search-comparison-and-focused-acquisition-pages--2026-12-09--accepted).
+
 ### Owner-approved free no-show cost calculator — 2026-11-16
 
 FR-01/19/21 and public acquisition sections 4/12/15: provide a free, ungated public

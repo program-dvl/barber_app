@@ -3,7 +3,8 @@ import { inject as injectRoute } from 'vue';
 const route = injectRoute('route');
 import { computed } from 'vue';
 import { Link, useForm, usePage } from '@inertiajs/vue3';
-import { CheckBadgeIcon, ExclamationTriangleIcon, ShieldCheckIcon } from '@heroicons/vue/24/outline';
+import { CheckBadgeIcon } from '@heroicons/vue/24/outline';
+import AppNotice from '@/Components/Product/AppNotice.vue';
 import AuthenticationCard from '@/Components/Profile/AuthenticationCard.vue';
 import Checkbox from '@/Components/Profile/Checkbox.vue';
 import Google from '@/Components/Social/Google.vue';
@@ -27,9 +28,9 @@ const submit = () => form.post(googleRegistration.value ? route('auth.google.reg
 <template>
     <AuthLayout
         title="Create your workspace"
-        eyebrow="A considered way to begin"
-        heading="Build the workspace around the way your business works."
-        description="Set up your business, services and working hours."
+        eyebrow="Your free trial"
+        heading="Start with one service. Build your working day."
+        description="Review your services, team and hours before sharing your booking page."
         image="/images/marketing/editorial/company-story.webp"
         image-alt="A group of beauty, wellness and service professionals sharing a natural moment in their studio."
         image-caption="For independent owners and growing teams alike."
@@ -37,13 +38,13 @@ const submit = () => form.post(googleRegistration.value ? route('auth.google.reg
         <AuthenticationCard embedded wide>
             <div class="mb-7 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                 <div>
-                    <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--brand-accent)]">Owner workspace</p>
-                    <h1 class="cd-display mt-3 text-2xl font-semibold leading-tight tracking-[-0.05em] text-[var(--text-strong)]">{{ googleRegistration ? 'Finish creating your account' : 'Create your account' }}</h1>
-                    <p class="mt-3 max-w-xl text-base leading-7 text-[var(--text-muted)]">{{ googleRegistration ? 'Google verified your identity. Add the business details ClipperDesk needs to create your secure workspace.' : 'No payment details are required to start your trial.' }}</p>
+                    <p class="text-xs font-bold uppercase tracking-[0.14em] text-[var(--brand-accent)]">Your business account</p>
+                    <h1 class="cd-display mt-3 text-2xl font-semibold leading-tight tracking-[-0.05em] text-[var(--text-strong)]">{{ googleRegistration ? 'Finish creating your account' : 'Start your free trial' }}</h1>
+                    <p class="mt-3 max-w-xl text-base leading-7 text-[var(--text-muted)]">{{ googleRegistration ? 'Google verified your email. Add your business details to prepare your workspace.' : `Create your account, then verify your email to begin ${page.props.publicTrial.months} months free. No card required. No automatic charge.` }}</p>
                 </div>
             </div>
 
-            <div v-if="$page.props.errors?.google" class="mb-5 flex items-start gap-2.5 rounded-[var(--radius-md)] border border-[var(--status-danger)]/20 bg-[var(--status-danger-soft)] p-3.5 text-sm text-[var(--status-danger)]" role="alert"><ExclamationTriangleIcon class="mt-0.5 size-5 shrink-0" aria-hidden="true" /><span>{{ $page.props.errors.google }}</span></div>
+            <AppNotice v-if="$page.props.errors?.google" class="mb-5" tone="error" title="Google signup did not finish" :description="$page.props.errors.google" />
 
             <template v-if="!googleRegistration">
                 <Google intent="register" :plan="selection?.plan" :interval="selection?.interval" :locations="selection?.locations" :staff="selection?.staff" />
@@ -63,7 +64,7 @@ const submit = () => form.post(googleRegistration.value ? route('auth.google.reg
                     <div><InputLabel for="name" :value="$t('Your full name')" /><TextInput id="name" v-model="form.name" type="text" class="mt-2 block w-full" required autocomplete="name" placeholder="Alex Morgan"  :aria-invalid="form.errors.name ? true : undefined" :aria-describedby="form.errors.name ? 'name-error' : undefined"/><InputError class="mt-2" :message="form.errors.name"  id="name-error"/></div>
                 </div>
 
-                <div><InputLabel for="email" :value="$t('Work email')" /><TextInput id="email" v-model="form.email" type="email" class="mt-2 block w-full" :readonly="Boolean(googleRegistration)" required autocomplete="username" placeholder="name@business.com"  :aria-invalid="form.errors.email ? true : undefined" :aria-describedby="form.errors.email ? 'email-error' : undefined"/><p v-if="googleRegistration" class="mt-1.5 text-xs text-[var(--text-muted)]">This verified Google email will be used for account access.</p><InputError class="mt-2" :message="form.errors.email"  id="email-error"/></div>
+                <div><InputLabel for="email" :value="$t('Email address')" /><TextInput id="email" v-model="form.email" type="email" class="mt-2 block w-full" :readonly="Boolean(googleRegistration)" required autocomplete="username" placeholder="you@example.com"  :aria-invalid="form.errors.email ? true : undefined" :aria-describedby="form.errors.email ? 'email-error' : undefined"/><p v-if="googleRegistration" class="mt-1.5 text-xs text-[var(--text-muted)]">This verified Google email will be used for account access.</p><InputError class="mt-2" :message="form.errors.email"  id="email-error"/></div>
 
                 <div v-if="!googleRegistration" class="grid gap-5 sm:grid-cols-2">
                     <div><InputLabel for="password" :value="$t('Password')" /><TextInput id="password" v-model="form.password" type="password" class="mt-2 block w-full" required autocomplete="new-password" placeholder="At least 8 characters"  :aria-invalid="form.errors.password ? true : undefined" :aria-describedby="form.errors.password ? 'password-error' : undefined"/><InputError class="mt-2" :message="form.errors.password"  id="password-error"/></div>
@@ -74,7 +75,7 @@ const submit = () => form.post(googleRegistration.value ? route('auth.google.reg
                     <label for="terms" class="flex cursor-pointer items-start gap-3"><Checkbox id="terms" v-model:checked="form.terms" name="terms" required class="mt-0.5" /><span class="text-sm leading-6 text-[var(--text-default)]" v-html="$t('checkbox.terms', { terms: route('terms.show'), policy: route('policy.show') })"></span></label><InputError class="mt-2" :message="form.errors.terms" />
                 </div>
 
-                <PrimaryButton class="w-full justify-center" :class="{ 'opacity-75': form.processing }" :disabled="form.processing">{{ form.processing ? $t('Creating your workspace…') : (googleRegistration ? $t('Create workspace and continue') : $t('Create owner account')) }}</PrimaryButton>
+                <PrimaryButton class="w-full justify-center" :class="{ 'opacity-75': form.processing }" :disabled="form.processing">{{ form.processing ? $t('Creating your account…') : (googleRegistration ? $t('Create workspace and continue') : $t('Create account and verify email')) }}</PrimaryButton>
             </form>
 
             <p class="mt-6 text-center text-sm text-[var(--text-muted)]">Already have a workspace? <Link :href="route('login')" class="font-bold text-[var(--brand-secondary)] hover:underline">Sign in</Link></p>

@@ -1,6 +1,7 @@
 <script setup>
 import SolutionTimingDemo from '@/Components/Marketing/SolutionTimingDemo.vue';
 import SolutionVideo from '@/Components/Marketing/SolutionVideo.vue';
+import SolutionTrial from '@/Components/Marketing/SolutionTrial.vue';
 import SetupSupport from '@/Components/Marketing/SetupSupport.vue';
 import HelpScreenshot from '@/Components/Help/HelpScreenshot.vue';
 import Breadcrumbs from '@/Components/Marketing/Breadcrumbs.vue';
@@ -15,7 +16,7 @@ import { Head, Link, usePage } from '@inertiajs/vue3';
 import '../../../../css/help-center.css';
 import '../../../../css/solutions.css';
 
-defineProps({ experience: Object, solution: Object, features: Array, seo: Object, trialLabel: String, video: { type: Object, default: null }, guides: { type: Array, default: () => [] } });
+defineProps({ experience: Object, solution: Object, features: Array, seo: Object, trialLabel: String, startingPrice: { type: Object, default: null }, video: { type: Object, default: null }, guides: { type: Array, default: () => [] } });
 const page = usePage();
 </script>
 
@@ -32,7 +33,7 @@ const page = usePage();
                         <p class="cd-eyebrow">{{ experience.eyebrow }}</p>
                         <h1>{{ experience.headline.replaceAll('\\n', '\n') }}</h1>
                         <p class="solution-lead">{{ solution.description }}</p>
-                        <div class="solution-actions"><PublicCta :context="`solution_${solution.slug}_hero`" /><a href="#sample-timing" class="cd-button cd-button-secondary">Try a sample day <ArrowRightIcon aria-hidden="true" /></a></div>
+                        <div class="solution-actions"><PublicCta :context="`solution_${solution.slug}_hero`" /><Link v-if="solution.getting_started" :href="`${route('marketing.live-demo')}#demo-result`" class="cd-button cd-button-secondary">Book a free live demo</Link><a v-else href="#sample-timing" class="cd-button cd-button-secondary">Try a sample day <ArrowRightIcon aria-hidden="true" /></a></div>
                         <p class="solution-trial">{{ trialLabel }} free trial after email verification. No card required.</p>
                         <Link :href="route('marketing.pricing')" class="solution-text-link">See pricing <ArrowRightIcon aria-hidden="true" /></Link>
                     </div>
@@ -68,6 +69,7 @@ const page = usePage();
             </PublicContainer>
         </section>
 
+        <SolutionTrial v-if="solution.getting_started" :solution="solution" :starting-price="startingPrice" />
         <SolutionTimingDemo v-if="experience" :key="solution.slug" :experience="experience" />
         <section class="solution-section" :class="{ 'experience-editorial': experience }">
             <PublicContainer>

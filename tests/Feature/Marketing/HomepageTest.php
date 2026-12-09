@@ -10,7 +10,7 @@ it('renders a truthful ClipperDesk homepage with unique metadata', function () {
         ->assertOk()
         ->assertInertia(fn (Assert $page) => $page
             ->component('Home')
-            ->where('seo.title', 'Appointment Scheduling & Business Software | ClipperDesk')
+            ->where('seo.title', 'Salon & Barbershop Booking Software | ClipperDesk')
             ->where('seo.canonical', route('marketing.home')));
 
     $source = file_get_contents(resource_path('js/Pages/Home.vue'));

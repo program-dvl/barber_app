@@ -1,5 +1,25 @@
 # Decision log
 
+### Canadian search comparison and focused acquisition pages — 2026-12-09 — Accepted
+
+Owner explicitly requested actual leading search comparisons for Canada and
+changes to existing pages focused on barbershops, salons and real signups.
+Under FR-01/19 and PRD sections 4/12/15, prioritize these audiences in homepage
+metadata/opening copy and the two existing industry pages. Retain the broader
+approved product scope, stable canonicals, video-first presentation, operational
+limits and private-page exclusions. No new city pages or fabricated customer
+proof. This is audience prioritization, not OPEN-15 regional certification.
+
+Use actual public demo screenshots and one shared early trial/setup panel.
+Starting price must be a minimal projection of PublicPricingCatalog's current
+verified monthly rate; suppress amounts when unavailable and preserve trial/demo
+access. Do not change rates or imply CAD billing. Explain existing signup/email
+verification and trial behavior; do not bypass verification, consent, terms,
+authorization or explicit publication. Reuse existing bounded solution CTA
+contexts with no new identity tracking or event scope. The five core vendor
+benchmarks are observed top-five product landing pages across three queries;
+record directory/comparison results and the India device-location limitation.
+[Evidence](audits/2026-12-09-canada-search-comparison/README.md).
 ### Hamilton acquisition experiment — 2026-12-09 — Accepted
 
 The owner requested renewed aggressive SEO/acquisition work and explicitly

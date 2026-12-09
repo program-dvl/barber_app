@@ -1,5 +1,22 @@
 # ClipperDesk UI/UX standards and product design system
 
+### Focused industry trial panel and signup handoff — 2026-12-09
+
+For barbershops/salons, show the actual reviewed product screenshot after the
+existing video-first hero, then the illustrative timing exercise. Pair the
+screen with three useful setup steps and verified current price/currency/
+inclusions. Use shared PublicContainer, HelpScreenshot, PublicCta, journey and
+surface tokens. Stack the columns on phones; keep the trial/demo action row
+wrapping with 12px gaps, 20px above it and 48px targets. Hide unavailable prices
+without replacing the useful trial path with a setup error. Preserve the native
+screenshot enlargement and fictional-data caption.
+
+Registration identifies the business account and email-verification next step,
+with no-card/no-automatic-charge terms from shared trial months. Existing Google
+failure uses a single AppNotice; the email form stays visible. Native callback
+failure and normal states were inspected at desktop and phone widths. No new
+toast, modal, urgency claim or customer-proof pattern is introduced.
+
 ### Guide invitation after the worksheet — 2026-12-09
 
 An optional guide `next_step` uses the established subtle panel, heading/body

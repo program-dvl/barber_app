@@ -2,10 +2,10 @@
 
 // Public homepage copy shared by Vue/SSR and the SSR-unavailable HTML fallback.
 return [
-    'title' => 'Appointment Scheduling & Business Software | ClipperDesk',
-    'description' => 'Online booking, staff schedules, client records and business management for beauty, wellness, fitness, health and pet-care teams. Explore ClipperDesk.',
-    'lead' => 'Online bookings, client records and your team. One connected working day.',
-    'audience' => 'For appointment-led businesses across beauty, wellness, fitness, health and pet care.',
+    'title' => 'Salon & Barbershop Booking Software | ClipperDesk',
+    'description' => 'Booking software for salons and barbershops: appointments, walk-ins, staff schedules and client records. Explore the product and start a no-card trial.',
+    'lead' => 'Salon bookings, barbershop walk-ins and client records. One connected working day.',
+    'audience' => 'For independent barbershops and salons, from your first chair to a growing team.',
     'moment_benefits' => [
         ['title' => 'Appointments, in place.', 'body' => 'Online bookings and walk-ins, together in one calendar. See what is next without the back-and-forth.'],
         ['title' => 'Client details, remembered.', 'body' => 'The right notes, preferences and visit history at your fingertips, ready for a more personal welcome.'],

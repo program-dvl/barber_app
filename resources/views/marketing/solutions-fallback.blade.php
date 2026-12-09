@@ -25,11 +25,31 @@
         <p>{{ $solution['fit'] }}</p>
         <p>{{ $page['props']['trialLabel'] }} free trial after email verification. No card required. No automatic charge.</p>
         <p><a href="{{ route('register') }}">Start your trial</a> · <a href="{{ route('marketing.product-tour') }}">See the product walkthrough</a> · <a href="{{ route('marketing.pricing') }}">Compare current pricing</a></p>
+        @if(!empty($solution['getting_started']))
+            @php($startingPrice = $page['props']['startingPrice'] ?? null)
+            <section id="try-your-workflow" aria-labelledby="solution-trial-title">
+                <p>The actual product · Fictional demo data</p>
+                <h2 id="solution-trial-title">{{ $solution['getting_started']['title'] }}</h2>
+                <p>{{ $solution['getting_started']['body'] }}</p>
+                @if($screen = $solution['screenshots'][0] ?? null)
+                    <figure><img src="{{ $screen['path'] }}" alt="{{ $screen['alt'] }}" width="{{ $screen['width'] }}" height="{{ $screen['height'] }}" loading="lazy" style="max-width:100%;height:auto"><figcaption>{{ $screen['caption'] }}</figcaption></figure>
+                @endif
+                <h3>Start with one service</h3>
+                <ol>@foreach($solution['getting_started']['steps'] as $step)<li><h4>{{ $step['title'] }}</h4><p>{{ $step['body'] }}</p></li>@endforeach</ol>
+                @if($startingPrice)
+                    <p>From {{ $startingPrice['currency'] }} {{ number_format($startingPrice['base_minor'] / 100, 2) }}/month after the trial, before tax.</p>
+                    <p>Billed in {{ $startingPrice['currency'] }}. Includes {{ $startingPrice['included_locations'] }} location and {{ $startingPrice['included_staff'] }} bookable staff member. Extra locations, staff and messaging may cost more.</p>
+                @endif
+                <p><a href="{{ route('marketing.pricing') }}">Calculate your team’s price</a></p>
+                <div class="mt-5 flex flex-wrap gap-3"><a class="cd-button cd-button-primary" href="{{ auth()->check() ? route('dashboard') : route('register') }}" data-cta-context="solution_{{ $solution['slug'] }}_evidence" data-cta-action="{{ auth()->check() ? 'dashboard' : 'trial' }}">{{ auth()->check() ? 'Open dashboard' : 'Start your trial' }}</a><a class="cd-button cd-button-secondary" href="{{ route('marketing.live-demo') }}#demo-result">Book a free live demo</a></div>
+            </section>
+        @endif
         <h2>{{ $solution['heading'] }}</h2>
         @foreach($solution['challenges'] as $item)<h3>{{ $item['title'] }}</h3><p>{{ $item['body'] }}</p>@endforeach
         <h2>{{ $solution['scenario']['title'] }}</h2><p>{{ $solution['scenario']['body'] }}</p>
         <ol>@foreach($solution['day'] as $step)<li>{{ $step }}</li>@endforeach</ol>
-        @foreach($solution['screenshots'] as $screen)
+        @foreach($solution['screenshots'] as $index => $screen)
+            @continue($index === 0 && !empty($solution['getting_started']))
             <figure><img src="{{ $screen['path'] }}" alt="{{ $screen['alt'] }}" width="{{ $screen['width'] }}" height="{{ $screen['height'] }}" loading="lazy" style="max-width:100%;height:auto"><figcaption>{{ $screen['caption'] }}</figcaption></figure>
         @endforeach
         @if(!empty($solution['walkthrough']))

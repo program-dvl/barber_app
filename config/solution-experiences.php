@@ -3,7 +3,7 @@
 // Illustrative acquisition scenarios only; no booking commands or customer data.
 return [
     'barbershops' => [
-        'headline' => 'Your craft.\nA calmer queue.',
+        'headline' => 'Barbershop bookings.\nWalk-ins in view.',
         'editorial' => 'Stay with the client.\nKeep the queue in view.',
         'eyebrow' => 'Barbershop scheduling & walk-in software',
         'theme' => 'indigo',
@@ -47,7 +47,7 @@ return [
         'buffer_label' => '15 minutes between sessions',
     ],
     'salons' => [
-        'headline' => 'Good hair days.\nBetter working days.',
+        'headline' => 'Salon bookings.\nClient details, together.',
         'editorial' => 'Be there for the transformation.\nKeep the details together.',
         'eyebrow' => 'Salon booking & business management software',
         'theme' => 'rose',

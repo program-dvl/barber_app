@@ -1,5 +1,16 @@
 # Public pricing
 
+### Focused industry starting-price projection — 2026-12-09
+
+The existing barbershop/salon pages may show the default market's verified
+monthly base and included location/staff counts from PublicPricingCatalog.
+Currency is explicit, before-tax and additional-cost limits remain visible,
+and the full calculator is linked. Expose no provider identifiers, fingerprints
+or new purchasing semantics. Inactive/unverified/missing monthly rates hide the
+amount while preserving trial/demo paths. This does not add CAD prices, change
+promotions or guarantee an individual future quote. Verified with the real test
+catalogue, price deactivation and a pricing-disabled local browser preview.
+
 ## Two-month standard account trial — 2026-11-29
 
 Owner-approved FR-01 change supersedes the three-month standard trial approved

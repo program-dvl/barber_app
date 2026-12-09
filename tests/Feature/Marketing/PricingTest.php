@@ -42,6 +42,30 @@ it('publishes the same verified capacity components without exposing provider id
         ->missing('catalog.markets.0.intervals.monthly.fingerprint')->where('seo.canonical', route('marketing.pricing')));
 });
 
+it('shows only the verified starting price alongside a usable trial and demo path on the two focused solutions', function (string $slug) {
+    config(['inertia.ssr.enabled' => false]);
+    $response = $this->get(route('marketing.solutions.show', $slug))->assertOk()
+        ->assertInertia(fn (Assert $page) => $page
+            ->where('startingPrice', ['currency' => 'USD', 'base_minor' => 2900, 'included_locations' => 1, 'included_staff' => 1])
+            ->has('solution.getting_started.steps', 3)
+            ->where('seo.canonical', route('marketing.solutions.show', $slug)));
+    $html = $response->getContent();
+    expect($html)->toContain('<section id="try-your-workflow"')
+        ->toContain('From USD 29.00/month after the trial, before tax.')
+        ->toContain(route('marketing.live-demo').'#demo-result')
+        ->toContain('data-cta-context="solution_'.$slug.'_evidence"');
+    BillingPlanPrice::where('billing_interval', 'monthly')->update(['is_active' => false]);
+    $this->get(route('marketing.solutions.show', $slug))->assertOk()
+        ->assertInertia(fn (Assert $page) => $page->where('startingPrice', null))
+        ->assertDontSee('From USD 29.00/month after the trial, before tax.')
+        ->assertSee('Calculate your team');
+})->with(['barbershops', 'salons']);
+
+it('does not add the focused signup panel to other industry pages', function () {
+    $this->get(route('marketing.solutions.show', 'spas'))->assertOk()->assertInertia(fn (Assert $page) => $page
+        ->where('startingPrice', null)->missing('solution.getting_started'));
+});
+
 it('keeps a trial path without falling back to retired tiers when capacity rates cannot be sold', function (string $gate) {
     config([$gate => false]);
     $this->get(route('marketing.pricing'))->assertOk()->assertInertia(fn (Assert $page) => $page
