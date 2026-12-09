@@ -1,5 +1,21 @@
 # Google Analytics 4 — public acquisition
 
+## 9 December 2026 acquisition checkpoint
+
+The authenticated property showed 12 active users, 60 sessions and zero recorded
+key events for 11 November–8 December. Approved referrer suppression limits the
+Direct report; use GSC for organic clicks and first-party aggregates for saved
+trials. The client-record guide's new `guide_client_records_next_step` uses the
+existing trial-click event and opt-in boundary only on its approved route. Local
+tests pass; deployment and live guest event receipt remain unverified. The
+current production browser was signed in and was not used as guest collection
+evidence. [Audit, counts and release checks](../audits/2026-12-09-acquisition-recovery/README.md).
+
+The latest seven-day comparison is one vs 32 sessions, one vs seven active users
+and zero key events in both, for 2–8 December vs 25 November–1 December. These
+small opt-in samples may include earlier tests and are not a qualified-visitor
+or customer conversion rate. Keep the date windows explicit when reporting.
+
 Scope: PRD sections 4/12/15, FR-01/19 and ADR-079. No new JavaScript package,
 Tag Manager container, API key, OAuth credential or Measurement Protocol secret.
 

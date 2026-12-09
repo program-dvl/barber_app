@@ -14,7 +14,7 @@ We are selling a simpler working day: fewer places to check, clearer appointment
 
 Our initial approach is personal: meet local owners, understand their shop, show their actual workflow, offer a two-month pilot trial and help them set up their business in ClipperDesk. The goal is to earn continued paid use through practical value, rather than sell a long list of features.
 
-Hamilton is the initial sales area named by the founder. Confirm the country/province before putting regional claims, local currency, tax language or contract terms into a proposal. This brief does not assume which Hamilton or claim market research about it.
+Hamilton, Ontario, Canada is the initial sales area, confirmed by the founder on 9 December 2026. Use the [Hamilton first-customer sprint](hamilton-first-customers.md) for the current researched shortlist and qualification questions. Confirm the displayed currency, tax and contract terms in each proposal; a Hamilton sales focus does not imply a local ClipperDesk office or Canadian-dollar subscription prices.
 
 ## 2. Who to approach first
 

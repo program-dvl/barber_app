@@ -397,3 +397,27 @@ test('product walkthrough trial clicks are counted once with a bounded private-p
         assert.equal(f.commands.find(row => row[1] === 'marketing_cta_clicked')[2].page_referrer, '');
     }
 });
+
+test('the client-record guide counts its trial action only on its approved page after consent', () => {
+    const target = '/guides/salon-client-record-template';
+    const rejected = JSON.stringify({ ...JSON.parse(accepted), choice: 'rejected' });
+    for (const path of [target, '/guides/booking-policy-basics', '/register']) {
+        for (const stored of [accepted, rejected]) {
+            const f = fixture({ stored });
+            f.analytics.updatePage(page(path, { paths: [...paths, target, '/guides/booking-policy-basics'] }));
+            if (f.scripts.length) f.ready();
+            trialClick(f, { context: 'guide_client_records_next_step' });
+            trialClick(f, { context: 'guide_client_records_next_step' });
+            const measured = path === target && stored === accepted;
+            const events = f.commands.filter(row => row[1] === 'marketing_cta_clicked');
+            assert.equal(events.length, measured ? 1 : 0);
+            if (measured) {
+                assert.equal(events[0][2].page_location, origin + target);
+                assert.equal(events[0][2].page_referrer, '');
+                f.advance(201); f.runDue();
+                assert.deepEqual(f.assignments, [origin + '/register?locations=2&staff=3']);
+                assert.equal(f.browser[`ga-disable-${id}`], true);
+            }
+        }
+    }
+});

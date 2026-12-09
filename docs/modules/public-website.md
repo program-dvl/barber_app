@@ -1,5 +1,20 @@
 # Public website content and SEO
 
+### Focused acquisition recovery · 2026-12-09
+
+FR-01/19 and PRD sections 4/12/15: the owner requested renewed acquisition work
+and confirmed Hamilton, Ontario, Canada as the first-customer market. This
+prioritizes sales learning without withdrawing supported industries or adding
+city clones. The client-record guide's optional configured `next_step` follows
+its printable worksheet with a free live-demo link and shared PublicCta. Trial
+months come from the existing billing configuration. Signed-in behavior stays
+dashboard-directed; print hides the invitation. The non-SSR worksheet fallback
+also exposes the links. No new form, event type or private measurement is added.
+`guide_client_records_next_step` is accepted only on the approved record-template
+path, under the existing opt-in/200ms private-navigation boundary. The public
+crawl check explicitly supports the published demo, contact and no-show tool
+while excluding verification/private paths. [Current evidence and release limits](../audits/2026-12-09-acquisition-recovery/README.md).
+
 Read-only performance review: [14 November SEO evidence and next-change plan](../audits/2026-11-14-seo-performance/README.md)
 covers all136 current Business sitemap URLs, seven blogs, authenticated Search
 Console/GA4 observations and measurement limitations. Its backlog is proposed;

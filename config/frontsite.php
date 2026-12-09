@@ -1472,7 +1472,11 @@ return [
             'topic' => 'Client records and team handoffs',
             'published_at' => '2026-11-26',
             'reviewed_by' => 'ClipperDesk editorial team',
-            'reviewed_at' => '2026-11-26',
+            'reviewed_at' => '2026-12-09',
+            'next_step' => [
+                'title' => 'See a client record in ClipperDesk',
+                'body' => 'Ready to move beyond paper? Ask for a live demonstration of visit history, preferences and team access using a fictional returning client. You can also try the workspace yourself before moving any real records.',
+            ],
             'intro' => 'A useful client record helps the next authorised person understand the visit without collecting everything about the client. Print this template to plan your fields and handoffs. It is a working worksheet, not a ClipperDesk CSV import schema or a place to submit client information.',
             'sections' => [
                 [

@@ -16,6 +16,8 @@ it('publishes a printable fictional record template with source and product boun
     $this->get('/sitemap.xml')->assertOk()->assertSee($url);
     $html = view('marketing.guide-worksheet', ['guide' => config('frontsite.guides.salon-client-record-template')])->render();
     expect($html)->toContain('Printable client record and handoff template')->toContain('not an import file')->not->toContain('<input');
+    expect($html)->toContain(route('marketing.live-demo'))->toContain(route('register'))
+        ->toContain('guide_client_records_next_step')->toContain(config('billing.trial_months').' months free. No payment details required');
 });
 
 it('grounds product evaluation steps in fictional records and maintains unsupported feature limits', function () {

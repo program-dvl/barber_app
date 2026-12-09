@@ -132,3 +132,28 @@ SaaSworthy's latest visible message was a paid-upgrade solicitation; not acted o
 No new editorial reply or G2 zero-customer support response was observed in Inbox.
 Do not count directory submission, an unclaimed text reference or a vendor's
 traffic/authority sales claim as an earned editorial link or Google ranking gain.
+
+
+## Production acceptance — 1 December 2026
+
+After the owner reported deployment, independently fetched both changed feature
+URLs. Each initial HTML response contains one H1, its primary HTTPS self-canonical,
+index/follow robots metadata and the new readable evaluation content outside
+script data. Client-management HTTP response was 200. Browser verified the live
+desktop table and both phone card sections at an actual 390 CSS-pixel viewport;
+document width matched 390 on each, without horizontal overflow. Viewport reset.
+
+Both product-tour hero and final trial buttons were clicked and reached
+`https://clipperdesk.com/register` with the Create your account form visible.
+Optional analytics was explicitly rejected before the navigation smoke test;
+no account was created or form submitted. This verifies navigation, not a new
+customer, consented Google receipt or completed trial activation.
+
+The live app asset `app-CRF_kBf4.js` references
+`googleAnalytics-H_2bEgGw.js`. Fetched that live module and confirmed it contains
+both product-tour context values, `entry_source` and the existing CTA event.
+This establishes deployed code presence, not receipt/processing by Google.
+Source commit is `d1793de`; Forge deployment ID was not independently inspected.
+No further product source change, purchase, outreach or database reset occurred.
+Rankings have not been remeasured as an outcome of this deployment. Continue
+the fixed US/Canada query/page evaluation set and relevant earned distribution.

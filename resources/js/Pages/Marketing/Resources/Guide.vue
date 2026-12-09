@@ -2,13 +2,15 @@
 import Breadcrumbs from '@/Components/Marketing/Breadcrumbs.vue';
 import AppNotice from '@/Components/Product/AppNotice.vue';
 import PublicContainer from '@/Components/Marketing/PublicContainer.vue';
+import PublicCta from '@/Components/Marketing/PublicCta.vue';
 import HomeLayout from '@/Layouts/HomeLayout.vue';
 import { guideVisuals, marketingFamilyVisuals, visualFor } from '@/Support/marketingVisuals';
 import { CheckIcon } from '@heroicons/vue/24/outline';
 import { computed } from 'vue';
-import { Head, Link } from '@inertiajs/vue3';
+import { Head, Link, usePage } from '@inertiajs/vue3';
 
 const props = defineProps({ guide: Object, seo: Object, relatedGuide: Object });
+const page = usePage();
 const example = computed(() => ({
     'booking-policy-basics': { title: 'Turn your decisions into clear wording', body: 'Use this outline after agreeing your own rules. Replace every bracketed field and review the finished policy before publishing.', lines: ['Your appointment reserves [service and duration] with [professional or team].', 'To change or cancel, use [working contact or appointment link] before [your deadline].', 'If you arrive late, [explain your actual options and who confirms any changes].', 'Any deposit, fee or refund follows [your reviewed terms]. Contact [business contact] if you need help.'] },
     'salon-opening-checklist': { title: 'Test one complete booking before sharing your link', body: 'Use fictional client details. This example is a test plan, not a suggested service duration or price.', lines: ['Add one service using your actual price, duration and qualified team member.', 'Set working hours and a break; confirm that the break cannot be booked.', 'Preview the page on a phone and complete an available appointment.', 'Check the confirmation, local time, location and instructions for changing the visit.', 'Reschedule the test appointment, then confirm the calendar and public availability agree.'] },
@@ -61,6 +63,15 @@ const printGuide = () => window.print();
                                 <p class="mt-1 border-b pb-5">{{ row.prompt }}</p>
                             </div>
                         </section>
+                        <section v-if="guide.next_step" class="guide-next-step mt-10 rounded-2xl border border-[var(--border-subtle)] bg-[var(--surface-subtle)] p-6 sm:p-8" aria-labelledby="guide-next-step-title">
+                            <h2 id="guide-next-step-title" class="font-display text-2xl font-bold text-[var(--text-strong)]">{{ guide.next_step.title }}</h2>
+                            <p class="mt-4 leading-8 text-[var(--text-muted)]">{{ guide.next_step.body }}</p>
+                            <div class="mt-5 flex flex-wrap gap-3">
+                                <Link :href="route('marketing.live-demo')" class="cd-button cd-button-primary">Book a free live demo</Link>
+                                <PublicCta context="guide_client_records_next_step" secondary />
+                            </div>
+                            <p v-if="!page.props.auth?.user" class="mt-4 text-sm leading-7 text-[var(--text-muted)]">{{ page.props.publicTrial.months }} months free. No payment details required. Review your setup before sharing your booking page.</p>
+                        </section>
                         <section v-if="guide.sources" class="mt-10" aria-labelledby="demo-sources">
                             <h2 id="demo-sources" class="font-display text-2xl font-bold">{{ guide.sources_title }}</h2>
                             <p class="mt-3">Official instructions checked {{ guide.reviewed_at }}.</p>
@@ -92,6 +103,7 @@ const printGuide = () => window.print();
 
 <style scoped>
 @media print {
+    .guide-next-step { display: none !important; }
     .cd-printable-guide button, .cd-printable-guide header a { display: none !important; }
     .cd-printable-guide :deep(.grid) { display: block; }
     .cd-printable-guide aside { position: static; }

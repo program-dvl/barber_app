@@ -17,6 +17,19 @@
         @endforeach
         <ul class="list-disc pl-6">@foreach($guide['checklist'] as $item)<li>{{ $item }}</li>@endforeach</ul>
     </section>
+    @isset($guide['next_step'])
+        <section class="print:hidden rounded-xl border p-6" aria-labelledby="guide-next-step-title">
+            <h2 id="guide-next-step-title" class="text-xl font-bold">{{ $guide['next_step']['title'] }}</h2>
+            <p class="mt-4">{{ $guide['next_step']['body'] }}</p>
+            <div class="mt-5 flex flex-wrap gap-3">
+                <a class="cd-button cd-button-primary" href="{{ route('marketing.live-demo') }}">Book a free live demo</a>
+                <a class="cd-button cd-button-secondary" href="{{ auth()->check() ? route('dashboard') : route('register') }}" data-cta-context="guide_client_records_next_step" data-cta-action="{{ auth()->check() ? 'dashboard' : 'trial' }}">{{ auth()->check() ? 'Open dashboard' : 'Start your trial' }}</a>
+            </div>
+            @guest
+                <p class="mt-4">{{ config('billing.trial_months') }} months free. No payment details required. Review your setup before sharing your booking page.</p>
+            @endguest
+        </section>
+    @endisset
     <p>{{ $guide['limitation'] }}</p>
     <section><h2 class="text-xl font-bold">{{ $guide['sources_title'] }}</h2>
         @foreach($guide['sources'] as $source)

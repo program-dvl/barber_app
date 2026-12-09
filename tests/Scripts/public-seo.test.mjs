@@ -11,7 +11,8 @@ test('accepts the generated public sitemap and rejects external/private/token UR
     assert.deepEqual(parseSitemap(sitemap(origin + '/help/articles/account-profile'), origin), [origin + '/help/articles/account-profile']);
     // The server's approval/publication gate decides when privacy enters the sitemap.
     assert.deepEqual(parseSitemap(sitemap(origin + '/privacy-policy'), origin), [origin + '/privacy-policy']);
-    for (const url of ['https://other.test/', origin + '/book/private', origin + '/pricing?token=secret', origin + '/login', origin + '/help/articles/a#token']) assert.throws(() => parseSitemap(sitemap(url), origin));
+    for (const path of ['/contact', '/book-demo', '/tools/no-show-calculator']) assert.deepEqual(parseSitemap(sitemap(origin + path), origin), [origin + path]);
+    for (const url of ['https://other.test/', origin + '/book/private', origin + '/pricing?token=secret', origin + '/login', origin + '/help/articles/a#token', origin + '/book-demo/verify', origin + '/tools/private', origin + '/contact-secret']) assert.throws(() => parseSitemap(sitemap(url), origin));
     assert.throws(() => parseSitemap('<urlset><url></url></urlset>', origin));
     assert.throws(() => parseSitemap(sitemap(origin + '/').replace('</url>', ''), origin));
 });

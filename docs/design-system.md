@@ -1,5 +1,16 @@
 # ClipperDesk UI/UX standards and product design system
 
+### Guide invitation after the worksheet — 2026-12-09
+
+An optional guide `next_step` uses the established subtle panel, heading/body
+tokens and shared buttons. Put actions in a wrapping row with 12px gaps and
+20px above the row: demo primary, trial secondary. Preserve 44px phone targets
+and shared signed-in/trial wording. Keep the worksheet available without a
+form, hide the invitation in print, and retain the Before you use this guide
+AppNotice. No toast, urgency banner, fabricated proof or new notification style.
+Desktop and phone copy/actions were inspected for the client-record guide;
+actual phone pointer behavior after release remains a verification step.
+
 ### Barbershop video-first hero — 2026-11-30
 
 Pair the acquisition headline/actions and a single 16:9 video in the opening

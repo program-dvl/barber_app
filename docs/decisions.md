@@ -1,5 +1,23 @@
 # Decision log
 
+### Hamilton acquisition experiment — 2026-12-09 — Accepted
+
+The owner requested renewed aggressive SEO/acquisition work and explicitly
+confirmed Hamilton, Ontario, Canada as the first-customer market. Prioritize
+independent salon/barbershop owner conversations and demonstrated activation
+within FR-01/19 and PRD sections 4/12/15. Keep the broader approved product
+scope. This does not authorize new advertising spend, bulk messaging, invented
+customers/local offices, price commitments or withdrawal of specialist gates.
+
+Add a contextual demo/trial invitation to the existing client-record template
+using shared PublicCta, current trial terms and printable/fallback boundaries.
+The existing trial-click event may recognize its single fixed context only on
+that approved public guide after opt-in. Preserve the private-account exclusion,
+no raw referrer/query collection and no Google signup identity. No new landing
+pages or conversion definitions are needed for this change. The 14-day sprint's
+numbers are experiment targets, not accepted industry benchmarks or forecasts.
+See [the evidence and release checks](audits/2026-12-09-acquisition-recovery/README.md).
+
 ### Verified video publication record — 2026-11-30 — Accepted
 
 The owner confirmed deployment of `76d7d5b`. Public HTTP and browser checks

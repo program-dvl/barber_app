@@ -1,5 +1,42 @@
 # Project status
 
+## 2026-12-09 · Acquisition rechecked; focused guide change verified locally
+
+Authenticated GSC: 1–7 December had 578 impressions/one click versus 194/one
+for 24–30 November. Cumulative available period through 7 December: 1,461/four,
+average position 71.3. Latest click: US, client-record template. Canada: 36
+weekly impressions/no clicks. Indexing snapshot: 147 indexed/200 excluded;
+sitemap successful, last read 9 December. Manual actions and security reports
+showed No issues detected; HTTPS reported zero non-HTTPS/no critical issues.
+CWV had insufficient mobile/desktop usage data. GA4 11 November–8 December:
+12 active users, 60 sessions, 165 views, zero key events; Direct attribution is
+limited by the approved referrer suppression. No fresh production signup
+aggregate was obtained; zero real signups is owner-reported.
+
+Latest GA4 equal-week comparison, 2–8 December vs 25 November–1 December:
+one vs 32 sessions, one vs seven active users, one vs six new users, zero key
+events in both. Prior testing/consent/private exclusions limit interpretation.
+SaaSworthy's public profile is now verified live, but plan/FAQ still advertise
+the former three-month trial. Vendor editing requires OTP sign-in, so correction
+to two months is prepared but not submitted. No new account or paid service.
+
+Updated the stale public checker allowlist; all 147 deployed sitemap URLs passed
+the HTTP SEO checks, including all seven blog articles. Saved 82 cumulative and
+38 weekly GSC page rows and an inventory covering every sitemap URL. Owner
+confirmed Hamilton, Ontario; prepared ten researched prospects and a 14-day
+conversation/demo/activation sprint. No outreach, purchase or service cancellation.
+
+Locally added a contextual demo/trial invitation after the client-record
+worksheet, with fallback HTML, shared trial terms and exact-page consented CTA
+handling. Print hides the invitation. Frontend/script tests: 37 passed. Focused
+registration/analytics/resource PHP checks: 36 passed, one disabled-feature
+branch skipped, 224 assertions. Client/SSR build and 28 budgets passed. Browser
+verified desktop and 433px phone trial navigation, 390px keyboard navigation,
+44px wrapped actions, demo destination and print behavior. Raw device-emulation
+pointer checks were unreliable; real-phone release verification remains required.
+This change is not deployed; real mail/code delivery and fresh production
+signup/activation counts remain unverified. [Evidence and plan](audits/2026-12-09-acquisition-recovery/README.md).
+
 ## 2026-12-01 · Complete solution video library verified locally
 
 Added eight tailored six-scene narrated, captioned films for all remaining solution pages. All 13 detail pages now use matching native video hero proportions, industry-specific artwork and metadata. The directory hub remains unchanged. Existing specialist limits remain visible and are reflected in narration; no new product capabilities are implied.
@@ -7,6 +44,19 @@ Added eight tailored six-scene narrated, captioned films for all remaining solut
 Verified locally: actual progressing final playback with captions on all eight new pages at 390px; all 13 pages fit 320px with video before H1; all 13 share the same 671.6px desktop video width and 48px gap at 1440px. A cache-disabled trace fetched only the poster before play, including hover. Blocking a new source showed one AppNotice at 320px and its recovery link reached the visible sample exercise. Client/SSR builds and 28 frontsite budgets pass. Full Marketing suite: 364 passed, three optional SSR checks skipped (6,015 assertions); focused built SSR suite: 30 passed (871 assertions). PHP style checks pass.
 
 All eight web MP4s are 3.74–4.23 MB H.264/AAC 720p faststart, with 48–65 KB clean posters. Saved 1080p masters, scripts, VTT captions and editable source outside the app in Movies/ClipperDesk-Remaining-Solution-Videos. The four earlier industry films were verified in live HTML and by HTTP 206 range requests; their first recorded verification times are now tracked as publication metadata. The eight new films and metadata updates have not yet been verified deployed. [Detailed evidence](audits/2026-12-01-solution-videos/README.md).
+
+## 2026-12-01 · Twilio toll-free registration resubmitted
+
+The logged-in Twilio Console showed the existing sender's registration rejected
+with “End Business Details Must Be Accurate and Complete.” The owner confirmed
+Ghanshyam Patel as sole proprietor trading as Clipperdesk and authorized the
+business address matching the public privacy policy. Corrected the address,
+limited the description to implemented consented transactional appointment SMS,
+added the Terms URL, clarified the demo-business consent screenshot and updated
+the sample. Final submission visibly returned “Your toll-free registration is
+being reviewed” and a successful-completion toast. Approval and US/Canada
+delivery are not established; no SMS was sent and no application configuration
+or product code was changed. Earlier IN_REVIEW evidence remains historical.
 
 ## 2026-12-01 · Tattoo video proportions corrected locally
 
@@ -4365,3 +4415,14 @@ Fixed product-tour CTA event contexts without expanding collection. Focused PHP
 budgets pass. Live GA4 Public entry source event dimension created and verified.
 Final responsive/release evidence is in the dated search-recovery audit. No new
 top-five rank, customer acquisition or production content deployment established.
+
+
+### Search recovery production acceptance — 1 December 2026
+
+Owner-reported deployment independently checked: both changed live feature pages
+contain new readable content, one H1, primary self-canonical and index/follow
+metadata. Live desktop and actual 390px phone cards verified; no document overflow.
+Both product-tour trial actions reach the registration form with optional
+analytics rejected; no account created. Deployed analytics module contains the
+new CTA contexts and finite source parameter. Google event receipt and ranking
+improvement are not established. Source `d1793de`; see the search-recovery audit.

@@ -253,6 +253,7 @@ export function createMarketingAnalytics({ window: browser, document: doc, now =
             }
         }
         if (articlePath.test(config.page.path)) contexts.add('article_next_step');
+        if (config.page.path === '/guides/salon-client-record-template') contexts.add('guide_client_records_next_step');
         if (contexts.has(context) && link.dataset.ctaAction === 'trial' && loaded) {
             const parameters = { ...pageParameters(), cta_context: context, cta_action: 'trial' };
             if (leavesDocument && trialDestination) {

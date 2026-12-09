@@ -4,7 +4,7 @@ import { writeFile } from 'node:fs/promises';
 import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-const publicPath = /^(?:\/$|\/(?:blog|company|features|help|pricing|privacy-policy|resources|security|solutions|use-cases)$|\/(?:blog|features|guides|solutions|use-cases)\/[a-z0-9]+(?:-[a-z0-9]+)*$|\/help\/(?:articles|category)\/[a-z0-9]+(?:-[a-z0-9]+)*$)/;
+const publicPath = /^(?:\/|\/(?:blog|book-demo|company|contact|features|help|pricing|privacy-policy|resources|security|solutions|use-cases)|\/tools\/no-show-calculator|\/(?:blog|features|guides|solutions|use-cases)\/[a-z0-9]+(?:-[a-z0-9]+)*|\/help\/(?:articles|category)\/[a-z0-9]+(?:-[a-z0-9]+)*)$/;
 const decode = value => value.replace(/&(?:amp|quot|apos|lt|gt|#39|#(\d+)|#x([0-9a-f]+));/gi, (entity, decimal, hex) => {
     if (decimal || hex) {
         const point = Number.parseInt(decimal || hex, hex ? 16 : 10);
