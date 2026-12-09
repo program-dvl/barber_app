@@ -1,5 +1,14 @@
 # ClipperDesk UI/UX standards and product design system
 
+### Readable agreement while translations load — 2026-12-10
+
+The signup agreement must always expose useful words and its actual Terms and
+Privacy links. RegistrationTerms uses readable English while the full sentence
+is unresolved; a loaded translation retains its own ordering. Never show a raw
+translation key or automatically check the required agreement. Preserve the
+existing checkbox, text tokens and customer-controlled acceptance. This small
+fallback is locally verified; deployment remains separate.
+
 ### Focused industry trial panel and signup handoff — 2026-12-09
 
 For barbershops/salons, show the actual reviewed product screenshot after the

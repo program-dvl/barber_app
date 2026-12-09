@@ -1,5 +1,17 @@
 # Public website content and SEO
 
+### Live release verification and terms loading fallback · 2026-12-10
+
+FR-01/19: the focused acquisition release is now observed on production; a
+marked demo code was delivered/accepted and its saved request reached the
+primary sales inbox. Signup account/email/trial completion still requires the
+owner's credential/terms step. [Evidence](../audits/2026-12-10-live-acquisition-verification/README.md).
+
+RegistrationTerms provides readable linked agreement copy while the full
+`checkbox.terms` translation is unresolved, then retains the translated sentence
+when ready. It does not accept/check the agreement or change backend rules.
+This follow-up fallback fix is local and not yet observed on production.
+
 ### Canadian buyer comparison and focused existing pages · 2026-12-09
 
 FR-01/19 and PRD sections 4/12/15: the owner authorized comparison of leading

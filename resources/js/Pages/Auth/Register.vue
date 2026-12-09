@@ -5,6 +5,7 @@ import { computed } from 'vue';
 import { Link, useForm, usePage } from '@inertiajs/vue3';
 import { CheckBadgeIcon } from '@heroicons/vue/24/outline';
 import AppNotice from '@/Components/Product/AppNotice.vue';
+import RegistrationTerms from '@/Components/Marketing/RegistrationTerms.vue';
 import AuthenticationCard from '@/Components/Profile/AuthenticationCard.vue';
 import Checkbox from '@/Components/Profile/Checkbox.vue';
 import Google from '@/Components/Social/Google.vue';
@@ -72,7 +73,7 @@ const submit = () => form.post(googleRegistration.value ? route('auth.google.reg
                 </div>
 
                 <div v-if="$page.props.jetstream.hasTermsAndPrivacyPolicyFeature" class="rounded-[var(--radius-md)] border border-[var(--border-subtle)] bg-[var(--surface-subtle)] p-4">
-                    <label for="terms" class="flex cursor-pointer items-start gap-3"><Checkbox id="terms" v-model:checked="form.terms" name="terms" required class="mt-0.5" /><span class="text-sm leading-6 text-[var(--text-default)]" v-html="$t('checkbox.terms', { terms: route('terms.show'), policy: route('policy.show') })"></span></label><InputError class="mt-2" :message="form.errors.terms" />
+                    <label for="terms" class="flex cursor-pointer items-start gap-3"><Checkbox id="terms" v-model:checked="form.terms" name="terms" required class="mt-0.5" /><RegistrationTerms class="text-sm leading-6 text-[var(--text-default)]" :terms-url="route('terms.show')" :policy-url="route('policy.show')" /></label><InputError class="mt-2" :message="form.errors.terms" />
                 </div>
 
                 <PrimaryButton class="w-full justify-center" :class="{ 'opacity-75': form.processing }" :disabled="form.processing">{{ form.processing ? $t('Creating your account…') : (googleRegistration ? $t('Create workspace and continue') : $t('Create account and verify email')) }}</PrimaryButton>

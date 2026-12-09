@@ -1,5 +1,29 @@
 # Project status
 
+## 2026-12-10 · Live release and demo email delivery verified; signup awaiting owner step
+
+Owner reported deployment. Guest browser confirmed the focused homepage,
+barbershop/salon product panels, verified USD price/inclusions, new trial/demo
+links and updated registration copy. All 147 deployed sitemap URLs passed the
+post-release HTTP SEO checks. At 360px, signup/demo layouts fit and useful
+required-field validation appeared; expired Google state returned the shared
+notice and usable email form.
+
+One owner-authorized, clearly marked demo test reached its six-code screen;
+the owner received/provided the code, the site accepted it and returned a sent
+receipt. Its matching email was independently observed in sales@ Inbox with the
+test instruction intact. Reload restored the same reference. This is a release
+test, not a customer lead, signup or meeting. Private BCC receipt not checked.
+
+The live test signup is prepared with the chosen address. Password creation and
+terms acceptance require owner takeover; no account or account-verification
+email has been generated yet. Trial provisioning/setup remain unverified live.
+
+A cold reload briefly exposed the terms translation key before resolving. A
+readable fallback component is verified **locally only**: two Vue-renderer
+checks, 15 PHP checks/one skip, client/SSR build and 28 budgets pass. It still
+needs deployment. [Detailed live evidence and pending steps](audits/2026-12-10-live-acquisition-verification/README.md).
+
 ## 2026-12-09 · Canadian search comparison and focused signup pages (local)
 
 Captured three Canada-targeted Google queries, ordinary organic order and five
