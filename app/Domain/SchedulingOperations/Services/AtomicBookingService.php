@@ -2,10 +2,12 @@
 
 namespace App\Domain\SchedulingOperations\Services;
 
+use App\Domain\Billing\Services\EffectiveBusinessAccess;
 use App\Domain\BusinessConfiguration\Models\PhysicalResource;
 use App\Domain\BusinessConfiguration\Models\Service;
 use App\Domain\ClientRecords\Contracts\ClientIdentityLinker;
 use App\Domain\ClientRecords\Models\Client;
+use App\Domain\PlatformAccess\Models\Business;
 use App\Domain\PlatformAccess\Models\Location;
 use App\Domain\PlatformAccess\Models\StaffProfile;
 use App\Domain\SchedulingOperations\Contracts\BookingCommitCommand;
@@ -34,6 +36,7 @@ class AtomicBookingService implements BookingCommitCommand, CapacityHoldCommand,
     public function __construct(
         private readonly BookingRuleEngine $rules,
         private readonly ClientIdentityLinker $clients,
+        private readonly EffectiveBusinessAccess $access,
     ) {}
 
     public function hold(BookingRequest $request, string $idempotencyKey, int $ttlSeconds = 600): CapacityHold
@@ -49,6 +52,7 @@ class AtomicBookingService implements BookingCommitCommand, CapacityHoldCommand,
                 return CapacityHold::query()->where('business_id', $request->businessId)->findOrFail($key->result_id);
             }
 
+            $this->assertBookingAccess($request->businessId);
             $this->lockCapacityRoots($request);
             $plan = $this->rules->plan($request);
             $hold = CapacityHold::query()->create([
@@ -85,6 +89,7 @@ class AtomicBookingService implements BookingCommitCommand, CapacityHoldCommand,
                 return Appointment::query()->where('business_id', $request->businessId)->findOrFail($key->result_id);
             }
 
+            $this->assertBookingAccess($request->businessId);
             $this->lockCapacityRoots($request);
             $plan = $this->rules->plan($request);
             $appointment = $this->persistAppointment($request, $plan, $idempotencyKey, $request->hash());
@@ -134,6 +139,7 @@ class AtomicBookingService implements BookingCommitCommand, CapacityHoldCommand,
 
                 return $appointment;
             }
+            $this->assertBookingAccess($businessId);
             if ($hold->status !== 'active' || $hold->expires_at->lte($now)) {
                 throw new BookingRuleViolation('HOLD_EXPIRED', 'This booking hold has expired. Choose another time.');
             }
@@ -156,6 +162,14 @@ class AtomicBookingService implements BookingCommitCommand, CapacityHoldCommand,
 
             return $appointment->fresh(['serviceLines.segments', 'resourceClaims', 'statusHistory']);
         }, 5);
+    }
+
+    private function assertBookingAccess(int $businessId): void
+    {
+        $business = Business::query()->findOrFail($businessId);
+        if ($this->access->blocksNewBookings($business)) {
+            throw new BookingRuleViolation('BOOKING_ACCESS_PAUSED', 'New bookings are paused. Existing appointments are still available.');
+        }
     }
 
     public function expire(CarbonImmutable $asOfUtc, ?int $businessId = null): int
@@ -199,7 +213,10 @@ class AtomicBookingService implements BookingCommitCommand, CapacityHoldCommand,
 
     public function lockCapacityRoots(BookingRequest $request): void
     {
-        Location::query()->where('business_id', $request->businessId)->whereKey($request->locationId)->sharedLock()->firstOrFail();
+        $location = Location::query()->where('business_id', $request->businessId)->whereKey($request->locationId)->sharedLock()->firstOrFail();
+        if (! $location->is_active || $location->status !== 'active') {
+            throw new BookingRuleViolation('LOCATION_UNAVAILABLE', 'This location is not available for booking.');
+        }
         $serviceIds = collect($request->lines)->pluck('serviceId')->unique()->sort()->values()->all();
         Service::query()->where('business_id', $request->businessId)->whereKey($serviceIds)->orderBy('id')->sharedLock()->get();
 

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\PublicBooking;
 
+use App\Domain\Billing\Services\EffectiveBusinessAccess;
 use App\Domain\ClientReviews\Services\ClientReviewService;
 use App\Domain\PublicBooking\Models\WaitlistRequest;
 use App\Domain\PublicBooking\Services\AppointmentSelfService;
@@ -208,6 +209,8 @@ class PublicAppointmentController extends Controller
             ],
             'actions' => $actions,
             'activeWaitlists' => $activeWaitlists,
+            'waitlistSmsAvailable' => app(EffectiveBusinessAccess::class)->solo($appointment->business) === null,
+            'waitlistCanJoin' => ! app(EffectiveBusinessAccess::class)->blocksNewBookings($appointment->business),
             'cancellationReasons' => config('reference-data.appointment_cancellation_reasons.client', []),
             'review' => app(ClientReviewService::class)->privatePayload($appointment),
         ];

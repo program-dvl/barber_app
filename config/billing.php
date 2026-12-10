@@ -8,6 +8,11 @@ return [
     'trial_notice_days' => [7, 3, 1],
     'grace_days' => (int) env('BILLING_GRACE_DAYS', 7),
     'export_days_after_termination' => (int) env('BILLING_EXPORT_DAYS_AFTER_TERMINATION', 30),
+    'appsumo' => [
+        'redemption_enabled' => (bool) env('APPSUMO_REDEMPTION_ENABLED', false),
+        'monthly_client_emails' => (int) env('APPSUMO_MONTHLY_CLIENT_EMAILS', 1000),
+        'max_issued_codes' => (int) env('APPSUMO_MAX_ISSUED_CODES', 50),
+    ],
     'stripe' => [
         'key' => env('STRIPE_KEY'),
         'secret' => env('STRIPE_SECRET'),

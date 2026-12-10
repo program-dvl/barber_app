@@ -2,6 +2,8 @@
 
 namespace App\Domain\Billing\Services;
 
+use App\Domain\Billing\Enums\RestrictionLevel;
+use App\Domain\Billing\Enums\SubscriptionStatus;
 use App\Domain\Billing\Models\BillingCapacityChange;
 use App\Domain\Billing\Models\BillingRateCard;
 use App\Domain\Billing\Models\BusinessSubscription;
@@ -13,7 +15,7 @@ use Illuminate\Validation\ValidationException;
 
 class CapacityBillingManager
 {
-    public function __construct(private readonly CapacityPricingCatalog $catalog, private readonly CapacityStripeGateway $stripe, private readonly EntitlementEvaluator $entitlements, private readonly AuditWriter $audit) {}
+    public function __construct(private readonly CapacityPricingCatalog $catalog, private readonly CapacityStripeGateway $stripe, private readonly EntitlementEvaluator $entitlements, private readonly AuditWriter $audit, private readonly AppSumoRedemption $appsumo) {}
 
     public function review(Business $business, User $actor, string $market, string $interval, int $locations, int $staff, bool $useCurrentRates = false, ?string $couponCode = null): BillingCapacityChange
     {
@@ -30,7 +32,11 @@ class CapacityBillingManager
             $quote = $this->catalog->quote($market, $interval, $locations, $staff, $retained);
             abort_unless($quote['ready'], 503, 'Subscription checkout is temporarily unavailable. Please contact support.');
             $this->assertFits($business, $quote);
-            $hasProvider = filled($subscription->provider_subscription_id);
+            $retired = $this->canReplace($business, $subscription);
+            if ($retired) {
+                $this->assertNoOutstandingInvoices($subscription);
+            }
+            $hasProvider = filled($subscription->provider_subscription_id) && ! $retired;
             $kind = $hasProvider ? 'immediate' : 'checkout';
             if ($hasProvider) {
                 abort_unless($subscription->status->value === 'active' && $subscription->current_period_ends_at?->isFuture(), 409, 'Resolve the payment or cancellation shown in billing before changing your subscription.');
@@ -56,6 +62,9 @@ class CapacityBillingManager
             $quote['proration_date'] = $at;
             $quote['due_today_minor'] = $kind === 'checkout' ? ($quote['first_payment_minor'] ?? $quote['total_minor']) : 0;
             $quote['tax_minor'] = null;
+            if ($retired) {
+                $quote['replaces_ended_subscription'] = true;
+            }
             if ($hasProvider) {
                 $quote = [...$quote, ...$this->stripe->preview($subscription, $quote, $kind, $at)];
             }
@@ -89,7 +98,11 @@ class CapacityBillingManager
             $card = BillingRateCard::findOrFail($locked->quote['rate_card_id']);
             abort_unless(config('capacity-billing.enabled') && config('capacity-billing.markets.'.$card->market.'.approved'), 503, 'New billing changes are temporarily unavailable.');
             abort_unless($this->catalog->marketFor($business->fresh()) === $locked->quote['market'], 409, 'Subscription pricing changed. Review billing again.');
-            if (filled($subscription->provider_subscription_id)) {
+            if ($locked->quote['replaces_ended_subscription'] ?? false) {
+                abort_unless($locked->kind === 'checkout' && $this->canReplace($business, $subscription), 409, 'Review your current plan before starting checkout.');
+                $this->assertNoOutstandingInvoices($subscription);
+                $this->retirePriorBinding($business, $subscription, $actor);
+            } elseif (filled($subscription->provider_subscription_id)) {
                 abort_unless($subscription->status->value === 'active' && $subscription->current_period_ends_at?->isFuture(), 409, 'Resolve the payment shown in billing before changing your subscription.');
                 abort_if($subscription->invoices()->whereIn('status', ['open', 'uncollectible'])
                     ->whereRaw('COALESCE(amount_remaining_minor, amount_due_minor - amount_paid_minor) > 0')->exists(), 409, 'Pay outstanding invoices before changing the subscription.');
@@ -117,6 +130,51 @@ class CapacityBillingManager
         }
     }
 
+    public function canReplace(Business $business, BusinessSubscription $subscription): bool
+    {
+        return $subscription->status === SubscriptionStatus::Terminated && $subscription->provider === 'stripe'
+            && filled($subscription->provider_customer_id) && filled($subscription->provider_subscription_id)
+            && $subscription->provider_state_at !== null && $this->appsumo->issuedFor($business) !== null;
+    }
+
+    private function assertNoOutstandingInvoices(BusinessSubscription $subscription): void
+    {
+        abort_if($subscription->invoices()->whereIn('status', ['open', 'uncollectible'])
+            ->whereRaw('COALESCE(amount_remaining_minor, amount_due_minor - amount_paid_minor) > 0')->exists(), 409, 'Pay outstanding invoices before starting a new subscription.');
+    }
+
+    private function retirePriorBinding(Business $business, BusinessSubscription $subscription, User $actor): void
+    {
+        DB::table('retired_stripe_subscriptions')->insert([
+            'provider_subscription_id' => $subscription->provider_subscription_id,
+            'provider_customer_id' => $subscription->provider_customer_id,
+            'business_subscription_id' => $subscription->id,
+            'terms' => json_encode($subscription->only(['billing_plan_id', 'billing_plan_price_id', 'billing_rate_card_id', 'capacity_snapshot', 'current_period_started_at', 'current_period_ends_at', 'ended_at', 'provider_state_at']), JSON_THROW_ON_ERROR),
+            'retired_at' => now(),
+        ]);
+        $this->audit->write('subscription.ended_binding_retained', $business, $actor, $subscription,
+            'The owner confirmed a new checkout after their previous subscription ended.');
+        $subscription->update([
+            'provider_subscription_id' => null,
+            'billing_plan_price_id' => null,
+            'billing_rate_card_id' => null,
+            'billing_interval' => null,
+            'capacity_snapshot' => null,
+            'status' => SubscriptionStatus::Restricted,
+            'restriction_level' => RestrictionLevel::ReadOnly,
+            'current_period_started_at' => null,
+            'current_period_ends_at' => null,
+            'grace_ends_at' => null,
+            'cancel_at' => null,
+            'canceled_at' => null,
+            'ended_at' => null,
+            'scheduled_billing_plan_price_id' => null,
+            'scheduled_change_at' => null,
+            'scheduled_provider_state_at' => null,
+            'version' => $subscription->version + 1,
+        ]);
+    }
+
     private function assertIdle(BusinessSubscription $subscription): void
     {
         foreach (BillingCapacityChange::where('business_subscription_id', $subscription->id)->where('kind', 'checkout')->where('status', 'submitted')->get() as $change) {
@@ -124,6 +182,6 @@ class CapacityBillingManager
         }
         abort_if(BillingCapacityChange::where('business_subscription_id', $subscription->id)->whereIn('status', ['submitted', 'scheduled'])->exists()
             || $subscription->checkoutAttempts()->whereIn('status', ['pending', 'processing'])->where('expires_at', '>', now())->exists()
-            || $subscription->scheduled_billing_plan_price_id, 409, 'A billing request is already pending. Refresh its status before making another change.');
+            || ($subscription->status !== SubscriptionStatus::Terminated && $subscription->scheduled_billing_plan_price_id), 409, 'A billing request is already pending. Refresh its status before making another change.');
     }
 }

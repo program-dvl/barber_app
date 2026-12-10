@@ -9,7 +9,14 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class OwnerRegistrationIntent extends Model
 {
-    protected $fillable = ['user_id', 'business_id', 'business_name', 'selected_plan_code', 'selected_billing_interval', 'selected_locations', 'selected_staff', 'status', 'completed_at'];
+    protected $fillable = ['user_id', 'business_id', 'business_name', 'selected_plan_code', 'selected_billing_interval', 'selected_locations', 'selected_staff', 'status', 'completed_at', 'appsumo_code_digest'];
+
+    protected $hidden = ['appsumo_code_digest'];
+
+    public function isAppSumo(): bool
+    {
+        return $this->appsumo_code_digest !== null;
+    }
 
     protected function casts(): array
     {

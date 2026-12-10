@@ -10,7 +10,7 @@ import AppNotice from '@/Components/Product/AppNotice.vue';
 import { billingRecoveryFailure, markBillingDeparture } from '@/Support/billingRecovery';
 import { watchBillingPayment } from '@/Support/billingPaymentWatch';
 
-const props = defineProps({ initialSelection: Object, catalog: Object, country: String, current: Object, usage: Object, businessId: String, request: Object, checkoutReturn: Object, credits: Number, packs: Array, purchase: Object, ready: Boolean, timeZone: String, hasProvider: Boolean });
+const props = defineProps({ initialSelection: Object, catalog: Object, country: String, current: Object, usage: Object, businessId: String, request: Object, checkoutReturn: Object, credits: Number, packs: Array, purchase: Object, ready: Boolean, timeZone: String, hasProvider: Boolean, checkoutContext: String });
 function currentRequest(request, returned) {
     const confirmed = returned?.status === 'confirmed' && returned.request?.status === 'applied';
     return confirmed && (!request || request.change_id === returned.request.change_id) ? returned.request : request || returned?.request;
@@ -42,7 +42,7 @@ let clockTimer;
 const url = name => route(`business.billing.${name}`, { business: props.businessId });
 const money = (value, currency) => billingMoney(value, currency);
 const date = value => billingDate(value, props.timeZone);
-const reload = () => router.reload({ only: ['tenant', 'subscription', 'trial', 'attention', 'invoices', 'pendingChange', 'usage', 'entitlements', 'capacityRequest', 'checkoutReturn', 'smsCredits', 'smsPurchase', 'smsPacks', 'billingReadiness', 'capacityPricing'], preserveScroll: true });
+const reload = () => router.reload({ only: ['tenant', 'subscription', 'lifetime', 'trial', 'attention', 'invoices', 'pendingChange', 'usage', 'entitlements', 'capacityRequest', 'checkoutReturn', 'smsCredits', 'smsPurchase', 'smsPacks', 'billingReadiness', 'capacityPricing'], preserveScroll: true });
 const fail = exception => {
     messageTitle.value = ''; message.value = '';
     recoveryIssue.value = billingRecoveryFailure(exception);
@@ -224,7 +224,28 @@ onUnmounted(() => { paymentWatch.stop(); checkVersion++; abort.abort(); window.c
         </CapacityCalculator>
         <div v-if="packs?.length || purchase" class="capacity-texts"><h3>Text allowance & extra credits</h3><p>{{ usage?.['messaging.monthly_allowance'] || 0 }} included credits used this month · {{ credits || 0 }} prepaid credits available.</p><p>Included credits reset monthly, including on yearly subscriptions. Unused extra credits stay available in your account. More credits are only purchased when you choose to buy them.</p><AppButton v-for="pack in packs || []" :key="pack.key" variant="secondary" :disabled="Boolean(busy) || !ready" @click="selectedPack = pack; error = ''; packDialog?.open()">Add {{ pack.credits }} credits · {{ money(pack.amount_minor, pack.currency) }}</AppButton><p v-if="purchase?.status === 'pending'"><AppButton variant="quiet" :disabled="Boolean(busy) || !ready" @click="verifyPurchase">Check text payment</AppButton></p></div>
         <AppDialog id="capacity-review" ref="reviewDialog" title="Review your subscription" :confirm-label="busy ? 'Confirming…' : reviewed?.kind === 'checkout' ? 'Continue to secure checkout' : 'Confirm billing change'" :confirm-disabled="Boolean(busy) || waiting || !ready" :close-on-confirm="false" :can-close="() => !busy" @confirm="confirm">
-            <div v-if="reviewed" class="billing-change"><p>{{ reviewed.quote.locations }} {{ reviewed.quote.locations === 1 ? 'location' : 'locations' }} · {{ reviewed.quote.staff }} bookable staff</p><p><strong>{{ money(reviewed.quote.total_minor, reviewed.quote.currency) }} / {{ reviewed.quote.billing_interval === 'annual' ? 'year' : 'month' }}</strong> before tax.</p><div v-if="reviewed.quote.discount_minor" class="capacity-offer-summary"><dl><div v-for="offer in reviewed.quote.promotions" :key="offer.id"><dt>{{ offer.name }} <span v-if="offer.code">({{ offer.code }})</span> · {{ offer.percentage }}%</dt><dd>−{{ money(offer.saving_minor, reviewed.quote.currency) }}</dd></div><div><dt>First payment before tax</dt><dd><strong>{{ money(reviewed.quote.first_payment_minor, reviewed.quote.currency) }}</strong></dd></div></dl><p>Then {{ money(reviewed.quote.total_minor, reviewed.quote.currency) }} / {{ reviewed.quote.billing_interval === 'annual' ? 'year' : 'month' }} before tax. This offer applies once.</p></div><p v-if="reviewed.kind === 'checkout'">Secure checkout shows the final tax and total before you pay. Starting a paid subscription ends your free trial.</p><template v-else><p><strong>Due today: {{ money(reviewed.quote.due_today_minor, reviewed.quote.currency) }}</strong></p><p>{{ reviewed.kind === 'renewal' ? `Your updated subscription starts on ${date(reviewed.effective_at)}. Your current subscription continues until then.` : 'Today’s payment covers the added locations and staff until your next renewal. Your subscription updates when payment is complete; your renewal date stays the same.' }}</p></template><p>Includes {{ reviewed.quote.sms_monthly_allowance }} text credits each month and email notifications.</p><AppNotice v-if="error" tone="warning" :title="recoveryIssue?.title" :description="error" urgent /></div>
+            <div v-if="reviewed" class="billing-change">
+                <p>{{ reviewed.quote.locations }} {{ reviewed.quote.locations === 1 ? 'location' : 'locations' }} · {{ reviewed.quote.staff }} bookable staff</p>
+                <p><strong>{{ money(reviewed.quote.total_minor, reviewed.quote.currency) }} / {{ reviewed.quote.billing_interval === 'annual' ? 'year' : 'month' }}</strong> before tax.</p>
+                <div v-if="reviewed.quote.discount_minor" class="capacity-offer-summary">
+                    <dl>
+                        <div v-for="offer in reviewed.quote.promotions" :key="offer.id"><dt>{{ offer.name }} <span v-if="offer.code">({{ offer.code }})</span> · {{ offer.percentage }}%</dt><dd>−{{ money(offer.saving_minor, reviewed.quote.currency) }}</dd></div>
+                        <div><dt>First payment before tax</dt><dd><strong>{{ money(reviewed.quote.first_payment_minor, reviewed.quote.currency) }}</strong></dd></div>
+                    </dl>
+                    <p>Then {{ money(reviewed.quote.total_minor, reviewed.quote.currency) }} / {{ reviewed.quote.billing_interval === 'annual' ? 'year' : 'month' }} before tax. This offer applies once.</p>
+                </div>
+                <template v-if="reviewed.kind === 'checkout'">
+                    <p>Secure checkout shows the final tax and total before you pay.</p>
+                    <p v-if="checkoutContext === 'lifetime'">Your Solo Lifetime license stays on this workspace. If your paid subscription ends, you can take new bookings on Solo with one active location and one bookable professional.</p>
+                    <p v-else-if="checkoutContext === 'trial'">Starting a paid subscription ends your free trial.</p>
+                </template>
+                <template v-else>
+                    <p><strong>Due today: {{ money(reviewed.quote.due_today_minor, reviewed.quote.currency) }}</strong></p>
+                    <p>{{ reviewed.kind === 'renewal' ? `Your updated subscription starts on ${date(reviewed.effective_at)}. Your current subscription continues until then.` : 'Today’s payment covers the added locations and staff until your next renewal. Your subscription updates when payment is complete; your renewal date stays the same.' }}</p>
+                </template>
+                <p>Includes {{ reviewed.quote.sms_monthly_allowance }} text credits each month and email notifications.</p>
+                <AppNotice v-if="error" tone="warning" :title="recoveryIssue?.title" :description="error" urgent />
+            </div>
         </AppDialog>
         <AppDialog id="sms-pack-review" ref="packDialog" title="Add text credits" :confirm-label="busy ? 'Opening…' : 'Continue to secure payment'" :confirm-disabled="Boolean(busy) || waiting || !ready" :close-on-confirm="false" :can-close="() => !busy" @confirm="buy"><p v-if="selectedPack">One payment of {{ money(selectedPack.amount_minor, selectedPack.currency) }} before tax adds {{ selectedPack.credits }} text credits when payment is complete. The final price, including tax, is shown before you pay. Your subscription stays the same.</p><AppNotice v-if="error" tone="warning" :title="recoveryIssue?.title" :description="error" urgent /></AppDialog>
     </section>

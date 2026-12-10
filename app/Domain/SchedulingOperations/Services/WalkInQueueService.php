@@ -55,8 +55,11 @@ class WalkInQueueService
             throw new BookingRuleViolation('INVALID_WALK_IN', 'Name and mobile number are required for a walk-in.');
         }
 
-        return DB::transaction(function () use ($businessId, $locationId, $serviceId, $clientName, $clientMobile, $preferredStaffId, $arrivedAt, $notes, $source, $actorType, $actorId, $location, $service, $clientId, $clientEmail): WalkInEntry {
-            Location::query()->where('business_id', $businessId)->lockForUpdate()->findOrFail($locationId);
+        return DB::transaction(function () use ($businessId, $locationId, $serviceId, $clientName, $clientMobile, $preferredStaffId, $arrivedAt, $notes, $source, $actorType, $actorId, $service, $clientId, $clientEmail): WalkInEntry {
+            $location = Location::query()->where('business_id', $businessId)->lockForUpdate()->findOrFail($locationId);
+            if (! $location->is_active || $location->status !== 'active') {
+                throw new BookingRuleViolation('LOCATION_UNAVAILABLE', 'Choose an active location to add this walk-in.');
+            }
             $position = ((int) WalkInEntry::query()
                 ->where('business_id', $businessId)
                 ->where('location_id', $locationId)

@@ -21,6 +21,11 @@ class ClientNote extends Model
         return ['content' => 'encrypted', 'is_important' => 'boolean'];
     }
 
+    public function client(): BelongsTo
+    {
+        return $this->belongsTo(Client::class);
+    }
+
     public function author(): BelongsTo
     {
         return $this->belongsTo(StaffProfile::class, 'authored_by_staff_profile_id');

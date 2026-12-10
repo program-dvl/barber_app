@@ -1,5 +1,40 @@
 # Subscription & Billing
 
+## AppSumo Solo Lifetime code redemption — 2026-12-10
+
+[FR-01/02/13/19/20 and PRD §9](../product-requirements.md) govern this separate
+offer. The redemption route uses the existing verified email and onboarding
+flow. New buyers have a restricted Stripe billing record with no trial dates
+and an independent lifetime grant for operational access. Existing verified
+owners select a workspace they own. One unique code can claim one business.
+Code issuance and refunds require audited platform Billing authority, and only
+private CSV exports ever contain the original generated codes.
+
+Effective Solo access includes one active location, one bookable professional,
+zero SMS and the email allowance committed at issuance. Verified Stripe paid
+access has priority. An AppSumo refund closes only the lifetime grant, preserves
+existing records, and offers the configured export window. When paid access
+ends with a valid grant, Solo resumes automatically. New internal and public
+bookings pause above Solo limits until the owner reduces active resources. Do
+not archive or cancel existing appointments automatically. Directory listings
+and existing appointment management use separate access rules.
+
+The paid checkout review reflects the workspace's current access. For a valid
+Solo grant it explains that paid checkout retains the license and that future
+Solo bookings require one active location and one bookable professional. Only
+a current trial sees the trial-ending sentence.
+
+When multiple locations remain active, the verified owner chooses which to
+keep in Billing. The others become inactive only after a transactional check
+for appointments, active holds, waiting clients, and unfinished payments.
+Existing records remain intact. An identical retry returns the same result.
+
+A confirmed replacement purchase after terminal Stripe cancellation archives
+the previous provider binding before opening the new checkout. Old events may
+record financial evidence for the archived ID. They cannot affect current
+access. Ordinary pricing, trials and Stripe subscriptions use the existing
+commercial contract. See the [release and operator runbook](../deployment/appsumo-solo.md).
+
 ## Two-month standard account trial — 2026-11-29
 
 Owner-approved FR-01 change supersedes the three-month standard trial approved

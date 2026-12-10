@@ -2,6 +2,7 @@
 
 namespace App\Domain\PublicBooking\Services;
 
+use App\Domain\Billing\Services\EffectiveBusinessAccess;
 use App\Domain\BusinessConfiguration\Models\Service;
 use App\Domain\PlatformAccess\Models\Business;
 use App\Domain\PlatformAccess\Models\Location;
@@ -19,15 +20,29 @@ use App\Domain\SchedulingOperations\Models\OperationalNotificationEvent;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 
 class WaitlistService
 {
-    public function __construct(private readonly AvailabilityQuery $availability, private readonly BookingCommitCommand $bookings) {}
+    public function __construct(
+        private readonly AvailabilityQuery $availability,
+        private readonly BookingCommitCommand $bookings,
+        private readonly EffectiveBusinessAccess $access,
+    ) {}
 
     /** @param array<string, mixed> $data */
     public function create(Business $business, Location $location, Service $service, ?StaffProfile $staff, array $data): WaitlistRequest
     {
         abort_unless($location->business_id === $business->id && $service->business_id === $business->id && (! $staff || $staff->business_id === $business->id), 404);
+        if ($this->access->blocksNewBookings($business)) {
+            throw ValidationException::withMessages(['notification_method' => 'Online booking is unavailable. Please contact the business.']);
+        }
+        if ($this->access->solo($business) && $data['notification_method'] !== 'email') {
+            throw ValidationException::withMessages(['notification_method' => 'This business sends waitlist alerts by email. Choose email and enter your address.']);
+        }
+        if ($data['notification_method'] === 'email' && blank($data['client_email'] ?? null)) {
+            throw ValidationException::withMessages(['client_email' => 'Add your email address to receive a waitlist alert.']);
+        }
         $originAppointmentId = isset($data['origin_appointment_id']) ? (int) $data['origin_appointment_id'] : null;
         if ($originAppointmentId) {
             abort_unless(Appointment::query()->where('business_id', $business->id)->whereKey($originAppointmentId)->exists(), 404);
@@ -38,25 +53,35 @@ class WaitlistService
             $data['time_from'], $data['time_until'], $data['notification_method'],
         ], JSON_THROW_ON_ERROR));
 
-        return WaitlistRequest::query()->firstOrCreate(
-            ['business_id' => $business->id, 'active_dedupe_key' => $fingerprint],
-            [
-                'location_id' => $location->id, 'service_id' => $service->id,
-                'preferred_staff_profile_id' => $staff?->id, 'origin_appointment_id' => $originAppointmentId,
-                'client_name' => $data['client_name'],
-                'client_mobile' => $data['client_mobile'], 'client_email' => $data['client_email'] ?? null,
-                'acceptable_from' => $data['acceptable_from'], 'acceptable_until' => $data['acceptable_until'],
-                'time_from' => $data['time_from'], 'time_until' => $data['time_until'],
-                'notification_method' => $data['notification_method'], 'notes' => $data['notes'] ?? null,
-                'status' => 'active', 'expires_at' => CarbonImmutable::parse($data['acceptable_until'], $location->time_zone)->endOfDay()->utc(),
-            ],
-        );
+        return DB::transaction(function () use ($business, $location, $fingerprint, $service, $staff, $originAppointmentId, $data): WaitlistRequest {
+            $location = Location::query()->forBusiness($business)->whereKey($location->id)->sharedLock()->firstOrFail();
+            if (! $location->is_active || $location->status !== 'active') {
+                throw ValidationException::withMessages(['notification_method' => 'This location is no longer accepting waitlist requests. Please contact the business.']);
+            }
+
+            return WaitlistRequest::query()->firstOrCreate(
+                ['business_id' => $business->id, 'active_dedupe_key' => $fingerprint],
+                [
+                    'location_id' => $location->id, 'service_id' => $service->id,
+                    'preferred_staff_profile_id' => $staff?->id, 'origin_appointment_id' => $originAppointmentId,
+                    'client_name' => $data['client_name'],
+                    'client_mobile' => $data['client_mobile'], 'client_email' => $data['client_email'] ?? null,
+                    'acceptable_from' => $data['acceptable_from'], 'acceptable_until' => $data['acceptable_until'],
+                    'time_from' => $data['time_from'], 'time_until' => $data['time_until'],
+                    'notification_method' => $data['notification_method'], 'notes' => $data['notes'] ?? null,
+                    'status' => 'active', 'expires_at' => CarbonImmutable::parse($data['acceptable_until'], $location->time_zone)->endOfDay()->utc(),
+                ],
+            );
+        }, 5);
     }
 
     /** @return list<array{match:WaitlistMatch,token:string}> */
     public function offerForOpening(Appointment $cancelled, int $ttlMinutes = 15): array
     {
         $cancelled->loadMissing(['location', 'serviceLines.segments', 'business']);
+        if ($this->access->blocksNewBookings($cancelled->business)) {
+            return [];
+        }
         $this->expireOffers(CarbonImmutable::now(), $cancelled->business_id);
         $line = $cancelled->serviceLines->first();
         if (! $line) {
@@ -67,6 +92,7 @@ class WaitlistService
         $candidates = WaitlistRequest::query()
             ->where('business_id', $cancelled->business_id)->where('location_id', $cancelled->location_id)
             ->where('service_id', $line->service_id)->where('status', 'active')->where('expires_at', '>', now())
+            ->when($this->access->solo($cancelled->business), fn ($query) => $query->where('notification_method', 'email'))
             ->whereDate('acceptable_from', '<=', $local->toDateString())->whereDate('acceptable_until', '>=', $local->toDateString())
             ->where('time_from', '<=', $time)->where('time_until', '>=', $time)
             ->orderBy('created_at')->limit(max(1, (int) $cancelled->business->waitlist_offer_batch_size) * 5)->get();
@@ -86,6 +112,11 @@ class WaitlistService
         $batch = (string) Str::ulid();
 
         return DB::transaction(function () use ($eligible, $cancelled, $batch, $ttlMinutes): array {
+            $location = Location::query()->forBusiness($cancelled->business_id)->whereKey($cancelled->location_id)->sharedLock()->first();
+            if (! $location?->is_active || $location->status !== 'active') {
+                return [];
+            }
+
             $offers = [];
             foreach ($eligible as $request) {
                 $token = bin2hex(random_bytes(32));
@@ -134,6 +165,10 @@ class WaitlistService
         $resolved = WaitlistMatch::query()->where('business_id', $resolved->business_id)->findOrFail($resolved->id);
 
         return DB::transaction(function () use ($resolved): Appointment {
+            $business = Business::query()->findOrFail($resolved->business_id);
+            if ($this->access->blocksNewBookings($business)) {
+                throw new BookingRuleViolation('BOOKING_UNAVAILABLE', 'Online booking is unavailable. Please contact the business.');
+            }
             $batch = WaitlistMatch::query()->where('business_id', $resolved->business_id)->where('batch_id', $resolved->batch_id)->orderBy('id')->lockForUpdate()->get();
             $match = $batch->firstWhere('id', $resolved->id);
             if (! $match || $match->status !== 'offered' || $match->expires_at->isPast()) {

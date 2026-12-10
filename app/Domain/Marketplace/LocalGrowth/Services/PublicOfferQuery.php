@@ -2,6 +2,7 @@
 
 namespace App\Domain\Marketplace\LocalGrowth\Services;
 
+use App\Domain\Billing\Services\EffectiveBusinessAccess;
 use Illuminate\Database\Query\Builder;
 use Illuminate\Support\Facades\DB;
 
@@ -10,7 +11,7 @@ class PublicOfferQuery
 {
     public function query(): Builder
     {
-        return DB::table('marketplace_public_offers as o')
+        $query = DB::table('marketplace_public_offers as o')
             ->join('businesses as b', 'b.id', '=', 'o.business_id')
             ->join('locations as l', fn ($j) => $j->on('l.id', '=', 'o.location_id')->on('l.business_id', '=', 'o.business_id'))
             ->join('services as s', fn ($j) => $j->on('s.id', '=', 'o.service_id')->on('s.business_id', '=', 'o.business_id'))
@@ -35,6 +36,8 @@ class PublicOfferQuery
             ->whereNotExists(fn ($demo) => $demo->selectRaw('1')->from('onboarding_sessions as demo')->whereColumn('demo.business_id', 'o.business_id')->where('demo.generated_data->source', 'pitch_demo'))
             ->whereNotExists(fn ($p) => $p->selectRaw('1')->from('marketplace_seo_pages as withdrawn')->whereColumn('withdrawn.business_id', 'o.business_id')->where('withdrawn.kind', 'profile')->whereIn('withdrawn.status', ['paused', 'withdrawn']))
             ->select('o.*');
+
+        return app(EffectiveBusinessAccess::class)->filterPublicBookings($query, 'b.id');
     }
 
     public function term(Builder $q, string $kind, string $term): Builder

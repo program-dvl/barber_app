@@ -10,7 +10,11 @@ use Illuminate\Support\Facades\DB;
 
 class SmsCreditWallet
 {
-    public function __construct(private readonly EntitlementUsageManager $usage, private readonly EntitlementEvaluator $entitlements) {}
+    public function __construct(
+        private readonly EntitlementUsageManager $usage,
+        private readonly EntitlementEvaluator $entitlements,
+        private readonly EffectiveBusinessAccess $access,
+    ) {}
 
     public function balance(int $businessId): int
     {
@@ -63,7 +67,10 @@ class SmsCreditWallet
     public function reserve(CommunicationMessage $message, int $quantity): bool
     {
         return DB::transaction(function () use ($message, $quantity): bool {
-            $subscription = $message->business->subscription()->lockForUpdate()->firstOrFail();
+            $subscription = $message->business->subscription()->lockForUpdate()->first();
+            if (! $subscription || $this->access->lifetimeOnly($message->business, $subscription)) {
+                return false;
+            }
             $prior = DB::table('sms_usage_reservations')->where('communication_message_id', $message->id)->lockForUpdate()->first();
             if ($prior?->status === 'reserved') {
                 return true;

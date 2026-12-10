@@ -17,14 +17,20 @@ async function component(path, panel = false) {
             .replace("import axios from 'axios';", 'const axios={post:(...args)=>globalThis.billingPanelTest.post(...args),isCancel:()=>false};')
             .replace(/import AppNotice from '[^']+';/, 'const AppNotice = globalThis.billingPanelTest.Notice;')
             .replace(/import AppButton from '[^']+';/, "const AppButton={inheritAttrs:false,setup(props,{attrs,slots}){return ()=>testH('button',attrs,slots.default?.())}};")
-            .replace(/import CapacityCalculator from '[^']+';/g, 'const CapacityCalculator={render(){return testH("div",null,this.$slots["before-review"]?.())}};')
-            .replace(/import AppDialog from '[^']+';/g, 'const AppDialog={render(){return null}};')
+            .replace(/import CapacityCalculator from '[^']+';/g, `const CapacityCalculator={emits:['review'],setup(props,{slots,emit}){return () => {
+                const quote=globalThis.billingPanelTest.reviewQuote;
+                return testH('div',null,[slots['before-review']?.(), quote ? testH('button',{id:'fixture-review-subscription',onClick:()=>emit('review',quote)},'Review estimate') : null]);
+            }}};`)
+            .replace(/import AppDialog from '[^']+';/g, `const AppDialog={setup(props,{slots,expose}){
+                const open=testRef(false); expose({open:()=>open.value=true,close:()=>open.value=false});
+                return ()=>open.value ? testH('div',{role:'dialog'},slots.default?.()) : null;
+            }};`)
             .replace(/import CapacityBillingPanel from '[^']+';/, 'const CapacityBillingPanel=globalThis.billingPanelTest.Panel;')
             .replace(/import (AppLayout|PageHeader|AppSelect) from '[^']+';/g, 'const $1={render(){return testH("div",null,this.$slots.default?.())}};')
             .replace(/import '[^']+\.css';/g, '')
             .replace(/from '@\/Support\/([^']+)';/g, (_, name) => `from '${pathToFileURL(resolve(`resources/js/Support/${name}.js`)).href}';`);
     }
-    return (await import(`data:text/javascript;base64,${Buffer.from(`import { h as testH } from '${vue}';\n${code}`).toString('base64')}`)).default;
+    return (await import(`data:text/javascript;base64,${Buffer.from(`import { h as testH, ref as testRef } from '${vue}';\n${code}`).toString('base64')}`)).default;
 }
 const Notice = await component('resources/js/Components/Product/AppNotice.vue');
 globalThis.billingPanelTest = { Notice };
@@ -35,9 +41,9 @@ const quote = { locations: 5, staff: 10, total_minor: 17100, currency: 'USD', bi
 const request = { change_id: 'change', status: 'submitted', kind: 'checkout', quote };
 const processing = { ...request, checkout_status: 'processing', checkout_url: null };
 const flush = async () => { for (let i = 0; i < 16; i++) await nextTick(); };
-function mount(post, props = {}, Component = Panel) {
+function mount(post, props = {}, Component = Panel, reviewQuote = null) {
     const root = { children: [] }, calls = [], reloads = [];
-    globalThis.billingPanelTest = { Notice, Panel, page: { url: '/billing?section=plan', props: { tenant: { public_id: 'business' }, brand: { support_email: 'support@example.test' }, errors: {} } }, post: (...args) => { calls.push(args); return post(...args); }, reload: options => reloads.push(options) };
+    globalThis.billingPanelTest = { Notice, Panel, reviewQuote, page: { url: '/billing?section=plan', props: { tenant: { public_id: 'business' }, brand: { support_email: 'support@example.test' }, errors: {} } }, post: (...args) => { calls.push(args); return post(...args); }, reload: options => reloads.push(options) };
     globalThis.window = { setInterval: () => 1, clearInterval() {}, clearTimeout() {}, addEventListener() {}, removeEventListener() {}, location: { assign() { throw Error('Automatic checks must not navigate to checkout'); } } };
     globalThis.route = name => name;
     const renderer = createRenderer({
@@ -189,3 +195,34 @@ test('welcome code entry stays available without presenting it as a payment fail
         assert.doesNotMatch(fixture.text(), /Checkout is temporarily unavailable/);
     } finally { fixture.app.unmount(); }
 });
+
+for (const [status, lifetime, expected] of [
+    ['lifetime', { valid: true, in_use: true, monthly_email_limit: 1000, reference: 'test-license' }, 'retained'],
+    ['trialing', null, 'trial'],
+    ['restricted', { valid: false, in_use: false }, 'neutral'],
+]) {
+    test(`actual Billing checkout review shows ${expected} copy for ${status} access`, async () => {
+        const fixture = mount(async () => ({ data: { ...request, status: 'reviewed', quote: { ...quote, sms_monthly_allowance: 1000 } } }), {
+            subscription: { status, has_provider_subscription: false },
+            lifetime,
+            capacityRequest: null,
+            capacityPricing: { available: true, markets: [{}] },
+        }, Overview, { ...quote, market: 'US' });
+
+        try {
+            await fixture.buttons().find(node => node.props.id === 'fixture-review-subscription').props.onClick();
+            await flush();
+            assert.equal(fixture.calls.length, 1);
+            assert.equal(fixture.calls[0][0], 'business.billing.capacity.review');
+            const dialog = fixture.nodes().find(node => node.props?.role === 'dialog');
+            assert.ok(dialog);
+            function text(node) { return [node.text, ...(node.children || []).map(text)].filter(Boolean).join(' '); }
+            const review = text(dialog);
+            assert.match(review, /Secure checkout shows the final tax and total before you pay/);
+            if (expected === 'retained') assert.match(review, /Your Solo Lifetime license stays on this workspace.*one active location and one bookable professional/);
+            else assert.doesNotMatch(review, /Your Solo Lifetime license stays/);
+            if (expected === 'trial') assert.match(review, /Starting a paid subscription ends your free trial/);
+            else assert.doesNotMatch(review, /free trial/);
+        } finally { fixture.app.unmount(); }
+    });
+}

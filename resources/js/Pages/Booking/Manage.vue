@@ -18,7 +18,7 @@ import StatePanel from '@/Components/Product/StatePanel.vue';
 import SurfaceCard from '@/Components/Product/SurfaceCard.vue';
 import PublicBookingLayout from '@/Layouts/PublicBookingLayout.vue';
 
-const props = defineProps({ appointment: Object, actions: Object, purpose: String, actionToken: String, viewUrl: String, review: Object, activeWaitlists: { type: Array, default: () => [] }, cancellationReasons: { type: Array, default: () => [] } });
+const props = defineProps({ appointment: Object, actions: Object, purpose: String, actionToken: String, viewUrl: String, review: Object, waitlistSmsAvailable: { type: Boolean, default: true }, waitlistCanJoin: { type: Boolean, default: true }, activeWaitlists: { type: Array, default: () => [] }, cancellationReasons: { type: Array, default: () => [] } });
 const page = usePage();
 const localTime = computed(() => props.appointment ? new Intl.DateTimeFormat(undefined, { dateStyle: 'full', timeStyle: 'short', timeZone: props.appointment.time_zone }).format(new Date(props.appointment.starts_at)) : '');
 const money = computed(() => props.appointment ? new Intl.NumberFormat(undefined, { style: 'currency', currency: props.appointment.currency_code }).format(props.appointment.price_minor / 100) : '');
@@ -286,7 +286,11 @@ const leaveWaitlist = entry => useForm({ operation: 'leave', waitlist_request: e
                         <AppButton variant="secondary" @click="leaveWaitlist(entry)">Leave waitlist</AppButton>
                     </div>
                 </div>
-                <div class="grid gap-4 sm:grid-cols-2">
+                <AppNotice v-if="!waitlistCanJoin" title="Waitlist signups are unavailable" description="Please contact the business about another appointment time." />
+                <AppNotice v-else-if="!waitlistSmsAvailable && !appointment.client_email" title="Add your email to join the waitlist" description="This business sends waitlist alerts by email. Update your contact details from the appointment page, then return to join.">
+                    <template #actions><AppButton :href="viewUrl" variant="secondary" native>Go to appointment</AppButton></template>
+                </AppNotice>
+                <div v-else class="grid gap-4 sm:grid-cols-2">
                     <FormField id="field-manage-waitlistform-acceptable-from" label="From date" required :error="waitlistForm.errors.acceptable_from">
                         <input
                             v-model="waitlistForm.acceptable_from"
@@ -327,7 +331,7 @@ const leaveWaitlist = entry => useForm({ operation: 'leave', waitlist_request: e
                             :aria-describedby="waitlistForm.errors.time_until ? 'field-manage-waitlistform-time-until-error' : undefined"
                         />
                     </FormField>
-                    <FormField id="field-manage-waitlistform-notification-method" label="Notify me by" required :error="waitlistForm.errors.notification_method">
+                    <FormField v-if="waitlistSmsAvailable" id="field-manage-waitlistform-notification-method" label="Notify me by" required :error="waitlistForm.errors.notification_method">
                         <select
                             v-model="waitlistForm.notification_method"
                             class="cd-input"
@@ -339,8 +343,9 @@ const leaveWaitlist = entry => useForm({ operation: 'leave', waitlist_request: e
                             <option value="sms">Text message (SMS)</option>
                         </select>
                     </FormField>
+                    <p v-else class="text-sm text-[var(--text-muted)]">Waitlist alerts are sent to {{ appointment.client_email }}.</p>
                 </div>
-                <AppButton class="mt-4 w-full" :loading="waitlistForm.processing" @click="submit(waitlistForm)">Join waitlist</AppButton>
+                <AppButton v-if="waitlistCanJoin && (waitlistSmsAvailable || appointment.client_email)" class="mt-4 w-full" :loading="waitlistForm.processing" @click="submit(waitlistForm)">Join waitlist</AppButton>
             </SurfaceCard>
             <SurfaceCard v-else-if="purpose === 'payment_status'" class="mt-5" title="Deposit and payment status">
                 <StatePanel

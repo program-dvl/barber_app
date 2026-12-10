@@ -3,7 +3,10 @@
 use App\Domain\PlatformAccess\Models\Business;
 use App\Domain\PlatformAccess\Models\Location;
 use App\Http\Controllers\Access\StaffInvitationController;
+use App\Http\Controllers\Auth\AppSumoRedemptionController;
 use App\Http\Controllers\Auth\SocialiteController;
+use App\Http\Controllers\Billing\AppSumoKeepLocationController;
+use App\Http\Controllers\Billing\AppSumoRecordsExportController;
 use App\Http\Controllers\Billing\BusinessBillingController;
 use App\Http\Controllers\Billing\CapacityBillingController;
 use App\Http\Controllers\Billing\PlatformBillingSupportController;
@@ -165,6 +168,12 @@ Route::get('/security', [TrustController::class, 'security'])->name('marketing.s
 Route::get('/terms-of-service', [LegalDocumentController::class, 'terms'])->name('terms.show');
 Route::get('/privacy-policy', [LegalDocumentController::class, 'privacy'])->name('policy.show');
 Route::get('/refund-policy', [LegalDocumentController::class, 'refund'])->name('refund.show');
+Route::prefix('redeem/appsumo')->name('appsumo.')->group(function (): void {
+    Route::get('/', [AppSumoRedemptionController::class, 'show'])->name('redeem');
+    Route::get('/sign-in', [AppSumoRedemptionController::class, 'signIn'])->name('sign-in');
+    Route::post('/', [AppSumoRedemptionController::class, 'redeem'])->middleware('throttle:6,1,appsumo-redeem:')->name('redeem.store');
+    Route::post('/resend', [AppSumoRedemptionController::class, 'resend'])->middleware(['auth:web', 'throttle:4,1,appsumo-resend:'])->name('resend');
+});
 Route::get('/auth/callback/google', [SocialiteController::class, 'callback'])->middleware('throttle:10,1')->name('auth.google.callback');
 Route::middleware(['guest', 'throttle:10,1'])->group(function (): void {
     Route::get('/auth/google/redirect', [SocialiteController::class, 'redirect'])->name('auth.google.redirect');
@@ -458,6 +467,10 @@ Route::middleware([
 
             Route::prefix('billing')->name('business.billing.')->group(function (): void {
                 Route::get('/', [BusinessBillingController::class, 'show'])->middleware('workspace.feature:subscription-billing')->name('show');
+                Route::get('/appsumo/export', AppSumoRecordsExportController::class)
+                    ->middleware('throttle:3,1,appsumo-export:')->name('appsumo.export');
+                Route::post('/appsumo/keep-location', AppSumoKeepLocationController::class)
+                    ->middleware('throttle:6,1,appsumo-location:')->name('appsumo.keep-location');
                 Route::post('/capacity/review', [CapacityBillingController::class, 'review'])->middleware('throttle:billing-capacity-review')->name('capacity.review');
                 Route::post('/capacity/confirm', [CapacityBillingController::class, 'confirm'])->middleware('throttle:billing-capacity-confirm')->name('capacity.confirm');
                 Route::post('/capacity/restart', [CapacityBillingController::class, 'restart'])->middleware('throttle:billing-capacity-restart')->name('capacity.restart');

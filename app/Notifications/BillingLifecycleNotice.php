@@ -5,6 +5,7 @@ namespace App\Notifications;
 use App\Domain\AccountNotifications\Contracts\BusinessScopedNotification;
 use App\Domain\AccountNotifications\Contracts\NotificationStream;
 use App\Domain\Billing\Models\BusinessSubscription;
+use App\Domain\Billing\Services\AppSumoRedemption;
 use App\Notifications\Concerns\BuildsBrandedMail;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueueAfterCommit;
@@ -28,6 +29,12 @@ class BillingLifecycleNotice extends Notification implements BusinessScopedNotif
         return ['mail'];
     }
 
+    public function shouldSend(object $notifiable, string $channel): bool
+    {
+        return ! str_starts_with($this->noticeType, 'trial_')
+            || ! app(AppSumoRedemption::class)->issuedFor($this->subscription->business);
+    }
+
     public function toMail(object $notifiable): MailMessage
     {
         $product = config('brand.product_name');
@@ -46,6 +53,13 @@ class BillingLifecycleNotice extends Notification implements BusinessScopedNotif
             'renewal_retry_failed' => ['Subscription payment still needs attention', 'A renewal retry did not succeed. Update the saved payment method before the dated grace period ends.'],
             default => ['Subscription payment needs attention', 'Your subscription renewal did not succeed. We will retry automatically and keep billing and export access available.'],
         };
+        $lifetime = in_array($this->noticeType, ['cancellation_scheduled', 'subscription_canceled', 'subscription_terminated', 'subscription_restricted'], true)
+            && app(AppSumoRedemption::class)->activeFor($this->subscription->business);
+        if ($lifetime) {
+            $message = $this->noticeType === 'cancellation_scheduled'
+                ? 'Your paid subscription will end at the close of this billing period. Your Solo Lifetime plan will remain available.'
+                : 'Your paid subscription is no longer available. Solo Lifetime still covers one location and one bookable professional. Your existing appointments and records are kept.';
+        }
         $timeZone = $this->subscription->business->time_zone ?: config('app.timezone', 'UTC');
 
         $mail = (new MailMessage)
@@ -56,7 +70,7 @@ class BillingLifecycleNotice extends Notification implements BusinessScopedNotif
             ->when($this->noticeType === 'trial_extended', fn (MailMessage $message) => $message->line('New trial end: '.$this->date($this->subscription->trial_ends_at, $timeZone)))
             ->when(in_array($this->noticeType, ['renewal_failed', 'renewal_retry_failed'], true), fn (MailMessage $message) => $message->line('Grace period ends: '.$this->date($this->subscription->grace_ends_at, $timeZone)))
             ->when($this->noticeType === 'cancellation_scheduled', fn (MailMessage $message) => $message->line('Access continues through: '.$this->date($this->subscription->cancel_at, $timeZone)))
-            ->when($this->noticeType === 'subscription_terminated', fn (MailMessage $message) => $message->line('Export available through: '.$this->date($this->subscription->export_available_until, $timeZone)))
+            ->when($this->noticeType === 'subscription_terminated' && ! $lifetime, fn (MailMessage $message) => $message->line('Export available through: '.$this->date($this->subscription->export_available_until, $timeZone)))
             ->action('Manage billing', route('business.billing.show', $this->subscription->business));
 
         return $this->brandedMail($mail, 'billing', 'billing_'.$this->noticeType);

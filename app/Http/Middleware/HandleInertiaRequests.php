@@ -2,6 +2,7 @@
 
 namespace App\Http\Middleware;
 
+use App\Domain\Billing\Services\EffectiveBusinessAccess;
 use App\Domain\Billing\Services\EntitlementEvaluator;
 use App\Domain\Billing\Services\PublicPricingCatalog;
 use App\Domain\BusinessConfiguration\Services\BusinessSetupAccess;
@@ -141,6 +142,9 @@ class HandleInertiaRequests extends Middleware
                     : false;
                 $accessSubscription = $business->subscription()->with('plan:id,name,code')->first();
                 $subscription = $canManageBilling ? $accessSubscription : null;
+                $effective = app(EffectiveBusinessAccess::class);
+                $license = $effective->lifetimeOnly($business, $accessSubscription);
+                $solo = $license && ! $license->revoked_at;
                 $entitlements = app(EntitlementEvaluator::class);
                 $canManageSetup = app(BusinessSetupAccess::class)->allows($business, $membership);
 
@@ -158,18 +162,27 @@ class HandleInertiaRequests extends Middleware
                     'can_manage_setup' => $canManageSetup,
                     'setup' => $canManageSetup ? ($request->attributes->get('business_setup_summary') ?? app(BusinessSetupProgress::class)->for($business)) : null,
                     'features' => app(WorkspaceAccessService::class)->navigation($business, $membership),
-                    'access' => $accessSubscription ? [
+                    'access' => $license ? [
+                        'status' => $solo ? 'lifetime' : 'lifetime_refunded',
+                        'restriction_level' => $solo ? 'none' : 'read_only',
+                        'solo_limit_exceeded' => $solo && $effective->overSoloLimit($business),
+                    ] : ($accessSubscription ? [
                         'status' => $accessSubscription->status->value,
                         'restriction_level' => $accessSubscription->restriction_level->value,
                         'trial_ends_at' => $accessSubscription->trial_ends_at?->toIso8601String(),
                         'grace_ends_at' => $accessSubscription->grace_ends_at?->toIso8601String(),
-                    ] : null,
+                    ] : null),
                     'entitlements' => [
                         'inventory.enabled' => (bool) $entitlements->value($business, 'inventory.enabled'),
                         'reporting.advanced' => (bool) $entitlements->value($business, 'reporting.advanced'),
                         'branding.custom' => (bool) $entitlements->value($business, 'branding.custom'),
                     ],
-                    'subscription' => $subscription ? [
+                    'subscription' => $license && $canManageBilling ? [
+                        'plan_name' => 'Solo Lifetime',
+                        'plan_code' => 'appsumo_solo',
+                        'status' => $solo ? 'lifetime' : 'lifetime_refunded',
+                        'restriction_level' => $solo ? 'none' : 'read_only',
+                    ] : ($subscription ? [
                         'plan_name' => $subscription->plan->name,
                         'plan_code' => $subscription->plan->code,
                         'status' => $subscription->status->value,
@@ -178,7 +191,7 @@ class HandleInertiaRequests extends Middleware
                         'restriction_level' => $subscription->restriction_level->value,
                         'renews_at' => $subscription->current_period_ends_at?->toIso8601String(),
                         'cancel_at' => $subscription->cancel_at?->toIso8601String(),
-                    ] : null,
+                    ] : null),
                 ];
             },
             'platform' => fn () => $request->user('web')?->hasAnyActivePlatformRole() ? [

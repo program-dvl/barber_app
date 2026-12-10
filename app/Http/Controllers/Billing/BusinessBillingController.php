@@ -10,18 +10,23 @@ use App\Domain\Billing\Models\BillingPlanPrice;
 use App\Domain\Billing\Models\BillingRateCard;
 use App\Domain\Billing\Models\OwnerRegistrationIntent;
 use App\Domain\Billing\Models\SmsCreditPurchase;
+use App\Domain\Billing\Services\AppSumoRedemption;
 use App\Domain\Billing\Services\BillingWorkspaceQuery;
+use App\Domain\Billing\Services\CapacityBillingManager;
 use App\Domain\Billing\Services\CapacityCheckoutRecovery;
 use App\Domain\Billing\Services\CapacityPricingCatalog;
+use App\Domain\Billing\Services\EffectiveBusinessAccess;
 use App\Domain\Billing\Services\EntitlementEvaluator;
 use App\Domain\Billing\Services\PlanCatalog;
 use App\Domain\Billing\Services\SmsCreditWallet;
+use App\Domain\Billing\Services\SoloLocationSelection;
 use App\Domain\Billing\Services\StripeBillingReadiness;
 use App\Domain\Billing\Services\StripeCheckoutReconciler;
 use App\Domain\Billing\Services\StripeSubscriptionReconciler;
 use App\Domain\Billing\Services\SubscriptionLifecycleManager;
 use App\Domain\PlatformAccess\Enums\PermissionName;
 use App\Domain\PlatformAccess\Models\Business;
+use App\Domain\PlatformAccess\Services\MembershipAccessManager;
 use App\Http\Controllers\Controller;
 use App\Support\Audit\AuditWriter;
 use Illuminate\Http\JsonResponse;
@@ -40,6 +45,22 @@ class BusinessBillingController extends Controller
     {
         $this->authorizeBilling($request, $business);
         $subscription = $business->subscription()->with(['plan', 'price'])->firstOrFail();
+        $access = app(EffectiveBusinessAccess::class);
+        $lifetime = app(AppSumoRedemption::class)->issuedFor($business);
+        $lifetimeOnly = $lifetime && ! $access->paid($subscription);
+        $exportAvailable = $access->exportAvailable($business, $subscription);
+        $canDownloadSolo = $lifetime && $exportAvailable && app(AppSumoRecordsExportController::class)
+            ->canDownload($request, $business, app(MembershipAccessManager::class));
+        $soloLocations = $lifetimeOnly && ! $lifetime->revoked_at
+            ? app(SoloLocationSelection::class)->choices($business, $request->user()) : [];
+        $canReplace = $lifetimeOnly && app(CapacityBillingManager::class)->canReplace($business, $subscription);
+        $billingSubscription = $workspace->subscription($subscription);
+        if ($lifetimeOnly) {
+            $billingSubscription['status'] = $lifetime->revoked_at ? 'restricted' : 'lifetime';
+            $billingSubscription['capacity'] = null;
+            $billingSubscription['price'] = null;
+            $billingSubscription['has_provider_subscription'] = $billingSubscription['has_provider_subscription'] && ! $canReplace;
+        }
         $completedCheckout = null;
         foreach (BillingCapacityChange::where('business_subscription_id', $subscription->id)->where('kind', 'checkout')->where('status', 'submitted')->get() as $change) {
             if (app(CapacityCheckoutRecovery::class)->settleConfirmed($change)) {
@@ -59,19 +80,30 @@ class BusinessBillingController extends Controller
             'capacityPricing' => app(CapacityPricingCatalog::class)->forWorkspace(),
             'billingCountry' => app(CapacityPricingCatalog::class)->marketFor($business),
             'capacityRequest' => ($capacityRequest = BillingCapacityChange::where('business_id', $business->id)->whereIn('status', ['submitted', 'scheduled'])->latest('id')->first()) ? app(CapacityBillingController::class)->present($capacityRequest) : null,
-            'smsCredits' => app(SmsCreditWallet::class)->balance($business->id),
-            'smsPacks' => config('capacity-billing.sms_purchases_enabled') && $subscription->billing_rate_card_id ? collect(BillingRateCard::find($subscription->billing_rate_card_id)?->terms['sms_packs'] ?? [])->map(fn ($pack, $key) => ['key' => (string) $key, 'credits' => $pack['credits'], 'amount_minor' => $pack['amount_minor'], 'currency' => $subscription->capacity_snapshot['currency']])->values() : [],
+            'smsCredits' => $lifetimeOnly ? 0 : app(SmsCreditWallet::class)->balance($business->id),
+            'smsPacks' => ! $lifetimeOnly && config('capacity-billing.sms_purchases_enabled') && $subscription->billing_rate_card_id ? collect(BillingRateCard::find($subscription->billing_rate_card_id)?->terms['sms_packs'] ?? [])->map(fn ($pack, $key) => ['key' => (string) $key, 'credits' => $pack['credits'], 'amount_minor' => $pack['amount_minor'], 'currency' => $subscription->capacity_snapshot['currency']])->values() : [],
             'smsPurchase' => is_string($request->query('sms_purchase')) ? SmsCreditPurchase::where('business_id', $business->id)->where('public_id', $request->query('sms_purchase'))->first()?->only(['public_id', 'status']) : null,
             'businessLabel' => $business->name,
-            'subscription' => $workspace->subscription($subscription),
+            'subscription' => $billingSubscription,
+            'lifetime' => $lifetime ? [
+                'in_use' => $lifetimeOnly && ! $lifetime->revoked_at,
+                'valid' => ! $lifetime->revoked_at,
+                'reference' => $lifetime->public_id,
+                'monthly_email_limit' => $lifetime->monthly_email_limit,
+                'export_url' => $canDownloadSolo ? route('business.billing.appsumo.export', $business) : null,
+                'export_until' => $lifetimeOnly ? $lifetime->revoked_at?->addDays(config('billing.export_days_after_termination')) : null,
+                'locations_to_review' => $soloLocations,
+            ] : null,
             'billingTimeZone' => $business->time_zone ?: 'UTC',
             'billingLocale' => $business->locale ?: 'en-US',
             'attention' => $workspace->attention($subscription),
             'usage' => collect(['locations.max', 'staff.max', 'messaging.monthly_allowance'])->mapWithKeys(fn ($key) => [$key => $entitlements->usage($business, $key)]),
             'trial' => ['started_at' => $subscription->trial_started_at, 'ends_at' => $subscription->trial_ends_at],
-            'entitlements' => $workspace->entitlements($business, $subscription),
+            'entitlements' => $lifetimeOnly
+                ? collect(BillingWorkspaceQuery::FEATURES)->mapWithKeys(fn ($key) => [$key => $entitlements->value($business, $key)])->all()
+                : $workspace->entitlements($business, $subscription),
             'invoices' => $subscription->invoices()->orderByDesc('issued_at')->orderByDesc('id')->paginate(10)->withQueryString()->through(fn ($invoice) => $workspace->invoice($invoice)),
-            'exportAvailable' => $subscription->exportIsAvailable(),
+            'exportAvailable' => $exportAvailable,
             'portalReturned' => $request->query('billing') === 'returned',
             'pendingChange' => $scheduledPrice ? ['plan_name' => $scheduledPrice->plan->name.' · '.($scheduledPrice->billing_interval->value === 'annual' ? 'yearly' : 'monthly'), 'effective_at' => $subscription->scheduled_change_at] : ($pendingChange ? [
                 'kind' => $pendingChange->kind,

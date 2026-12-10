@@ -35,6 +35,6 @@ const icon = computed(() => ({ info: InformationCircleIcon, success: CheckCircle
 .cd-notice-title + .cd-notice-body { margin-top:4px; }
 .cd-notice-body :deep(p + p) { margin-top:6px; }
 .cd-notice-actions { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-top:14px; }
-.cd-notice-actions :deep(a),.cd-notice-actions :deep(button) { max-width:100%; }
+.cd-notice-actions :deep(a),.cd-notice-actions :deep(button) { min-height:44px; max-width:100%; }
 @media(max-width:480px) { .cd-notice { grid-template-columns:24px minmax(0,1fr); gap:10px; padding:16px; } .cd-notice-icon { width:24px; height:28px; background:transparent; } .cd-notice-actions { gap:10px; } }
 </style>

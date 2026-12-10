@@ -53,6 +53,8 @@ class ApplyHttpSecurity
     private function isTokenProtectedPath(Request $request): bool
     {
         return $request->is(
+            'redeem/appsumo',
+            'redeem/appsumo/*',
             'appointments/secure/*',
             'marketplace/sign-in/*',
             'waitlist-offers/*',

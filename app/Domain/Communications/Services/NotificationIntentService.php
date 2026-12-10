@@ -2,6 +2,7 @@
 
 namespace App\Domain\Communications\Services;
 
+use App\Domain\Billing\Services\EffectiveBusinessAccess;
 use App\Domain\ClientRecords\Models\Client;
 use App\Domain\Communications\Data\CommunicationIntentData;
 use App\Domain\Communications\Jobs\DeliverCommunicationMessage;
@@ -24,6 +25,7 @@ class NotificationIntentService
         private readonly CommunicationConsentService $consent,
         private readonly CommunicationActionLinkService $links,
         private readonly CommunicationSenderService $senders,
+        private readonly EffectiveBusinessAccess $access,
     ) {}
 
     public function create(CommunicationIntentData $data, bool $dispatch = true): CommunicationIntent
@@ -52,7 +54,12 @@ class NotificationIntentService
 
             $target = $this->target($data);
             $primaryMobileMessageId = null;
+            $license = $this->access->lifetimeOnly($business);
+            $blocked = $license?->revoked_at !== null;
             foreach ($this->orderedRecipients($data->recipients, $settings) as $channel => $destination) {
+                if ($blocked || ($license && $channel !== 'email')) {
+                    continue;
+                }
                 if ($data->intentType === 'visit_review' && $channel !== 'email') {
                     continue;
                 }

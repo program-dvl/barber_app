@@ -2,12 +2,14 @@
 
 namespace App\Http\Controllers\Shop;
 
+use App\Domain\Billing\Services\EffectiveBusinessAccess;
 use App\Domain\Billing\Services\EntitlementEvaluator;
 use App\Domain\Communications\Models\CommunicationConversation;
 use App\Domain\Communications\Models\CommunicationMessage;
 use App\Domain\Communications\Models\CommunicationSetting;
 use App\Domain\Communications\Models\CommunicationTemplate;
 use App\Domain\Communications\Providers\SesEmailProvider;
+use App\Domain\Communications\Services\ClientEmailAllowance;
 use App\Domain\Communications\Services\ClientNotificationEmail;
 use App\Domain\Communications\Services\CommunicationDeliveryService;
 use App\Domain\Communications\Services\CommunicationSenderService;
@@ -37,7 +39,9 @@ class CommunicationSettingsController extends Controller
     {
         $this->authorizeView($context);
         $request->validate(['client' => ['nullable', 'string', 'max:26'], 'appointment' => ['nullable', 'string', 'max:26']]);
-        $senders->ensurePlatformProfile($business, 'sms');
+        if (! app(EffectiveBusinessAccess::class)->solo($business)) {
+            $senders->ensurePlatformProfile($business, 'sms');
+        }
 
         return Inertia::render('Communications/Index', $this->pageData($business, $templates, $senders, $entitlements));
     }
@@ -46,7 +50,9 @@ class CommunicationSettingsController extends Controller
     {
         $this->authorizeView($context);
         $request->validate(['client' => ['nullable', 'string', 'max:26'], 'appointment' => ['nullable', 'string', 'max:26']]);
-        $senders->ensurePlatformProfile($business, 'sms');
+        if (! app(EffectiveBusinessAccess::class)->solo($business)) {
+            $senders->ensurePlatformProfile($business, 'sms');
+        }
 
         return response()->json($this->pageData($business, $templates, $senders, $entitlements));
     }
@@ -84,6 +90,10 @@ class CommunicationSettingsController extends Controller
                 throw ValidationException::withMessages(['settings_revision' => 'Preferences changed in another session. Refresh and review the latest settings before saving.']);
             }
             unset($data['settings_revision']);
+            if (app(EffectiveBusinessAccess::class)->solo($business)) {
+                // Preserve the paid preference for a future upgrade, but never allow a Solo request to change it.
+                $data['sms_enabled'] = $settings->sms_enabled;
+            }
             $before = $settings->only(array_keys($data));
             if (array_key_exists('automatic_review_email', $data) && $data['automatic_review_email'] && ! $settings->automatic_review_email) {
                 $data['review_email_enabled_at'] = now();
@@ -217,11 +227,13 @@ class CommunicationSettingsController extends Controller
     private function pageData(Business $business, CommunicationTemplateService $templates, CommunicationSenderService $senders, EntitlementEvaluator $entitlements): array
     {
         $membership = app(TenantContext::class)->membership();
+        $solo = app(EffectiveBusinessAccess::class)->solo($business);
         $manage = $membership->hasPermissionTo(PermissionName::SettingsManage->value, 'web');
         $settings = $templates->settings($business);
         $allowance = $entitlements->value($business, 'messaging.monthly_allowance');
         $visibleSettings = $settings->only(['automatic_receipt_email', 'automatic_review_email', 'email_provider', 'mobile_provider', 'sender_mode', 'email_enabled', 'sms_enabled', 'default_locale', 'quiet_hours_start', 'quiet_hours_end']);
         $visibleSettings = [...$visibleSettings,
+            'sms_enabled' => ! $solo && $visibleSettings['sms_enabled'],
             'email_provider' => 'ses',
             'sender_mode' => 'platform',
             'settings_revision' => $this->settingsRevision($settings),
@@ -241,11 +253,13 @@ class CommunicationSettingsController extends Controller
                 'manage' => $manage,
                 'contact' => $membership->hasPermissionTo(PermissionName::ClientContactView->value, 'web'),
                 'branded_sender' => false,
+                'text_included' => ! $solo,
             ],
             'usage' => [
-                'used' => $entitlements->usage($business, 'messaging.monthly_allowance'),
-                'included' => is_numeric($allowance) ? (int) $allowance : 0,
+                'used' => $solo ? 0 : $entitlements->usage($business, 'messaging.monthly_allowance'),
+                'included' => ! $solo && is_numeric($allowance) ? (int) $allowance : 0,
             ],
+            'emailUsage' => $solo ? app(ClientEmailAllowance::class)->summary($solo) : null,
             'automations' => collect(NotificationWorkspaceCatalog::automations())->reject(fn ($row) => $row['prepared'] ?? false)->map(fn ($row, $type) => ['type' => $type, ...$row])->values(),
             'overview' => app(NotificationWorkspaceQuery::class)->overview($business, $membership),
             'historyFilters' => ['client' => request()->query('client') ?: '', 'appointment' => request()->query('appointment') ?: ''],

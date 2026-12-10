@@ -1,5 +1,49 @@
 # Project status
 
+## 2026-12-10 · AppSumo Solo redemption and launch preparation verified locally
+
+Added a disabled-by-default code redemption flow, verified-owner claims,
+private code issuance, AppSumo refund reconciliation, owner records export,
+and Solo access independent of a Stripe subscription. Solo limits one active
+location and one bookable professional, meters transactional client emails,
+and blocks SMS. Paid access and invoice history are retained independently.
+After paid access ends, the location picker lets owners resolve Solo limits
+without deleting data or pausing locations with unfinished client work.
+
+Verified locally in Chrome at 1440px and 360px with isolated synthetic records:
+code error and recovery, verification and activation, normal trial signup,
+Solo billing, location selection, refund and records download, and a public
+booking at the email limit. Focused regressions passed 512 tests with one
+conditional skip, and 85 adjacent workflow checks passed. Client/SSR builds
+and 28 frontsite route budgets passed. The broader suite's three demo seeder
+failures also reproduce on the unchanged base revision. SES fixture failures
+were resolved by using a writable local OpenSSL configuration.
+
+An isolated local MySQL 8.0.42 run reproduced an oversized email usage index
+and a race creating the first global permission records. After the fixes,
+fresh migrations passed and an interrupted migration recovered in place with
+an existing usage row. Parallel redemption, refund and redemption crossing,
+duplicate refunds, email allowance and issuance cap checks passed. The run
+also reproduced a second connection refilling the role cache before signup
+committed. The new owner could open Billing after adding post-commit cache
+invalidation. The test used an isolated cache and removed its disposable schema.
+[Repeat the local rehearsal](../scripts/verify-appsumo-mysql.php).
+
+Chrome also ran the buyer journey against a loopback staging server with an
+isolated MySQL schema, real Amazon SES inbox delivery and Stripe Sandbox.
+Verified activation, email-only booking, checkout abandonment and resumption,
+paid activation on return, a test-card decline, fallback to Solo on Stripe
+cancellation and a simulated AppSumo refund. The two emails reached the test
+inbox. The signed verification route was exercised with a separately generated
+staging link. The live redemption URL returned HTTP 404 during the rehearsal.
+
+No deployment, real payment, marketplace submission or live code issuance.
+The owner confirmed the release path runs from local testing directly to
+production with redemption off. Production smoke checks, Canadian pilot
+evidence and agreed AppSumo terms remain launch gates.
+[QA evidence](audits/2026-12-10-appsumo-solo/README.md) ·
+[Draft listing and rollout](deployment/appsumo-solo.md).
+
 ## 2026-12-10 · Live release and demo email delivery verified; signup awaiting owner step
 
 Owner reported deployment. Guest browser confirmed the focused homepage,

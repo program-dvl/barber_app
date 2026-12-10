@@ -2,9 +2,11 @@
 
 namespace App\Domain\PublicBooking\Services;
 
+use App\Domain\Billing\Services\EffectiveBusinessAccess;
 use App\Domain\BusinessConfiguration\Models\Service;
 use App\Domain\BusinessConfiguration\Services\StaffPhotoService;
 use App\Domain\ClientRecords\Services\ClientIdentityService;
+use App\Domain\Marketplace\LocalGrowth\Services\BookingAttribution;
 use App\Domain\Marketplace\Models\Customer;
 use App\Domain\Marketplace\Services\BookingOwnership;
 use App\Domain\MoneyCommerce\Services\DepositPolicyService;
@@ -36,6 +38,7 @@ class PublicBookingService
         private readonly BookingCommitCommand $bookings,
         private readonly SecureAppointmentLinkService $links,
         private readonly DepositPolicyService $deposits,
+        private readonly EffectiveBusinessAccess $access,
     ) {}
 
     /** @return array{flow:PublicBookingFlow,secret:string} */
@@ -72,6 +75,7 @@ class PublicBookingService
     /** @param list<string> $servicePublicIds */
     public function search(Business $business, string $locationPublicId, array $servicePublicIds, ?string $staffPublicId, string $fromDate, string $untilDate, string $clientEligibility): array
     {
+        $this->assertBookable($business);
         [$location, $services, $staff, $lines] = $this->resolveSelection($business, $locationPublicId, $servicePublicIds, $staffPublicId);
         if ($clientEligibility === 'auto') {
             $clientEligibility = $this->provisionalEligibility($business, $services);
@@ -106,6 +110,7 @@ class PublicBookingService
 
         return DB::transaction(function () use ($business, $flow, $selection, $idempotencyKey): PublicBookingFlow {
             $business = Business::query()->lockForUpdate()->findOrFail($business->id);
+            $this->assertBookable($business);
             $flow = PublicBookingFlow::query()->where('business_id', $business->id)->lockForUpdate()->findOrFail($flow->id);
             if ($flow->status === 'confirmed') {
                 throw new BookingRuleViolation('FLOW_CONFIRMED', 'This appointment is already confirmed. Open your appointment link.');
@@ -217,6 +222,7 @@ class PublicBookingService
             }
             $hold->forceFill(['client_eligibility' => $eligibility])->save();
             $policy = $flow->state['policy'];
+            $policy['sms_available'] = $this->access->solo($business) === null;
             $deposit = $this->deposits->resolve($business, $hold->lines->pluck('configuration_snapshot')->all(), $eligibility, $client?->id);
             $policy['deposit'] = $this->publicDeposit($deposit);
             $policy['deposit_status'] = $deposit['amount_minor'] > 0 ? 'payment_required' : 'not_required';
@@ -280,6 +286,10 @@ class PublicBookingService
                 if ($shownLocation && $shownAddress !== $currentAddress) {
                     throw new BookingRuleViolation('POLICY_CHANGED', 'This branch updated its location details. Choose your time again to review the current address.');
                 }
+                if ($this->access->solo($business)) {
+                    $details['communication_preferences'] = array_values(array_diff($details['communication_preferences'] ?? [], ['sms']));
+                    $flow->state = [...$flow->state, 'policy' => [...$flow->state['policy'], 'sms_available' => false]];
+                }
                 $appointment = $this->bookings->confirmHold($business->id, $hold->public_id, $idempotencyKey, null, [
                     ...$details,
                     'internal_notes' => $details['special_request'] ?? null,
@@ -288,7 +298,7 @@ class PublicBookingService
                 $flow->forceFill(['appointment_id' => $appointment->id, 'status' => 'confirmed', 'last_step' => 5, 'confirmed_at' => now()])->save();
                 $this->track($business, $flow, 'booking_completed', $flow->secret_hash, ['source' => 'online'], $appointment);
             }
-            app(\App\Domain\Marketplace\LocalGrowth\Services\BookingAttribution::class)->confirmed($flow, $appointment);
+            app(BookingAttribution::class)->confirmed($flow, $appointment);
             if ($flow->marketplace_customer_id) {
                 app(BookingOwnership::class)->attach(Customer::query()->findOrFail($flow->marketplace_customer_id), $appointment);
             }
@@ -416,6 +426,7 @@ class PublicBookingService
             'terms_url' => $business->terms_url,
             'privacy_url' => $business->privacy_url,
             'marketing_wording' => 'Optional: send me marketing updates. Booking messages do not depend on this choice.',
+            'sms_available' => $this->access->solo($business) === null,
             'sms_wording' => 'Send essential appointment texts, including confirmations, important changes, cancellations, and one reminder. Message and data rates may apply. Reply STOP to opt out.',
             'location_time_zone' => $location?->time_zone,
             'location_details' => $location ? LocationData::present(LocationData::snapshot($location)) : null,
@@ -434,6 +445,7 @@ class PublicBookingService
     private function assertBookable(Business $business): void
     {
         abort_unless($business->configuration_published_at && $business->online_booking_enabled && $business->isActive(), 404);
+        abort_if($this->access->blocksNewBookings($business), 409, 'Online booking is unavailable. Please contact the business to arrange your visit.');
     }
 
     private function assertClientRule(Business $business, $services, string $eligibility): void

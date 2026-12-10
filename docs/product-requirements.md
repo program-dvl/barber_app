@@ -213,6 +213,24 @@ Purpose: Allow a shop to become a paying tenant, understand its plan and manage 
 - Evaluate entitlements server-side for UI actions, APIs, background jobs and imports; do not rely on hidden navigation alone.
 - Record plan and entitlement changes with effective dates and the actor who made the change.
 
+#### AppSumo code redemption (approved for implementation, 2026-12-10)
+
+- A separate, disabled-by-default redemption journey accepts one unique AppSumo
+  code for one verified owner workspace. It does not collect payment or a phone
+  number or start a trial. Repeated requests may not duplicate the business or
+  redeem the same code again. Support uses a safe reference in place of the code.
+- Solo Lifetime includes one active location, one bookable professional, and the
+  monthly client email limit agreed when the code was issued. Keep account and
+  security emails separate. Solo includes no texts or text top-ups. When client
+  emails reach their allowance, the booking and its management link remain usable.
+- Confirmed paid access takes precedence. At the end of paid access, a valid
+  lifetime license restores the Solo limits. Preserve records and existing
+  appointments while pausing new bookings above those limits. A verified AppSumo
+  refund revokes the corresponding grant only, with read and export recovery.
+- The recurring catalog continues to follow §9. Use the signed marketplace
+  offer to set final commercial terms and release only after independent
+  verification of the offered customer journeys.
+
 ACCEPTANCE OUTCOME A verified owner can start a trial, choose monthly or annual billing, pay, receive an invoice, change or cancel the plan, survive a failed renewal flow and export data-without support intervention.
 
 ### FR-02 Guided Onboarding and Business Setup

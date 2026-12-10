@@ -61,6 +61,8 @@ const setupProgress = computed(() => page.props.tenant?.setup ?? null);
 const accessNotice = computed(() => {
     const access = tenantAccess.value;
     if (!access) return null;
+    if (access.status === 'lifetime_refunded') return 'Your records are still available. Contact support if the refund looks wrong or choose a subscription to make changes again.';
+    if (access.solo_limit_exceeded) return 'New bookings are paused until you have one active location and one bookable professional. Existing appointments stay on your calendar.';
     const trialExpired = access.status === 'trialing' && access.trial_ends_at && new Date(access.trial_ends_at).getTime() <= Date.now();
     if (trialExpired) return 'Your free trial has ended. Existing information remains readable, but protected changes require an active plan.';
     if (access.status === 'restricted') return 'This workspace is read-only until subscription billing is resolved.';
@@ -68,6 +70,8 @@ const accessNotice = computed(() => {
     return null;
 });
 const subscriptionStatusLabel = computed(() => ({
+    lifetime: 'Lifetime access',
+    lifetime_refunded: 'Purchase refunded',
     trialing: 'Free trial',
     active: 'Active',
     past_due: 'Payment due',
@@ -77,7 +81,7 @@ const subscriptionStatusLabel = computed(() => ({
     canceled: 'Canceled',
     terminated: 'Subscription ended',
 }[tenantSubscription.value?.status] || tenantSubscription.value?.status?.replaceAll('_', ' ')));
-const subscriptionStatusTone = computed(() => ['past_due', 'grace', 'restricted'].includes(tenantSubscription.value?.status)
+const subscriptionStatusTone = computed(() => ['past_due', 'grace', 'restricted', 'lifetime_refunded'].includes(tenantSubscription.value?.status)
     ? 'bg-[var(--status-warning-soft)] text-[var(--status-warning)]'
     : ['canceled', 'terminated'].includes(tenantSubscription.value?.status)
         ? 'bg-[var(--status-danger-soft)] text-[var(--status-danger)]'
@@ -290,8 +294,15 @@ const logout = () => router.post(route('logout'));
                     Ticket {{ session.ticket_reference }} · {{ session.reason }} · access expires {{ new Date(session.expires_at).toLocaleString() }}.
                 </AppNotice>
                 <AppNotice v-for="notice in $page.props.platformNotices" :key="notice.public_id" :title="notice.title" :description="notice.message" />
-                <AppNotice v-if="accessNotice" tone="warning" title="Your subscription needs attention" :description="accessNotice">
-                    <template v-if="$page.props.tenant?.can_manage_billing" #actions><Link :href="route('business.billing.show', businessRouteParameter)" class="inline-flex min-h-11 items-center font-semibold text-[var(--action-primary)]">Review billing →</Link></template>
+                <AppNotice v-if="accessNotice" tone="warning" :title="tenantAccess?.status === 'lifetime_refunded' ? 'Your AppSumo purchase was refunded' : tenantAccess?.solo_limit_exceeded ? 'Review your Solo limits' : 'Your subscription needs attention'" :description="accessNotice">
+                    <template v-if="tenantAccess?.solo_limit_exceeded && $page.props.tenant?.can_manage_setup" #actions>
+                        <Link v-if="tenantFeatures.staff?.allowed" :href="route('business.team.index', businessRouteParameter)" class="inline-flex min-h-11 items-center font-semibold text-[var(--action-primary)]">Manage team</Link>
+                        <Link v-if="$page.props.tenant?.can_manage_billing" :href="route('business.billing.show', { business: businessRouteParameter, section: 'overview' })" class="inline-flex min-h-11 items-center font-semibold text-[var(--action-primary)]">Review Solo plan</Link>
+                    </template>
+                    <template v-else-if="$page.props.tenant?.can_manage_billing" #actions>
+                        <Link :href="route('business.billing.show', businessRouteParameter)" class="inline-flex min-h-11 items-center font-semibold text-[var(--action-primary)]">Review billing</Link>
+                        <a v-if="tenantAccess?.status === 'lifetime_refunded' && $page.props.brand?.support_email" :href="`mailto:${$page.props.brand.support_email}`" class="inline-flex min-h-11 items-center font-semibold text-[var(--action-primary)]">Contact support</a>
+                    </template>
                 </AppNotice>
             </div>
 

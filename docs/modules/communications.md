@@ -33,6 +33,31 @@ allow-list prevents them from creating or delivering messages.
 Business-account, security, team and billing email is a separate system described
 in [business-email-notifications.md](business-email-notifications.md).
 
+## Solo Lifetime client delivery
+
+An effective AppSumo Solo Lifetime license includes only the client email
+allowance saved when the code was issued. Count the first provider-bound attempt
+for each client notification in the current calendar month (UTC). The same
+message's retry reuses its reservation, including after a month boundary. The
+delivery transaction locks the license before checking the limit so parallel
+notifications cannot use the same remaining place. Existing business-account,
+security and billing email is outside this meter.
+
+Client notifications shows usage and the next reset. It warns with the final
+20 percent remaining and explains how to share updates directly after the limit
+is used. Bookings and their secure confirmation links remain available when
+email is paused. Suppressed notifications are recorded in Delivery history and
+do not automatically send later. Future eligible notifications can send after
+the reset. Existing consent, channel preferences and provider retry rules apply.
+
+Solo has no SMS delivery, including from retained prepaid credits or a queued
+message from a previous paid term. Hide the SMS setup and recipient controls;
+preserve prior settings, credits and history for a later paid subscription.
+Public booking removes a stale SMS selection. New waitlist requests use email;
+older, SMS-only requests are neither sent nor silently changed to another
+channel. A refund stops queued or new client sends when no separately active
+recurring subscription provides continued access.
+
 ## Essential-notification policy
 
 Texts are created only when the client explicitly selected SMS and valid consent

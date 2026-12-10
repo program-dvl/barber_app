@@ -2,6 +2,7 @@
 
 namespace App\Domain\Communications\Services;
 
+use App\Domain\Billing\Services\EffectiveBusinessAccess;
 use App\Domain\Communications\Jobs\DeliverCommunicationMessage;
 use App\Domain\Communications\Models\CommunicationMessage;
 use App\Support\Audit\AuditWriter;
@@ -12,7 +13,11 @@ class CommunicationSupportService
 {
     private const MAX_OPERATOR_ATTEMPTS = 8;
 
-    public function __construct(private readonly AuditWriter $audit) {}
+    public function __construct(
+        private readonly AuditWriter $audit,
+        private readonly EffectiveBusinessAccess $access,
+        private readonly ClientEmailAllowance $emailAllowance,
+    ) {}
 
     /** @return array<string,mixed> */
     public function diagnostic(CommunicationMessage $message): array
@@ -52,8 +57,14 @@ class CommunicationSupportService
 
     public function canReplay(CommunicationMessage $message): bool
     {
-        return $message->status === 'failed' && ! $message->delivered_at && ! $message->sent_at
-            && $message->attempt_count < self::MAX_OPERATOR_ATTEMPTS && $this->replayableError($message);
+        if ($message->status !== 'failed' || $message->delivered_at || $message->sent_at
+            || $message->attempt_count >= self::MAX_OPERATOR_ATTEMPTS || ! $this->replayableError($message)) {
+            return false;
+        }
+
+        $license = $this->access->lifetimeOnly($message->business);
+
+        return ! $license || (! $license->revoked_at && $message->channel === 'email' && $this->emailAllowance->hasSpaceFor($license, $message));
     }
 
     private function replayableError(CommunicationMessage $message): bool

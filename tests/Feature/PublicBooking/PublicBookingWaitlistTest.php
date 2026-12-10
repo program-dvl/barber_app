@@ -1,5 +1,6 @@
 <?php
 
+use App\Domain\Billing\Models\AppSumoLicense;
 use App\Domain\BusinessConfiguration\Models\LocationHour;
 use App\Domain\BusinessConfiguration\Models\Service;
 use App\Domain\BusinessConfiguration\Models\StaffAvailabilityRule;
@@ -486,6 +487,35 @@ it('returns JSON waitlist validation and success instead of redirecting an async
     $this->postJson($url, $base)->assertUnprocessable()->assertJsonValidationErrors('client_email');
     $this->postJson($url, [...$base, 'client_email' => 'wait@example.test'])->assertOk()->assertJsonPath('message', 'You are on the waitlist.');
     $this->postJson($url, [...$base, 'client_email' => 'wait@example.test'])->assertOk()->assertJsonPath('message', 'That waitlist request is already active.');
+});
+
+it('allows Solo bookings and email waitlist requests while rejecting a stale SMS choice', function () {
+    CarbonImmutable::setTestNow(CarbonImmutable::parse('2026-08-12T08:00:00.123456+05:30')->utc());
+    try {
+        $path = publicBookingPath();
+        $license = AppSumoLicense::create(['code_digest' => hash('sha256', 'synthetic-booking-solo'), 'batch_reference' => 'synthetic', 'monthly_email_limit' => 1000]);
+        $license->forceFill(['business_id' => $path['business']->id, 'claimed_by_user_id' => $path['user']->id, 'claimed_at' => now()])->save();
+
+        $booking = app(PublicBookingService::class);
+        expect($booking->catalog($path['business'])['policy']['sms_available'])->toBeFalse();
+        $held = heldPublicFlow($path);
+        $result = $booking->confirm($path['business'], $held['flow'], [
+            'client_name' => 'Solo Client', 'client_mobile' => '+14165550123', 'client_email' => 'solo-client@example.test',
+            'communication_preferences' => ['email', 'sms'],
+        ], 'solo-confirmation');
+        expect($result['appointment']->status)->toBe('confirmed')
+            ->and($result['appointment']->communication_preferences)->toBe(['email'])
+            ->and($result['appointment']->public_policy_snapshot['sms_available'])->toBeFalse();
+
+        $url = route('public.waitlist.store', $path['business']->booking_slug);
+        $payload = ['location' => $path['location']->public_id, 'service' => $path['service']->public_id, 'client_name' => 'Solo Client', 'client_mobile' => '+14165550123',
+            'acceptable_from' => '2026-08-18', 'acceptable_until' => '2026-08-18', 'time_from' => '11:00', 'time_until' => '17:00', 'notification_method' => 'sms'];
+        $this->postJson($url, $payload)->assertUnprocessable()->assertJsonValidationErrors('notification_method');
+        $this->postJson($url, [...$payload, 'notification_method' => 'email', 'client_email' => 'solo-client@example.test'])->assertOk();
+        expect(WaitlistRequest::query()->where('business_id', $path['business']->id)->sole()->notification_method)->toBe('email');
+    } finally {
+        CarbonImmutable::setTestNow();
+    }
 });
 
 it('recognizes returning contacts only within the business and recalculates new-client deposits without a public lookup', function () {

@@ -14,17 +14,22 @@ class VerifiedEmailResponse implements VerifyEmailResponse
             return new JsonResponse('', 204);
         }
 
-        $business = OwnerRegistrationIntent::query()
+        $intent = OwnerRegistrationIntent::query()
             ->where('user_id', $request->user()->getKey())
-            ->whereNotNull('business_id')
             ->with('business:id,public_id')
-            ->first()?->business;
+            ->first();
+
+        $request->session()->forget('url.intended');
+        $resumeRedemption = $request->session()->pull('appsumo_verification_owner') === $request->user()->getKey();
+        if (config('billing.appsumo.redemption_enabled') && ($intent?->isAppSumo() || $resumeRedemption)) {
+            return redirect()->route('appsumo.redeem');
+        }
+
+        $business = $intent?->business;
 
         $destination = $business
             ? route('business.configuration.show', $business)
             : route('dashboard');
-
-        $request->session()->forget('url.intended');
 
         return redirect()->to($destination.'?verified=1');
     }

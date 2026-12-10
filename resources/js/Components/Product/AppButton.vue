@@ -4,6 +4,7 @@ import { ref } from 'vue';
 
 const props = defineProps({
     href: String,
+    native: Boolean,
     variant: {
         type: String,
         default: 'primary',
@@ -32,9 +33,9 @@ defineExpose({ focus: () => element.value?.$el?.focus?.() ?? element.value?.focu
 <template>
     <component
         ref="element"
-        :is="href && !disabled && !loading ? Link : 'button'"
+        :is="href && !disabled && !loading ? (native ? 'a' : Link) : 'button'"
         :href="disabled || loading ? undefined : href"
-        :type="href ? 'button' : type"
+        :type="href && native && !disabled && !loading ? undefined : (href ? 'button' : type)"
         :disabled="disabled || loading"
         :aria-disabled="disabled || loading || undefined"
         :aria-busy="loading || undefined"

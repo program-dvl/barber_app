@@ -1,5 +1,27 @@
 # ClipperDesk UI/UX standards and product design system
 
+### AppSumo Solo Lifetime — 2026-12-10
+
+Show code redemption on a dedicated ClipperDesk page with no payment or phone
+fields. Keep input and a useful recovery path when signup pauses or verification
+cannot finish. Confirm lifetime access only after the license attaches to the
+verified owner's business. Billing names the active plan and distinguishes
+optional recurring upgrades from purchased lifetime access. The paid checkout
+review says a valid Solo license stays on the workspace and explains the limits
+for taking bookings after the subscription ends. Show trial-ending copy only
+for a current trial.
+
+On Solo, Client notifications displays the monthly client email count and
+reset date. Use one shared notice at the final 20 percent or when the allowance
+is used. At the limit, say that bookings still work and link to the calendar so
+the business can share appointment updates directly. Hide SMS choices from
+notification preferences, checkout and waitlist enrollment while preserving
+historical deliveries. A waitlist customer who lacks an email address gets an
+appointment link to update their contact details before joining.
+Booking confirmations open secure appointment pages and calendar files with
+native browser links. Unavailable booking notices use native call and email
+links so the customer can contact the business directly.
+
 ### Readable agreement while translations load — 2026-12-10
 
 The signup agreement must always expose useful words and its actual Terms and

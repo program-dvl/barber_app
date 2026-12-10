@@ -44,6 +44,9 @@ Sales partner reference: [Hamilton pilot sales brief](sales/hamilton-partner-sal
 covers positioning, discovery, pricing, the current two-month offer,
 assisted setup and presentation preparation. It does not change account trials.
 
+AppSumo preparation: [Canada-first launch runbook and draft listing](deployment/appsumo-solo.md)
+and [local redemption and booking evidence](audits/2026-12-10-appsumo-solo/README.md).
+
 | Document | Purpose | Update trigger |
 | --- | --- | --- |
 | `product-requirements.md` | Canonical transcription of the complete Phase 1 PRD | Approved scope or acceptance change |

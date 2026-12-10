@@ -1,5 +1,25 @@
 # Decision log
 
+### AppSumo Solo code redemption — 2026-12-10 — Accepted for implementation
+
+The owner requested development and customer-journey verification for AppSumo
+code redemption under FR-01/02/13/19/20 and PRD §9. Use a separate single-use
+license for one business with one active location and one bookable professional.
+New buyers verify their account email before activation. Existing owners may
+attach an eligible workspace. ClipperDesk does not collect payment, a phone number,
+or start a trial during lifetime redemption. SMS and top-ups are unavailable on
+Solo. Client email uses the monthly limit saved with the issued license.
+
+Store the code as a digest and retain claimed and refunded license history.
+AppSumo refunds revoke only the lifetime purchase. A verified paid subscription
+takes precedence, and its end returns a buyer with a valid license to Solo.
+Preserve existing appointments and records. Pause new bookings while the buyer
+reduces active resources to the Solo limits. Export after a refund follows the
+existing post-termination window. The redemption entry point defaults to off
+and can be paused independently of existing access and refund operations.
+Commercial terms and production release remain open below. See the
+[launch runbook](deployment/appsumo-solo.md).
+
 ### Canadian search comparison and focused acquisition pages — 2026-12-09 — Accepted
 
 Owner explicitly requested actual leading search comparisons for Canada and
@@ -3222,6 +3242,39 @@ supports first-party branded URLs rather than public shared shorteners.
   No launch-market tax/legal approval or live delivery certification is implied.
 
 ## Open decisions
+
+### 2026-12-10 AppSumo channel fit and Solo lifetime offer
+
+AppSumo is under evaluation for acquiring active appointment businesses.
+Its [listing policy](https://appsumo.com/partner-terms/listing-policy/) requires
+real customers and organic traffic, excludes narrowly targeted products, and
+normally requires at least 120 days listed before a pause. Confirm how the
+policy applies to ClipperDesk’s supported service businesses, regions and
+languages. Get a written answer on sale limits, promotion, revenue share and
+the redemption and refund requirements before issuing live codes or making
+the offer available.
+
+Proposed for review under FR-01, FR-13, FR-19, FR-20 and PRD §9: US$49 once
+for one business with one location and one bookable professional. Decide the
+client email limit using pilot usage and verified costs. Exclude SMS and code
+stacking. Agree the corresponding plan and future updates, supported features,
+support coverage and a funded cost ceiling. Confirm optional paid upgrades,
+fallback to Solo after recurring billing ends, and export and continuity rules
+after a verified AppSumo refund. The listing, price and usage allowance become
+customer commitments only after commercial approval and verification of the
+offered production journeys.
+
+The owner proposed Canada as the first acquisition market while keeping
+international signup available. The recommended first recruitment cohort spans
+Ontario, British Columbia and Alberta, using Hamilton as one source of warm
+introductions. Recruit independent barbers and stylists who already manage a
+steady flow of bookings and walk-ins. Use the existing no-card trial and
+measure published booking pages, first real appointments, repeat use, support
+time and willingness to pay. Confirm the initial provinces, Canadian pricing
+presentation and Québec language and support readiness before expanding the
+campaign. This proposal leaves the regional paid launch review under OPEN-15
+in place. The AppSumo application can use evidence from Canadian shops while
+describing the product's verified international capabilities.
 
 ### 2026-11-07 Hamilton founding-customer pilot offer
 

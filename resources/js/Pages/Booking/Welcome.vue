@@ -43,6 +43,7 @@ const detailsChecked = ref(false);
 const retryAt = ref(0);
 const details = ref({ client_name: props.marketplace ? customer?.name || '' : '', client_mobile: props.marketplace ? customer?.phone || '' : '', client_email: props.marketplace ? customer?.email || '' : '', client_date_of_birth: '', referral_source: '', special_request: '', communication_preferences: ['email'], marketing_opt_in: false, policy_accepted: false });
 const waitlist = ref({ client_name: '', client_mobile: '', client_email: '', acceptable_from: '', acceptable_until: '', time_from: '09:00', time_until: '18:00', notification_method: 'email', notes: '' });
+const waitlistSmsAvailable = computed(() => props.catalog?.policy?.sms_available !== false);
 const location = computed(() => props.catalog?.locations.find(item => item.public_id === selection.value.location));
 const zone = computed(() => location.value?.time_zone || 'UTC');
 const selectedServices = computed(() => selection.value.services.map(id => props.catalog?.services.find(item => item.public_id === id)).filter(Boolean));
@@ -420,12 +421,13 @@ onBeforeUnmount(() => { clearInterval(clockTimer); clearTimeout(searchTimer); se
                             <FormField id="waitlist-email" label="Email" :required="waitlist.notification_method === 'email'" :error="fieldErrors.client_email?.[0]">
                                 <input id="waitlist-email" v-model="waitlist.client_email" type="email" class="cd-input" autocomplete="email" />
                             </FormField>
-                            <FormField id="waitlist-method" label="Notify me by">
+                            <FormField v-if="waitlistSmsAvailable" id="waitlist-method" label="Notify me by" :error="fieldErrors.notification_method?.[0]">
                                 <select id="waitlist-method" v-model="waitlist.notification_method" class="cd-input">
                                     <option value="email">Email</option>
                                     <option value="sms">Text message</option>
                                 </select>
                             </FormField>
+                            <p v-else class="text-sm text-[var(--text-muted)]" :class="{ 'text-[var(--status-danger)]': fieldErrors.notification_method }">{{ fieldErrors.notification_method?.[0] || 'Waitlist alerts are sent by email.' }}</p>
                             <FormField id="waitlist-from" label="From date" required :error="fieldErrors.acceptable_from?.[0]">
                                 <input id="waitlist-from" v-model="waitlist.acceptable_from" type="date" :min="today" class="cd-input" />
                             </FormField>
@@ -530,7 +532,7 @@ onBeforeUnmount(() => { clearInterval(clockTimer); clearTimeout(searchTimer); se
                                     <span>I agree to the booking terms and cancellation policy, and have read the privacy notice.</span>
                                 </label>
                                 <p v-if="fieldErrors.policy_accepted" role="alert" class="text-sm text-[var(--status-danger)]">{{ fieldErrors.policy_accepted[0] }}</p>
-                                <label class="booking-check-label">
+                                <label v-if="held.policy.sms_available !== false" class="booking-check-label">
                                     <input
                                         type="checkbox"
                                         :checked="details.communication_preferences.includes('sms')"
@@ -563,11 +565,11 @@ onBeforeUnmount(() => { clearInterval(clockTimer); clearTimeout(searchTimer); se
                         <p v-if="confirmation.staff?.length" class="mt-1 text-sm text-[var(--text-muted)]">With {{ confirmation.staff.join(', ') }}</p>
                     </div>
                     <div class="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
-                        <AppButton :href="confirmation.calendar_url" variant="secondary">
+                        <AppButton :href="confirmation.calendar_url" native variant="secondary">
                             <CalendarDaysIcon class="size-5" aria-hidden="true" />
                             Add to calendar
                         </AppButton>
-                        <AppButton :href="confirmation.view_url">Manage appointment</AppButton>
+                        <AppButton :href="confirmation.view_url" native>Manage appointment</AppButton>
                     </div>
                     <p class="mt-4 text-sm text-[var(--text-muted)]">Keep your private link to view, change or cancel your appointment.</p>
                 </section>

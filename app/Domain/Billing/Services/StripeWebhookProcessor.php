@@ -85,7 +85,8 @@ class StripeWebhookProcessor
                 }
                 $locked->increment('attempts');
                 $handled = $this->dispatch($locked->payload, $locked->provider_created_at);
-                $businessId = $this->findSubscription((array) data_get($locked->payload, 'data.object', []))?->business_id;
+                $object = (array) data_get($locked->payload, 'data.object', []);
+                $businessId = ($this->findSubscription($object) ?? $this->findRetiredSubscription($object))?->business_id;
                 $locked->update(['business_id' => $businessId ?? $locked->business_id, 'status' => $handled ? 'processed' : 'ignored', 'processed_at' => now(), 'last_error' => null]);
             });
         } catch (Throwable $exception) {
@@ -171,6 +172,11 @@ class StripeWebhookProcessor
         }
         $subscription = $this->findSubscription($object, allowUnboundCheckout: true);
         if (! $subscription) {
+            return false;
+        }
+        Business::whereKey($subscription->business_id)->lockForUpdate()->firstOrFail();
+        $subscription = BusinessSubscription::query()->lockForUpdate()->findOrFail($subscription->id);
+        if ($this->findSubscription($object, allowUnboundCheckout: true)?->id !== $subscription->id) {
             return false;
         }
         $attempt = $this->checkoutAttempt($object);
@@ -397,12 +403,14 @@ class StripeWebhookProcessor
             Business::whereKey($subscription->business_id)->lockForUpdate()->firstOrFail();
             $locked = BusinessSubscription::whereKey($subscription->id)->lockForUpdate()->firstOrFail();
             $providerId = $object['id'] ?? null;
+            $hasRetiredBinding = DB::table('retired_stripe_subscriptions')->where('business_subscription_id', $locked->id)->exists();
             if (! $providerId || ($locked->provider_subscription_id && $locked->provider_subscription_id !== $providerId)
                 || ! in_array($locked->status->value, ['trialing', 'restricted'], true)
                 || $locked->billing_plan_price_id || $locked->capacity_snapshot
                 || ($locked->provider_state_at && $occurredAt->lt($locked->provider_state_at))
-                || $locked->invoices()->where('status', 'paid')->exists()
-                || $locked->checkoutAttempts()->where('status', 'confirmed')->exists()) {
+                || (! $hasRetiredBinding && $locked->invoices()->where('status', 'paid')->exists())
+                || $locked->checkoutAttempts()->where('status', 'confirmed')
+                    ->when($hasRetiredBinding, fn ($attempts) => $attempts->where('provider_subscription_id', $providerId))->exists()) {
                 return false;
             }
             $metadataAttempt = $this->checkoutAttempt($object);
@@ -443,6 +451,11 @@ class StripeWebhookProcessor
     {
         $subscription = $this->findSubscription($object);
         if ($subscription) {
+            Business::whereKey($subscription->business_id)->lockForUpdate()->firstOrFail();
+            $subscription = BusinessSubscription::query()->lockForUpdate()->findOrFail($subscription->id);
+            if ($subscription->provider_subscription_id !== ($object['id'] ?? null)) {
+                return false;
+            }
             $this->lifecycle->terminate($subscription, $occurredAt);
             if ($subscription->fresh()->status->value === 'terminated') {
                 BillingCapacityChange::where('business_subscription_id', $subscription->id)
@@ -480,12 +493,22 @@ class StripeWebhookProcessor
 
     private function projectInvoice(array $object, string $eventType, Carbon $occurredAt): bool
     {
-        $subscription = $this->findSubscription($object);
+        $retired = $this->findRetiredSubscription($object);
+        $subscription = $retired ?? $this->findSubscription($object);
         if (! $subscription || empty($object['id'])) {
             return false;
         }
         // Serialize competing invoice deliveries on the owning subscription.
         $subscription = BusinessSubscription::query()->whereKey($subscription->id)->lockForUpdate()->firstOrFail();
+        $providerId = $object['subscription'] ?? data_get($object, 'parent.subscription_details.subscription');
+        if (filled($subscription->provider_subscription_id) && $providerId && $subscription->provider_subscription_id !== $providerId && ! $retired) {
+            $retired = $this->findRetiredSubscription($object);
+            if (! $retired || $retired->id !== $subscription->id) {
+                return false;
+            }
+        } elseif ($providerId && ! $subscription->provider_subscription_id && ! $retired) {
+            $retired = $this->findRetiredSubscription($object);
+        }
         $existing = BillingInvoice::query()->where('provider_invoice_id', $object['id'])->first();
         if ($existing && ($existing->business_id !== $subscription->business_id || $existing->provider !== 'stripe')) {
             return false;
@@ -552,13 +575,14 @@ class StripeWebhookProcessor
 
         // Outstanding invoices remain collectible after cancellation. Preserve
         // their financial history without reopening the canceled subscription.
-        if ($subscription->status->value === 'terminated') {
+        if ($retired || $subscription->status->value === 'terminated') {
             return true;
         }
 
         if ($eventType === 'invoice.payment_failed') {
             $initialPayment = ($object['billing_reason'] ?? null) === 'subscription_create'
-                && $subscription->status->value === 'trialing';
+                && ($subscription->status->value === 'trialing'
+                    || (! $subscription->billing_plan_price_id && app(AppSumoRedemption::class)->issuedFor($subscription->business)));
             if ($initialPayment) {
                 $attempt = $this->checkoutAttempt($object);
                 $attempts = BillingCheckoutAttempt::query()->where('business_subscription_id', $subscription->id)
@@ -573,7 +597,8 @@ class StripeWebhookProcessor
             } else {
                 $this->lifecycle->renewalFailed($subscription, (int) ($object['attempt_count'] ?? 1), $occurredAt);
             }
-        } elseif ($paymentSucceeded && $this->metadata($object, 'billing_purpose') !== 'sms_topup' && in_array($subscription->status->value, ['past_due', 'grace', 'restricted'], true)) {
+        } elseif ($paymentSucceeded && $this->metadata($object, 'billing_purpose') !== 'sms_topup' && in_array($subscription->status->value, ['past_due', 'grace', 'restricted'], true)
+            && ($subscription->billing_plan_price_id || ! app(AppSumoRedemption::class)->issuedFor($subscription->business))) {
             $periodEnd = Carbon::createFromTimestampUTC((int) data_get($object, 'lines.data.0.period.end', $subscription->current_period_ends_at?->timestamp ?? now()->addMonth()->timestamp));
             $this->lifecycle->recover($subscription, $periodEnd, $occurredAt);
         }
@@ -595,7 +620,7 @@ class StripeWebhookProcessor
             ?? $object['client_reference_id']
             ?? null;
 
-        if (! $providerSubscriptionId && ! $providerCustomerId) {
+        if ((! $providerSubscriptionId && ! $providerCustomerId) || ($providerSubscriptionId && DB::table('retired_stripe_subscriptions')->where('provider_subscription_id', $providerSubscriptionId)->exists())) {
             return null;
         }
 
@@ -641,6 +666,20 @@ class StripeWebhookProcessor
             && (! $attempt->provider_subscription_id || $attempt->provider_subscription_id === $providerSubscriptionId)
                 ? $candidate
                 : null;
+    }
+
+    private function findRetiredSubscription(array $object): ?BusinessSubscription
+    {
+        $id = $object['subscription'] ?? data_get($object, 'parent.subscription_details.subscription');
+        $customer = $object['customer'] ?? null;
+        if (! is_string($id) || ! is_string($customer)) {
+            return null;
+        }
+        $binding = DB::table('retired_stripe_subscriptions')->where('provider_subscription_id', $id)->where('provider_customer_id', $customer)->first();
+        $subscription = $binding ? BusinessSubscription::find($binding->business_subscription_id) : null;
+        $business = $this->metadata($object, 'business_public_id') ?? $object['client_reference_id'] ?? null;
+
+        return $subscription && (! $business || $subscription->business->public_id === $business) ? $subscription : null;
     }
 
     /** @param array<string, mixed> $object */

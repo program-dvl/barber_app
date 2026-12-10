@@ -2,9 +2,11 @@
 
 namespace App\Exceptions;
 
+use App\Domain\Billing\Models\OwnerRegistrationIntent;
 use App\Domain\SchedulingOperations\Exceptions\BookingRuleViolation;
 use App\Support\Seo\PublicPage;
 use Illuminate\Foundation\Exceptions\Handler as ExceptionHandler;
+use Illuminate\Routing\Exceptions\InvalidSignatureException;
 use Inertia\Inertia;
 use Symfony\Component\HttpFoundation\Response;
 use Throwable;
@@ -21,6 +23,7 @@ class Handler extends ExceptionHandler
         'current_password',
         'password',
         'password_confirmation',
+        'appsumo_code',
     ];
 
     /**
@@ -38,6 +41,12 @@ class Handler extends ExceptionHandler
      */
     public function render($request, Throwable $exception): Response
     {
+        if ($exception instanceof InvalidSignatureException && $request->routeIs('verification.verify')
+            && config('billing.appsumo.redemption_enabled') && $request->user() && ! $request->expectsJson()
+            && OwnerRegistrationIntent::query()->where('user_id', $request->user()->getKey())->whereNotNull('appsumo_code_digest')->whereNull('business_id')->exists()) {
+            return redirect()->route('appsumo.redeem')->with('appsumo_verification_delivery', 'unusable');
+        }
+
         if ($exception instanceof BookingRuleViolation) {
             if ($request->expectsJson()) {
                 return response()->json($exception->toDomainError(), 422);

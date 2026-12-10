@@ -1,6 +1,7 @@
 <?php
 
 use App\Domain\Billing\Contracts\SubscriptionProvider;
+use App\Domain\Billing\Models\AppSumoLicense;
 use App\Domain\Billing\Models\BillingCapacityChange;
 use App\Domain\Billing\Models\BillingCheckoutAttempt;
 use App\Domain\Billing\Models\BillingInvoice;
@@ -14,6 +15,7 @@ use App\Domain\Billing\Services\CapacityCheckoutRecovery;
 use App\Domain\Billing\Services\CapacityPricingCatalog;
 use App\Domain\Billing\Services\CapacityStripeGateway;
 use App\Domain\Billing\Services\CapacitySubscriptionProjector;
+use App\Domain\Billing\Services\EffectiveBusinessAccess;
 use App\Domain\Billing\Services\EntitlementEvaluator;
 use App\Domain\Billing\Services\EntitlementUsageManager;
 use App\Domain\Billing\Services\SmsCreditWallet;
@@ -23,6 +25,7 @@ use App\Domain\Communications\Models\CommunicationIntent;
 use App\Domain\Communications\Models\CommunicationMessage;
 use App\Domain\Communications\Models\CommunicationTemplate;
 use App\Domain\Communications\Services\SmsSegmentCounter;
+use App\Domain\Marketplace\Services\MarketplaceListings;
 use App\Domain\PlatformAccess\Enums\StarterRole;
 use App\Domain\PlatformAccess\Models\Location;
 use App\Domain\PlatformAccess\Models\StaffProfile;
@@ -1539,6 +1542,78 @@ it('finishes a fresh reviewed monthly or annual checkout when database JSON reor
             ->and($subscription->fresh()->capacity_snapshot['fingerprint'])->toBe($card->fingerprint)->and(BillingCheckoutAttempt::count())->toBe(1);
     });
 })->with(['monthly', 'annual']);
+
+it('adds verified paid capacity to Solo then returns to Solo and ignores retired provider events', function () {
+    Carbon::setTestNow(now()->setMicrosecond(519384));
+    [$owner, $business, $subscription, $card] = capacityFixture(2, 3);
+    $license = AppSumoLicense::create(['code_digest' => hash('sha256', 'appsumo-feature-test'),
+        'batch_reference' => (string) str()->ulid(), 'monthly_email_limit' => 1000]);
+    $license->forceFill(['business_id' => $business->id, 'claimed_by_user_id' => $owner->id, 'claimed_at' => now()])->save();
+    $access = app(EffectiveBusinessAccess::class);
+    $processor = app(StripeWebhookProcessor::class);
+    $previous = ['object' => 'subscription', 'id' => $subscription->provider_subscription_id,
+        'customer' => $subscription->provider_customer_id, 'status' => 'active', 'items' => ['data' => capacityProvider($card, 2, 3)]];
+    expect($access->solo($business))->toBeNull();
+    $ended = now()->subSecond();
+    expect($processor->synchronizeSubscriptionSnapshot([...$previous, 'status' => 'canceled'], $ended))->toBeTrue();
+
+    $this->actingAs($owner)->get(route('business.billing.show', $business))->assertOk()
+        ->assertInertia(fn (Assert $page) => $page->where('lifetime.in_use', true)->where('subscription.status', 'lifetime')
+            ->where('subscription.has_provider_subscription', false)->where('entitlements', fn ($items) => $items['staff.max'] === 1 && $items['messaging.monthly_allowance'] === 0));
+    expect($access->exportAvailable($business, $subscription->fresh()))->toBeTrue();
+    $review = $this->postJson(route('business.billing.capacity.review', $business), ['market' => 'US', 'billing_interval' => 'monthly', 'locations' => 2, 'staff' => 3])
+        ->assertOk()->assertJsonPath('kind', 'checkout')->json('change_id');
+    $session = ['object' => 'checkout.session', 'id' => 'cs_test_solo_restart', 'status' => 'open', 'mode' => 'subscription',
+        'url' => 'https://checkout.stripe.com/solo', 'livemode' => false, 'subscription' => null];
+    withCheckoutRecoveryStripe($session, function ($client) use ($access, $processor, $previous, $business, $card, $license, $review) {
+        $this->postJson(route('business.billing.capacity.confirm', $business), ['change_id' => $review])->assertCreated();
+        expect($access->solo($business)?->id)->toBe($license->id);
+        $this->assertDatabaseHas('retired_stripe_subscriptions', ['provider_subscription_id' => $previous['id']]);
+        expect($processor->synchronizeSubscriptionSnapshot($previous, now()))->toBeFalse();
+
+        $client->session = [...$client->session, 'status' => 'complete', 'payment_status' => 'paid', 'subscription' => [
+            'object' => 'subscription', 'id' => 'sub_solo_restart', 'customer' => $previous['customer'], 'status' => 'active',
+            'metadata' => $client->session['metadata'], 'items' => ['data' => capacityProvider($card, 2, 3)], 'latest_invoice' => null]];
+        $this->postJson(route('business.billing.capacity.status', $business), ['change_id' => $review, 'verify_only' => true])
+            ->assertOk()->assertJsonPath('status', 'applied');
+        expect($access->solo($business))->toBeNull();
+        expect(app(EntitlementEvaluator::class)->value($business, 'staff.max'))->toBe(3);
+        $license->forceFill(['revoked_at' => now()])->save();
+        $this->assertFalse($access->blocksClientMessages($business));
+        $this->assertTrue($processor->synchronizeInvoiceSnapshot(['id' => 'in_prior_solo_subscription', 'object' => 'invoice',
+            'customer' => $previous['customer'], 'subscription' => $previous['id'], 'status' => 'open', 'currency' => 'usd',
+            'total' => 100, 'amount_paid' => 0, 'amount_due' => 100], 'invoice.payment_failed', now()->addSecond()));
+        $this->assertDatabaseHas('billing_invoices', ['provider_invoice_id' => 'in_prior_solo_subscription', 'business_id' => $business->id]);
+        expect($business->subscription()->firstOrFail()->status->value)->toBe('active');
+    });
+});
+
+it('pauses new bookings for a refunded or over-limit Solo shop while retaining its bookings and owner links', function () {
+    [$owner, $business, $subscription] = capacityFixture(2, 3);
+    $business->update(['booking_slug' => 'appsumo-test-studio', 'configuration_published_at' => now(), 'online_booking_enabled' => true]);
+    Location::factory()->create(['business_id' => $business->id, 'is_active' => true]);
+    $staff = StaffProfile::factory()->count(2)->create(['business_id' => $business->id, 'status' => 'active']);
+    $license = AppSumoLicense::create(['code_digest' => hash('sha256', 'appsumo-booking-test'),
+        'batch_reference' => (string) str()->ulid(), 'monthly_email_limit' => 1000]);
+    $license->forceFill(['business_id' => $business->id, 'claimed_by_user_id' => $owner->id, 'claimed_at' => now()])->save();
+
+    $route = route('public.booking.start', $business->booking_slug);
+    $this->postJson($route)->assertOk();
+    $directory = fn () => app(MarketplaceListings::class)->query()->whereKey($business->id)->exists();
+    expect($directory())->toBeTrue();
+    $subscription->update(['status' => 'cancel_scheduled', 'cancel_at' => now()->subSecond()]);
+    $this->postJson($route)->assertConflict();
+    expect($directory())->toBeFalse();
+    $this->actingAs($owner)->get(route('business.billing.show', $business))->assertOk()
+        ->assertInertia(fn (Assert $page) => $page->where('tenant.access.solo_limit_exceeded', true));
+    $staff->first()->update(['status' => 'inactive']);
+    $this->postJson($route)->assertOk();
+    expect($directory())->toBeTrue();
+    $license->forceFill(['revoked_at' => now()])->save();
+    $this->postJson($route)->assertConflict();
+    $this->postJson(route('business.appointments.store', $business), [])->assertStatus(402)->assertJsonPath('code', 'lifetime_refunded');
+    expect($directory())->toBeFalse()->and($business->staffProfiles()->count())->toBe(2);
+});
 
 it('automatically completes previously paid checkouts affected by JSON key order without changing paid terms', function (string $interval) {
     [$owner, $business, $subscription, $card, $change, $attempt, $session] = staleConfirmedCapacityCheckout($interval);

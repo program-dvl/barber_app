@@ -20,6 +20,7 @@ use App\Models\User;
 use App\Support\Audit\AuditWriter;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Illuminate\Validation\ValidationException;
 use LogicException;
 
 class OwnerOnboardingService
@@ -31,15 +32,16 @@ class OwnerOnboardingService
         private readonly DefaultLocationProvisioner $locations,
         private readonly AuditWriter $audit,
         private readonly InstrumentationService $instrumentation,
+        private readonly AppSumoRedemption $appSumo,
     ) {}
 
-    public function complete(User $user): ?Business
+    public function complete(User $user, ?string $replacementAppSumoDigest = null): ?Business
     {
         if (! $user->hasVerifiedEmail()) {
             throw new LogicException('Owner onboarding requires a verified email address.');
         }
 
-        return DB::transaction(function () use ($user): ?Business {
+        return DB::transaction(function () use ($user, $replacementAppSumoDigest): ?Business {
             $intent = OwnerRegistrationIntent::query()->where('user_id', $user->getKey())->lockForUpdate()->first();
 
             if (! $intent) {
@@ -48,6 +50,11 @@ class OwnerOnboardingService
 
             if ($intent->business_id) {
                 return Business::query()->findOrFail($intent->business_id);
+            }
+
+            $appSumo = $intent->isAppSumo();
+            if ($appSumo && ! config('billing.appsumo.redemption_enabled')) {
+                throw ValidationException::withMessages(['appsumo_code' => 'AppSumo redemption is temporarily unavailable. Contact ClipperDesk support for help.']);
             }
 
             $plan = BillingPlan::query()->where('is_trial_default', true)->where('is_active', true)->firstOrFail();
@@ -70,16 +77,29 @@ class OwnerOnboardingService
             $this->memberships->assignStarterRole($membership, StarterRole::Owner, $user, 'Verified owner registration.');
             $this->locations->provision($business, $membership, $user);
 
-            $trialStartedAt = now();
+            $trialStartedAt = $appSumo ? null : now();
             $subscription = BusinessSubscription::query()->create([
                 'business_id' => $business->getKey(),
                 'billing_plan_id' => $plan->getKey(),
                 'provider' => config('billing.provider'),
-                'status' => SubscriptionStatus::Trialing,
-                'restriction_level' => RestrictionLevel::None,
+                'status' => $appSumo ? SubscriptionStatus::Restricted : SubscriptionStatus::Trialing,
+                'restriction_level' => $appSumo ? RestrictionLevel::ReadOnly : RestrictionLevel::None,
                 'trial_started_at' => $trialStartedAt,
-                'trial_ends_at' => $trialStartedAt->copy()->addMonthsNoOverflow(config('billing.trial_months')),
+                'trial_ends_at' => $trialStartedAt?->copy()->addMonthsNoOverflow(config('billing.trial_months')),
             ]);
+
+            if ($appSumo) {
+                $digest = $replacementAppSumoDigest ?? $intent->appsumo_code_digest;
+                $this->appSumo->claim($digest, $business, $user);
+                $intent->update([
+                    'business_id' => $business->getKey(),
+                    'status' => 'completed',
+                    'completed_at' => now(),
+                    'appsumo_code_digest' => $digest,
+                ]);
+
+                return $business;
+            }
 
             $intent->update(['business_id' => $business->getKey(), 'status' => 'completed', 'completed_at' => now()]);
             $this->instrumentation->record(

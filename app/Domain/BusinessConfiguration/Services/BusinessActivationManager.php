@@ -9,6 +9,7 @@ use App\Domain\BusinessConfiguration\Models\ServiceCategory;
 use App\Domain\BusinessConfiguration\Models\ServiceSegment;
 use App\Domain\BusinessConfiguration\Models\StaffAvailabilityRule;
 use App\Domain\BusinessConfiguration\Models\StaffServiceAssignment;
+use App\Domain\Marketplace\LocalGrowth\Services\OwnerDiscoverySettings;
 use App\Domain\PlatformAccess\Models\Business;
 use App\Domain\PlatformAccess\Models\Location;
 use App\Domain\PlatformAccess\Models\Membership;
@@ -42,6 +43,8 @@ class BusinessActivationManager
             if (! $location) {
                 $this->entitlements->authorize($lockedBusiness, 'locations.max', 'create', 1);
                 $location = new Location(['business_id' => $lockedBusiness->getKey()]);
+            } elseif (! $location->is_active) {
+                $this->entitlements->authorize($lockedBusiness, 'locations.max', 'create', 1);
             }
 
             if (($data['keep_hours'] ?? false) && ! $location->exists) {
@@ -112,7 +115,7 @@ class BusinessActivationManager
                     'hours' => $this->storedLocationWindows($location),
                 ],
             );
-            app(\App\Domain\Marketplace\LocalGrowth\Services\OwnerDiscoverySettings::class)->location($lockedBusiness, $location, $data);
+            app(OwnerDiscoverySettings::class)->location($lockedBusiness, $location, $data);
             $this->onboarding->saveStep($lockedBusiness, 'hours');
 
             return $location;
@@ -136,12 +139,14 @@ class BusinessActivationManager
 
         $staff = DB::transaction(function () use ($business, $data, $rules): StaffProfile {
             $lockedBusiness = Business::query()->lockForUpdate()->findOrFail($business->getKey());
-            $location = $lockedBusiness->locations()->whereKey($data['location_id'])->firstOrFail();
+            $location = $lockedBusiness->locations()->whereKey($data['location_id'])->where('is_active', true)->where('status', 'active')->firstOrFail();
             $email = strtolower(trim($data['email']));
             $staff = $lockedBusiness->staffProfiles()->whereRaw('lower(email) = ?', [$email])->lockForUpdate()->first();
             if (! $staff) {
                 $this->entitlements->authorize($lockedBusiness, 'staff.max', 'create', 1);
                 $staff = new StaffProfile(['business_id' => $lockedBusiness->getKey()]);
+            } elseif ($staff->status !== 'active') {
+                $this->entitlements->authorize($lockedBusiness, 'staff.max', 'create', 1);
             }
 
             if ($staff->exists && $lockedBusiness->configuration_published_at

@@ -9,6 +9,7 @@ use App\Domain\Billing\Models\SmsCreditPurchase;
 use App\Domain\Billing\Services\CapacityBillingManager;
 use App\Domain\Billing\Services\CapacityCheckoutRecovery;
 use App\Domain\Billing\Services\CapacityStripeGateway;
+use App\Domain\Billing\Services\EffectiveBusinessAccess;
 use App\Domain\Billing\Services\SmsCreditWallet;
 use App\Domain\Billing\Services\StripeBillingReadiness;
 use App\Domain\Billing\Services\StripeSubscriptionReconciler;
@@ -174,6 +175,7 @@ class CapacityBillingController extends Controller
         $this->authorizeBilling($request, $business);
         $data = $request->validate(['pack' => ['required', 'string', 'max:32']]);
         $purchase = DB::transaction(function () use ($business, $request, $data) {
+            abort_if(app(EffectiveBusinessAccess::class)->solo($business), 409, 'Text messages are not included in Solo Lifetime.');
             $subscription = $business->subscription()->lockForUpdate()->firstOrFail();
             abort_unless($subscription->capacity_snapshot && $subscription->status->value === 'active' && config('capacity-billing.enabled') && config('capacity-billing.sms_purchases_enabled'), 409, 'An active capacity subscription is required for text top-ups.');
             $card = BillingRateCard::findOrFail($subscription->billing_rate_card_id);

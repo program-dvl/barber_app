@@ -2,6 +2,8 @@
 
 namespace App\Domain\Communications\Services;
 
+use App\Domain\Billing\Models\AppSumoLicense;
+use App\Domain\Billing\Services\EffectiveBusinessAccess;
 use App\Domain\Billing\Services\EntitlementEvaluator;
 use App\Domain\Billing\Services\EntitlementUsageManager;
 use App\Domain\Billing\Services\SmsCreditWallet;
@@ -33,6 +35,8 @@ class CommunicationDeliveryService
         private readonly EntitlementUsageManager $usage,
         private readonly EntitlementEvaluator $entitlements,
         private readonly CommunicationFallbackService $fallbacks,
+        private readonly EffectiveBusinessAccess $access,
+        private readonly ClientEmailAllowance $clientEmailAllowance,
     ) {}
 
     public function deliver(CommunicationMessage|int $message): CommunicationMessage
@@ -47,6 +51,12 @@ class CommunicationDeliveryService
                 return null;
             }
             if ($current->next_attempt_at && $current->next_attempt_at->isFuture()) {
+                return null;
+            }
+            $license = $this->access->lifetimeOnly($current->business);
+            if ($reason = $this->planSuppression($current, $license)) {
+                $this->suppress($current, $reason);
+
                 return null;
             }
             if ($current->channel === 'email' && $current->attempt_count > 0 && $current->provider
@@ -147,6 +157,11 @@ class CommunicationDeliveryService
 
                 return null;
             }
+            if ($reason = $this->reserveClientEmail($current, $license)) {
+                $this->suppress($current, $reason);
+
+                return null;
+            }
             if ($current->channel !== 'email' && ! $current->entitlement_charged_at) {
                 if ($current->channel === 'sms' && $current->business->subscription?->capacity_snapshot) {
                     try {
@@ -199,6 +214,9 @@ class CommunicationDeliveryService
                 ) : null,
                 $message->channel === 'email' && $message->intent->intent_type === 'payment_receipt' ? app(ReceiptPdfService::class)->attachments($message) : [],
             );
+            if (! $this->licenseAllowsProviderCall($message, $attempt)) {
+                return $message->fresh(['attempts', 'intent']);
+            }
             $result = $message->channel === 'email' ? $this->email->send($outbound) : $this->mobile->send($outbound);
             DB::transaction(function () use ($message, $attempt, $result, $rendered): void {
                 $current = CommunicationMessage::query()->lockForUpdate()->findOrFail($message->id);
@@ -239,6 +257,51 @@ class CommunicationDeliveryService
         }
 
         return $message->fresh(['attempts', 'intent']);
+    }
+
+    private function licenseAllowsProviderCall(CommunicationMessage $message, CommunicationDeliveryAttempt $attempt): bool
+    {
+        // A refund or a paid term may take effect while the message is rendered.
+        if (! $license = $this->access->lifetimeOnly($message->business)) {
+            return true;
+        }
+
+        return DB::transaction(function () use ($message, $attempt, $license): bool {
+            $current = CommunicationMessage::query()->lockForUpdate()->findOrFail($message->id);
+            $reason = $this->planSuppression($current, $license) ?? $this->reserveClientEmail($current, $license);
+            if (! $reason) {
+                return true;
+            }
+
+            $this->suppress($current, $reason);
+            $attempt->update(['status' => 'suppressed', 'finished_at' => now()]);
+
+            return false;
+        }, 3);
+    }
+
+    private function planSuppression(CommunicationMessage $message, ?AppSumoLicense $license): ?string
+    {
+        if ($license?->revoked_at) {
+            return 'plan_access_ended';
+        }
+
+        return $license && $message->channel !== 'email' ? 'text_not_included' : null;
+    }
+
+    private function reserveClientEmail(CommunicationMessage $message, ?AppSumoLicense $license): ?string
+    {
+        return $license && $message->channel === 'email' && ! $this->clientEmailAllowance->reserve($license, $message)
+            ? 'client_email_allowance_used'
+            : null;
+    }
+
+    private function suppress(CommunicationMessage $message, string $reason): void
+    {
+        $updates = ['status' => 'suppressed', 'suppression_reason' => $reason, 'next_attempt_at' => null];
+        $this->releaseMobileAllowance($message, $updates);
+        $message->update($updates);
+        $this->refreshIntent($message);
     }
 
     /** Stop waiting work atomically when a manager pauses a channel. */

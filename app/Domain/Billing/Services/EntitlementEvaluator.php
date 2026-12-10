@@ -16,7 +16,23 @@ class EntitlementEvaluator
 {
     public const ALWAYS_AVAILABLE = ['billing.manage', 'exports.enabled'];
 
+    public function __construct(private readonly EffectiveBusinessAccess $access) {}
+
     public function value(Business $business, string $key, ?Carbon $at = null): mixed
+    {
+        $subscription = $business->subscription()->with('plan')->first();
+        if ($license = $this->access->lifetimeOnly($business, $subscription)) {
+            return match ($key) {
+                'billing.manage' => true,
+                'exports.enabled' => $subscription && $this->access->exportAvailable($business, $subscription),
+                default => $license->revoked_at ? null : (EffectiveBusinessAccess::SOLO_ENTITLEMENTS[$key] ?? null),
+            };
+        }
+
+        return $this->subscriptionValue($business, $subscription, $key, $at);
+    }
+
+    private function subscriptionValue(Business $business, ?BusinessSubscription $subscription, string $key, ?Carbon $at = null): mixed
     {
         $at ??= now();
         $definition = EntitlementDefinition::query()->where('key', $key)->first();
@@ -37,7 +53,6 @@ class EntitlementEvaluator
             return $override->value;
         }
 
-        $subscription = $business->subscription()->with('plan')->first();
         if (! $subscription) {
             return null;
         }
@@ -63,17 +78,28 @@ class EntitlementEvaluator
 
     public function decide(Business $business, string $key, string $operation = 'use', int $increaseBy = 0): EntitlementDecision
     {
-        $subscription = $business->subscription()->first();
+        $subscription = $business->subscription()->with('plan')->first();
 
         if (! $subscription) {
             return new EntitlementDecision(false, 'subscription_missing');
         }
 
-        if (! $this->subscriptionAllows($subscription, $key, $operation)) {
+        $license = $this->access->lifetimeOnly($business, $subscription);
+        if ($license) {
+            if ($key === 'exports.enabled') {
+                $value = $this->access->exportAvailable($business, $subscription);
+            } elseif ($key === 'billing.manage') {
+                $value = true;
+            } elseif ($license->revoked_at) {
+                return new EntitlementDecision(false, 'subscription_restricted');
+            } else {
+                $value = EffectiveBusinessAccess::SOLO_ENTITLEMENTS[$key] ?? null;
+            }
+        } elseif ($this->subscriptionAllows($subscription, $key, $operation)) {
+            $value = $this->subscriptionValue($business, $subscription, $key);
+        } else {
             return new EntitlementDecision(false, 'subscription_restricted');
         }
-
-        $value = $this->value($business, $key);
 
         if (is_bool($value)) {
             return new EntitlementDecision($value, $value ? 'allowed' : 'feature_disabled', $value);

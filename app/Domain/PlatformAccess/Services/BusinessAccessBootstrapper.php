@@ -82,11 +82,20 @@ class BusinessAccessBootstrapper
         setPermissionsTeamId($business->getKey());
 
         try {
-            $permissions = collect(PermissionName::cases())->mapWithKeys(function (PermissionName $permission): array {
-                $model = BusinessPermission::findOrCreate($permission->value, 'web');
-
-                return [$permission->value => $model];
-            });
+            $names = array_column(PermissionName::cases(), 'value');
+            $permissionQuery = BusinessPermission::query()->where('guard_name', 'web')->whereIn('name', $names);
+            $permissions = (clone $permissionQuery)->get()->keyBy('name');
+            $missing = array_diff($names, $permissions->keys()->all());
+            if ($missing) {
+                sort($missing);
+                $now = now();
+                BusinessPermission::query()->insertOrIgnore(array_map(static fn (string $name): array => [
+                    'name' => $name, 'guard_name' => 'web', 'created_at' => $now, 'updated_at' => $now,
+                ], $missing));
+                // A concurrent first signup may have inserted the rows after
+                // our snapshot. Use a current read before granting its roles.
+                $permissions = $permissionQuery->sharedLock()->get()->keyBy('name');
+            }
 
             foreach (self::matrix() as $roleName => $rolePermissions) {
                 $role = BusinessRole::query()->firstOrCreate([
@@ -99,6 +108,13 @@ class BusinessAccessBootstrapper
                     fn (PermissionName $permission) => $permissions->get($permission->value),
                     $rolePermissions
                 ));
+            }
+
+            $connection = $business->getConnection();
+            if ($connection->transactionLevel() > 0) {
+                // Another request can rebuild the shared role graph before
+                // these grants are visible on its database connection.
+                $connection->afterCommit(static fn () => $registrar->forgetCachedPermissions());
             }
         } finally {
             setPermissionsTeamId($previousBusinessId);

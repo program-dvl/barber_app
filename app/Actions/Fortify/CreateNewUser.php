@@ -22,6 +22,16 @@ class CreateNewUser implements CreatesNewUsers
      */
     public function create(array $input): User
     {
+        return $this->createWithIntent($input);
+    }
+
+    public function createAppSumoAccount(array $input, string $codeDigest): User
+    {
+        return $this->createWithIntent($input, $codeDigest);
+    }
+
+    private function createWithIntent(array $input, ?string $codeDigest = null): User
+    {
         $catalog = app(PublicPricingCatalog::class);
         Validator::make($input, [
             'name' => ['required', 'string', 'max:255'],
@@ -43,7 +53,7 @@ class CreateNewUser implements CreatesNewUsers
 
         $selection = $catalog->validSelection($input['selected_plan'] ?? null, $input['selected_interval'] ?? null, $input['selected_locations'] ?? 1, $input['selected_staff'] ?? 1);
 
-        return DB::transaction(function () use ($input, $selection): User {
+        return DB::transaction(function () use ($input, $selection, $codeDigest): User {
             $user = User::create([
                 'name' => $input['name'],
                 'email' => $input['email'],
@@ -57,6 +67,7 @@ class CreateNewUser implements CreatesNewUsers
                 'selected_billing_interval' => $selection['interval'] ?? null,
                 'selected_locations' => $selection['locations'] ?? null,
                 'selected_staff' => $selection['staff'] ?? null,
+                'appsumo_code_digest' => $codeDigest,
                 'status' => 'pending',
             ]);
 
